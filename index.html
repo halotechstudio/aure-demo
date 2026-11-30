@@ -449,6 +449,10 @@ details p{margin-top:8px;color:var(--ink2);line-height:1.5}
 .infr{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.infr:last-child{border:0}.infr .ico{color:var(--dye);flex:none;margin-top:1px}.infr small{display:block;color:var(--ink2);font-size:12.5px}
 .storestrip{margin:14px 20px 0;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 14px;border-radius:24px;background:#fff;text-align:left;width:calc(100% - 40px);box-shadow:0 10px 24px -20px #14122b88}
 .storestrip .ib{width:46px;height:46px;border-radius:15px;background:var(--grad);color:var(--on-dye);display:grid;place-items:center;flex:none}.storestrip .t{flex:1;line-height:1.25}.storestrip b{display:block;font-size:15px}.storestrip span{font-size:12.5px;color:var(--ink2)}
+/* photo banners */
+.banner .bph{position:absolute;right:0;top:0;bottom:0;width:52%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 46%);mask-image:linear-gradient(90deg,transparent 0,#000 46%);z-index:0}
+.banner h3,.banner p,.banner .go{z-index:1}
+.banner .go{background:var(--on);color:var(--bg)}
 /* review fixes */
 .banner .go{white-space:nowrap;width:max-content;max-width:none;flex:none}
 .phwrap img{object-position:50% 26%}
@@ -1780,6 +1784,17 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='sq'){S.storeQ=e.target.value;const pos=e.target.selectionStart;render(true);const i=$('#sq');i.focus();i.setSelectionRange(pos,pos)}});
 addEventListener('storage',()=>{if(S.screen==='store'||S.screen==='stores')render(true)});
+/* ---- photo banners (override of the earlier banners) ---- */
+function banners(){
+  const B=[
+   {bg:'var(--dye)',on:'var(--on-dye)',t:'Festive drop opens soon',p:'Radiance and Aura members shop first.',cta:'Remind me',act:'notify',photo:'kurta.jpg',pos:'50% 18%',art:[['#F2AE0C',3],['#fff',5]]},
+   {bg:'#14122B',on:'#fff',t:'30 minutes. At your door.',p:'Express delivery, and try fashion before you pay.',cta:'Shop now',act:'tab',data:'data-t="shop"',photo:'bag.jpg',pos:'50% 40%',art:[['#D81B72',2],['#F2AE0C',8]]},
+   {bg:'#E9D6E0',on:'#14122B',t:'Shades made for your skin.',p:'Matched to your tone and undertone.',cta:'Shop lips',act:'catgo',data:'data-c="Lips"',photo:'lip-2.jpg',pos:'50% 50%',art:[['#D81B72',2],['#E4482E',6]]},
+   {bg:'#F2AE0C',on:'#14122B',t:'Your size, from one photo.',p:'Find my fit reads your proportions on this phone.',cta:'Find my fit',act:'fitstart',photo:'dress.jpg',pos:'50% 30%',art:[['#2D3FA6',4],['#D1321A',6]]},
+   {bg:'#2D3FA6',on:'#fff',t:'Try it in store first.',p:'Check stock and reserve at a store near you.',cta:'Find a store',act:'storesgo',photo:'jhumka.jpg',pos:'50% 40%',art:[['#4E7A15',1],['#D81B72',7]]}
+  ];
+  return `<div class="banners" role="region" aria-label="Offers" tabindex="0">${B.map(b=>`<button class="banner" style="--bg:${b.bg};--on:${b.on}" data-act="${b.act}" ${b.data||''} aria-label="${b.t}. ${b.cta}"><div class="bart" aria-hidden="true">${b.art.map(([c,s])=>heap(c,s)).join('')}</div><img class="bph" src="media/${b.photo}" alt="" style="object-position:${b.pos}" loading="lazy" onerror="this.remove()"><div style="position:relative"><h3>${b.t}</h3><p>${b.p}</p></div><span class="go">${b.cta} ${IC.chev.replace('class="ico"','class="ico" style="width:15px;height:15px;stroke-width:2.4"')}</span></button>`).join('')}</div><div class="bdots" aria-hidden="true">${B.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;
+}
 </script>
 </body>
 </html>
