@@ -192,3 +192,4 @@
 .obwill{margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink2)}
 .obwill b{font-family:var(--serif);font-weight:500;font-size:17px;color:var(--ink)}
 .obwill span{display:flex;gap:8px;align-items:flex-start}.obwill .ico{width:16px;height:16px;color:var(--ink);flex:none;margin-top:2px}
+.phone *{scrollbar-width:none}.phone *::-webkit-scrollbar{display:none;width:0;height:0}
