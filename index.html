@@ -499,6 +499,15 @@ details p{margin-top:8px;color:var(--ink2);line-height:1.5}
 }
 @media (max-height:900px) and (min-width:521px){.phone{transform:scale(calc((100vh - 48px)/844));transform-origin:center}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+/* ---- demo polish ---- */
+.stickycta{position:sticky;bottom:92px;z-index:8;padding:14px 20px 8px;margin-top:6px;background:linear-gradient(#f3f1f800,var(--ground) 32%)}
+.sheet .cta-bar{position:sticky;bottom:90px;z-index:8;padding-bottom:10px;background:linear-gradient(#f3f1f800,var(--ground) 22%);box-shadow:0 96px 0 0 var(--ground)}
+.status.solid{background:linear-gradient(var(--ground) 68%,#f3f1f800)}
+.stepper button,.trash,.sec .link,.toggle{position:relative}
+.stepper button::after,.trash::after,.sec .link::after,.toggle::after{content:"";position:absolute;inset:-8px}
+.sec .link{padding:4px 0}
+:focus-visible{outline:2px solid var(--dye);outline-offset:2px}
+::selection{background:var(--dye);color:var(--on-dye)}
 </style>
 </head>
 <body>
@@ -1487,8 +1496,10 @@ function render(keepScroll){
   const light=S.screen==='splash'||S.screen==='welcome'||(S.screen==='onboard'&&S.flooded);
   $('#status').style.color=light?(S.screen==='welcome'?'#fff':PIG[S.profile.pig].on):'#14122B';
   const ns=view.querySelector('.scroll');if(ns&&top)ns.scrollTop=top;
+  $('#status').classList.remove('solid');
   after&&after();
 }
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('scroll')){$('#status').classList.toggle('solid',S.screen==='main'&&S.tab!=='try'&&t.scrollTop>12)}},true);
 /* ---- welcome and login ---- */
 function rWelcome(){
   return `<div class="welcome"><img class="wimg" src="media/kurta.jpg" alt="" onerror="this.remove()"><div class="wshade"></div>
@@ -1595,7 +1606,7 @@ function rBag(){
     <div><span>Shipping</span><span style="color:var(--ink2)">Calculated at checkout</span></div>
     <div class="tt"><span>Total amount</span><span class="num">${rs(c.net)}</span></div>
     <div style="font-size:12.5px;color:var(--ink2)"><span>Earn <b style="color:var(--ink)">${c.pts} points</b> on this order</span></div></div>
-   <div style="padding:16px 20px 0"><button class="btn block" data-act="checkout">Go to checkout</button></div>
+   <div class="stickycta"><button class="btn block" data-act="checkout">Go to checkout</button></div>
   </div></div>`;
 }
 function rCheckout(){
