@@ -624,3 +624,6 @@ body{font-family:var(--body)}
 /* ---------- onboarding chips restyle ---------- */
 .chip{border-radius:18px;box-shadow:inset 0 0 0 1.3px #E6E2EA;background:#fff;font-weight:600}
 .chip[aria-pressed=true]{background:var(--blush);color:var(--dye);box-shadow:inset 0 0 0 1.5px var(--dye)}
+.tl .s.cur .dt{background:var(--dye);color:var(--on-dye);box-shadow:0 0 0 5px var(--blush2)}
+.tl .s:not(.on):not(.cur) .dt .ico{display:none}
+.rdr small{white-space:nowrap}
