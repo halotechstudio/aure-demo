@@ -417,7 +417,7 @@ const LOOKS={
 };
 const lookPrice=l=>l.items.reduce((s,[id])=>s+byId(id).price,0);
 const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-const TIERS=[{n:'Glow',at:0},{n:'Radiance',at:2000},{n:'Muse',at:5000}];
+const TIERS=[{n:'Glow',at:0},{n:'Radiance',at:2000},{n:'Aura',at:5000}];
 
 /* ============ STATE ============ */
 const S={screen:'splash',tab:'home',pdp:null,pdpShade:0,pdpSize:null,pdpImg:0,
@@ -606,7 +606,7 @@ function rOnboard(){
 function banners(){
   const d=PIG[S.profile.pig];
   const B=[
-   {bg:'var(--dye)',on:'var(--on-dye)',t:'Festive drop opens soon',p:'Radiance and Muse members shop first.',cta:'Remind me',act:'notify',art:[['#F2AE0C',3],['#fff',5]],rings:1},
+   {bg:'var(--dye)',on:'var(--on-dye)',t:'Festive drop opens soon',p:'Radiance and Aura members shop first.',cta:'Remind me',act:'notify',art:[['#F2AE0C',3],['#fff',5]],rings:1},
    {bg:'#14122B',on:'#fff',t:'30 minutes. At your door.',p:'Express delivery, and try fashion before you pay.',cta:'Shop now',act:'tab',data:'data-t="shop"',art:[['#D81B72',2],['#F2AE0C',8]]},
    {bg:'#F2AE0C',on:'#14122B',t:'Your size, from one photo.',p:'Find my fit reads your proportions on this phone.',cta:'Find my fit',act:'fitstart',art:[['#2D3FA6',4],['#D1321A',6]]},
    {bg:'#2D3FA6',on:'#fff',t:'Give ₹200. Get ₹200.',p:'Share your code. Both of you get rewards.',cta:'Copy code',act:'copy',art:[['#4E7A15',1],['#D81B72',7]],rings:1}
