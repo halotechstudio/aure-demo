@@ -225,8 +225,10 @@ function seedV3(){if(LSg('aure_seed_v3',false))return;const N=now(),M=60000;cons
   if(!l.some(p=>p.status==='Requested'))LSs('aure_store_po',[{id:'PO-501',store:'S2',pid:'shadow',si:0,q:6,ts:N-48*M,status:'Requested',eta:'2 days'},{id:'PO-502',store:'S1',pid:'serum',si:0,q:8,ts:N-95*M,status:'Approved',eta:'today'},...l]);
   LSs('aure_seed_v3',true)}
 /* a demo opened on a later day keeps its history but moves it to today */
-function refreshDay(){const was=LSg('aure_day',null),t=dayStart();if(was==null){localStorage.setItem('aure_day',JSON.stringify(t));return}if(was>=t)return;const d=t-was;
-  const sh=o=>{const r={...o};Object.keys(r).forEach(k=>{if((k==='ts'||k==='last'||k.startsWith('t_'))&&typeof r[k]==='number')r[k]+=d});return r};
+function refreshDay(){let was=LSg('aure_day',null);const t=dayStart(),N=now();
+  if(was==null){const os=LSg('aure_orders',[]);if(!os.length){localStorage.setItem('aure_day',JSON.stringify(t));return}const d0=new Date(Math.max(...os.map(o=>o.ts||0)));d0.setHours(0,0,0,0);was=d0.getTime()}
+  if(was>=t)return;const d=t-was;
+  const sh=o=>{const r={...o};Object.keys(r).forEach(k=>{if((k==='ts'||k==='last'||k.startsWith('t_'))&&typeof r[k]==='number'){r[k]+=d;if(r[k]>N)r[k]=N-((hash(String(r.id||k))%110)+3)*60000}});return r};
   ['aure_orders','aure_events','aure_reservations','aure_restocks','aure_appts','aure_notifs','aure_store_po','aure_customers','aure_campaigns'].forEach(k=>{const v=LSg(k,null);if(Array.isArray(v))localStorage.setItem(k,JSON.stringify(v.map(sh)))});
   const f=LSg('aure_footfall',{}),nf={};STORES.forEach((s,i)=>{const prev=Object.keys(f).filter(k=>k.startsWith(s.id+':')).map(k=>f[k]).pop();nf[s.id+':'+new Date().toDateString()]=prev||[38,29,51,21,17][i]});localStorage.setItem('aure_footfall',JSON.stringify(nf));
   localStorage.setItem('aure_day',JSON.stringify(t))}
