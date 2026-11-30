@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AURÉ — App Simulation</title>
 <meta name="description" content="Clickable mobile app simulation for a beauty and fashion D2C brand. Placeholder brand, synthetic data.">
+<script src="shared.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ground:#F3F1F8; --paper:#fff; --ink:#14122B; --ink2:#4B4766; --line:#DEDAEA; --dust:#E8E4F1;
@@ -304,6 +305,150 @@ details p{margin-top:8px;color:var(--ink2);line-height:1.5}
 .splash small{position:absolute;bottom:60px;font-size:12px;opacity:.85;font-weight:600}
 .phwrap{position:relative;width:100%;height:100%}
 .phwrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--dust)}
+/* ===== reference skin: layout and components follow the Glowria study; colours, brand and content are ours ===== */
+:root{--display:'DM Sans','Segoe UI',system-ui,sans-serif;--body:'DM Sans','Segoe UI',system-ui,sans-serif;--grad:linear-gradient(96deg,var(--dye) 0%,color-mix(in srgb,var(--dye) 42%,#F7CF5A) 100%)}
+.phone{background:linear-gradient(180deg,#F8F6FD 0%,#F1EDFA 58%,color-mix(in srgb,var(--dye) 11%,#F4F1FA) 100%)}
+.h1,.h2,.h3,.logo{font-weight:700;letter-spacing:-.025em}
+.btn{background:var(--grad);height:56px;border-radius:28px;box-shadow:0 12px 24px -14px color-mix(in srgb,var(--dye) 85%,#000);font-weight:700}
+.btn.sm{height:40px;border-radius:20px}.btn.ink{background:var(--ink)}.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.onpanel{background:var(--on-dye);color:var(--dye)}
+.chip{background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--dye) 40%,#fff);height:40px;border-radius:20px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--grad);color:var(--on-dye);box-shadow:none}
+.hdr{display:flex;align-items:center;gap:12px;padding:0 20px}
+.ava{width:48px;height:48px;border-radius:50%;background:var(--grad);color:var(--on-dye);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.hdr .t{flex:1;line-height:1.2;min-width:0}.hdr .t b{font-size:18px;display:block;font-weight:700}.hdr .t span{font-size:12.5px;color:var(--ink2)}
+.rb{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 18px -12px #14122b88;position:relative;flex:none}
+.rb .dotn{position:absolute;top:11px;right:12px;width:9px;height:9px;border-radius:50%;background:var(--dye);box-shadow:0 0 0 2px #fff}
+.scanpill{margin:18px 20px 0;width:calc(100% - 40px);display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:24px;background:#fff;box-shadow:0 10px 26px -18px #14122b77;text-align:left;font-weight:600;font-size:15px}
+.scanpill .ib{width:40px;height:40px;border-radius:13px;background:var(--dye-soft);display:grid;place-items:center;color:var(--dye)}.scanpill .ch{margin-left:auto;color:var(--ink2)}
+.feats{display:flex;gap:14px;overflow-x:auto;padding:18px 20px 0;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 20px}.feats::-webkit-scrollbar{display:none}
+.feat{flex:none;width:312px;scroll-snap-align:start}
+.featimg{display:block;width:100%;height:216px;border-radius:34px;background:var(--bg);color:var(--on);position:relative;overflow:hidden;text-align:left;transition:transform .3s var(--ease)}
+.featimg:active{transform:scale(.98)}
+.featimg .fart{position:absolute;right:-8px;bottom:62px;display:flex;align-items:flex-end}.featimg .fart svg{filter:drop-shadow(0 10px 10px #14122b44)}
+.ftitle{position:absolute;left:12px;right:12px;bottom:12px;height:54px;border-radius:27px;background:#ffffff4d;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;align-items:center;padding:0 7px 0 20px;font-weight:700;font-size:17px;color:#fff;text-shadow:0 1px 8px #14122b55}
+.fcart{margin-left:auto;width:40px;height:40px;border-radius:50%;background:#ffffffb3;display:grid;place-items:center;color:var(--ink);text-shadow:none}
+.fmeta{display:flex;align-items:center;gap:12px;padding:12px 4px 0}
+.avs{display:flex;align-items:center}.avs i{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2.5px #F4F1FA;margin-left:-10px;display:grid;place-items:center;font:700 12px var(--body);color:#fff;font-style:normal}.avs i:first-child{margin-left:0}.avs b{margin-left:6px;font-size:11.5px;color:var(--ink2);background:#fff;border-radius:12px;padding:3px 7px}
+.ftxt{flex:1;line-height:1.2}.ftxt b{font-size:15px;display:block}.ftxt span{font-size:12.5px;color:var(--ink2)}
+.fplus{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;font-weight:500;box-shadow:0 8px 18px -12px #14122b88}
+.sec{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.02em;margin:28px 20px 12px;display:flex;justify-content:space-between;align-items:baseline}
+.sec .link{font-size:13px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px}
+.cat{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:24px;background:#fff;font-weight:700;font-size:15px;text-align:left;box-shadow:0 10px 22px -18px #14122b88}
+.cat .th{width:58px;height:58px;border-radius:19px;overflow:hidden;flex:none}.cat .th svg,.cat .th .phwrap{width:100%;height:100%}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;padding:0 20px;align-items:start}
+.pgrid>.pc:nth-child(2n){margin-top:30px}
+.pc{position:relative;display:flex;flex-direction:column;gap:9px}
+.pcw{position:relative}
+.pcimg{display:block;width:100%;aspect-ratio:1/1.2;border-radius:30px;overflow:hidden;position:relative;-webkit-mask:radial-gradient(circle 29px at calc(100% - 26px) calc(100% - 26px),transparent 28px,#000 29px);mask:radial-gradient(circle 29px at calc(100% - 26px) calc(100% - 26px),transparent 28px,#000 29px)}
+.pgrid>.pc:nth-child(2n) .pcimg{aspect-ratio:1/1.02}
+.pcimg svg,.pcimg .phwrap{width:100%;height:100%}
+.pcw .heart{top:10px;right:10px;width:36px;height:36px;z-index:3;background:#ffffffcc}
+.pcw .tag{z-index:3;top:12px;left:12px}
+.go{position:absolute;right:5px;bottom:5px;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .25s var(--ease)}.go:active{transform:scale(.9)}
+.go .ico{width:19px;height:19px}
+.pcm{padding:0 4px;text-align:left}.pcm b{font-size:14.5px;font-weight:700;display:block;line-height:1.2}.pcm .pp{font-size:13.5px;font-weight:800;margin-top:2px;display:block}.pcm s{color:var(--ink2);font-weight:500;margin-left:6px;font-size:12px}.pcm small{display:block;color:var(--ink2);font-size:12px;margin-top:1px}
+.shead{display:flex;justify-content:space-between;align-items:center;padding:0 20px}.shead h1{font-size:24px}
+.tabbar{left:50%;right:auto;transform:translateX(-50%);width:auto;bottom:18px;height:66px;padding:0 10px;gap:4px;background:#ffffffe6;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 16px 36px -16px #14122b99,inset 0 0 0 1px #fff;justify-content:center}
+.tab{width:54px;height:48px;color:var(--ink2)}.tab span{display:none}
+.tab[aria-current=page]{background:var(--grad);color:var(--on-dye)}
+.tab .badge{top:3px;right:6px;background:var(--dye);color:var(--on-dye)}.tab[aria-current=page] .badge{background:var(--ink);color:#fff}
+.pagehead{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;padding:0 20px;gap:8px}.pagehead h1{text-align:center;font-size:19px;font-weight:700}
+.citem{display:flex;gap:14px;align-items:center;background:#fff;border-radius:26px;padding:12px;margin:12px 20px 0;box-shadow:0 12px 26px -20px #14122b88}
+.citem .th{width:86px;height:86px;border-radius:20px;overflow:hidden;flex:none}.citem .th svg,.citem .th .phwrap{width:100%;height:100%}
+.citem .d{flex:1;min-width:0}.citem b{font-size:15px;display:block;line-height:1.2}.citem small{display:block;font-size:12.5px;color:var(--ink2);margin:2px 0 6px}
+.citem .pr{font-weight:800;font-size:15px}.citem .pr s{font-weight:500;color:var(--ink2);font-size:12px;margin-left:6px}
+.citem .rt{display:flex;flex-direction:column;align-items:flex-end;gap:10px;align-self:stretch;justify-content:space-between}
+.stepper{display:flex;align-items:center;gap:9px}.stepper button{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);display:grid;place-items:center}
+.stepper .plus{background:var(--dye);box-shadow:none;color:var(--on-dye)}.stepper span{font-weight:700;min-width:12px;text-align:center}
+.stepper .ico{width:15px;height:15px;stroke-width:2.4}
+.trash{color:var(--sindoor);width:28px;height:28px;display:grid;place-items:center}
+.voucher{display:flex;align-items:center;gap:12px;margin:14px 20px 0;padding:12px 12px 12px 14px;border-radius:22px;background:#fff}
+.voucher .ib{width:40px;height:40px;border-radius:13px;background:var(--dye-soft);display:grid;place-items:center;color:var(--dye);flex:none}
+.voucher input{flex:1;border:0;outline:0;background:none;font:inherit;font-weight:600;text-transform:uppercase;min-width:0}
+.paycard{margin:14px 20px 0;background:#fff;border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.paycard>div{display:flex;justify-content:space-between;font-size:13.5px}.paycard h3{margin:0 0 2px}.paycard .tt{font-weight:800;font-size:17px;border-top:1px solid var(--line);padding-top:12px}.paycard .sv{color:var(--mehendi);font-weight:700}
+.cc{margin:16px 20px 0;border-radius:26px;padding:20px;height:196px;background:var(--grad);color:var(--on-dye);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.cc::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#fff4 0%,transparent 45%);pointer-events:none}
+.cc .chipc{width:46px;height:34px;border-radius:7px;background:#14122bd0}
+.cc .no{font-size:20px;letter-spacing:.14em;font-weight:600}.cc small{font-size:11px;opacity:.85;display:block}
+.methods{display:flex;gap:10px;padding:0 20px}
+.method{flex:1;height:62px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .25s}
+.method[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.addr{display:flex;align-items:center;gap:12px;margin:0 20px;padding:14px;border-radius:22px;background:#fff}
+.addr .ib{width:42px;height:42px;border-radius:14px;background:var(--dye-soft);display:grid;place-items:center;color:var(--dye);flex:none}
+.pdhero{position:relative;height:376px;border-radius:0 0 40px 40px;overflow:hidden;background:var(--dye-soft)}
+.pdhero>svg,.pdhero>.phwrap{width:100%;height:100%}
+.pdbar{position:absolute;top:54px;left:20px;right:20px;display:flex;justify-content:space-between;z-index:3}
+.pdhero .dots{bottom:16px}
+.seller{display:flex;gap:12px;align-items:center;margin-top:16px}.seller .ava{width:44px;height:44px;font-size:15px}.seller b{display:block;font-size:14.5px}.seller small{font-size:12.5px;color:var(--ink2)}.seller .rb{margin-left:auto}
+.buybar{background:linear-gradient(#f3f1f800,#F3F0FA 34%)}
+.buybar .hbtn{width:58px;height:58px;border-radius:20px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 18px -12px #14122b88}
+.buybar .hbtn[aria-pressed=true]{color:var(--dye)}.buybar .hbtn[aria-pressed=true] svg{fill:currentColor}
+.buybar .btn{flex:1}
+.welcome{position:absolute;inset:0;background:var(--dye);color:var(--on-dye);overflow:hidden}
+.wimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.wshade{position:absolute;inset:0;background:linear-gradient(180deg,#14122b40 0%,transparent 28%,color-mix(in srgb,var(--dye) 72%,#14122B) 70%,var(--dye) 100%)}
+.wskip{position:absolute;top:60px;right:26px;font-weight:700;z-index:2;color:#fff;text-shadow:0 1px 8px #0006}
+.wbody{position:absolute;left:0;right:0;bottom:0;padding:0 28px 54px;z-index:2}
+.wbody h1{font-size:36px;line-height:1.03;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+.wbody p{margin-top:12px;font-size:14.5px;line-height:1.5;opacity:.92;max-width:300px}
+.wfoot{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
+.wgo{width:68px;height:68px;border-radius:50%;background:#ffffff33;box-shadow:inset 0 0 0 2px #ffffff80;display:grid;place-items:center}
+.wgo i{width:48px;height:48px;border-radius:50%;background:var(--on-dye);color:var(--dye);display:grid;place-items:center}
+.login{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--dye) 32%,#fff) 0%,#F7F5FC 62%);padding:74px 22px 24px;display:flex;flex-direction:column;overflow-y:auto}
+.login .lg{text-align:center;font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.04em;margin-bottom:22px}.login .lg i{font-style:normal;color:var(--dye)}
+.lcard{background:#fff;border-radius:32px;padding:26px 20px 22px;box-shadow:0 24px 44px -28px #14122b99}
+.lcard h1{font-size:26px}.lcard label{font-size:12.5px;font-weight:700;color:var(--ink2);display:block;margin:16px 0 6px}
+.lcard .field{margin-top:0;background:#F7F5FC;box-shadow:none}
+.lrow{display:flex;justify-content:space-between;font-size:12.5px;margin:12px 0 18px;color:var(--ink2)}
+.sepor{text-align:center;color:var(--ink2);font-size:12.5px;margin:16px 0 12px}
+.soc{display:flex;gap:12px;justify-content:center}.soc button{width:62px;height:56px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:800;font-size:18px}
+.okring{width:108px;height:108px;border-radius:50%;background:color-mix(in srgb,var(--dye) 16%,transparent);display:grid;place-items:center;margin:16px auto 0}
+.okring i{width:72px;height:72px;border-radius:50%;background:var(--dye);display:grid;place-items:center;color:var(--on-dye)}.okring .ico{width:34px;height:34px;stroke-width:3}
+.recp{margin:18px 20px 0;border-radius:26px;background:var(--dye-soft);padding:18px;display:flex;flex-direction:column;gap:10px;font-size:14px}.recp>div{display:flex;justify-content:space-between}.recp .tt{border-top:1px dashed color-mix(in srgb,var(--dye) 40%,#fff);padding-top:12px;font-weight:800;font-size:16px}
+.mlist{margin:14px 20px 0;display:flex;flex-direction:column;gap:10px}
+.mitem{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:12px 14px;font-weight:600;font-size:15px;width:100%;text-align:left}
+.mitem .ib{width:42px;height:42px;border-radius:14px;background:var(--dye-soft);display:grid;place-items:center;color:var(--dye);flex:none}
+.mitem .ch{margin-left:auto;color:var(--ink2)}.mitem .val{margin-left:auto;font-size:13px;color:var(--ink2);font-weight:600;display:flex;gap:8px;align-items:center}
+.tier{background:var(--grad);color:var(--on-dye)}.tier .bar{background:#14122b26}.tier .bar i{background:var(--ink)}
+/* store locator */
+.locbar{display:flex;align-items:center;gap:12px;margin:16px 20px 0;padding:12px 12px 12px 14px;border-radius:22px;background:#fff}
+.locbar .ib{width:40px;height:40px;border-radius:13px;background:var(--dye-soft);display:grid;place-items:center;color:var(--dye);flex:none}
+.locbar .t{flex:1;line-height:1.25}.locbar b{display:block;font-size:14.5px}.locbar small{color:var(--ink2);font-size:12.5px}
+.ctxchip{display:inline-flex;align-items:center;gap:8px;margin:12px 20px 0;padding:8px 8px 8px 14px;border-radius:20px;background:var(--ink);color:#fff;font-weight:700;font-size:13px}
+.ctxchip button{width:26px;height:26px;border-radius:50%;background:#ffffff26;display:grid;place-items:center}.ctxchip .ico{width:14px;height:14px}
+.smap{margin:14px 20px 0;border-radius:28px;overflow:hidden;background:#EAE6F5;box-shadow:0 12px 26px -20px #14122b88;position:relative}
+.smap svg{width:100%;height:auto;display:block}
+.scard{margin:12px 20px 0;background:#fff;border-radius:26px;padding:16px;box-shadow:0 12px 26px -22px #14122b99;text-align:left;display:block;width:calc(100% - 40px)}
+.scard.sel{box-shadow:inset 0 0 0 2px var(--dye),0 12px 26px -22px #14122b99}
+.scard .top{display:flex;gap:12px;align-items:center}
+.snum{width:36px;height:36px;border-radius:50%;background:var(--grad);color:var(--on-dye);display:grid;place-items:center;font-weight:800;flex:none}
+.sinfo{flex:1;line-height:1.25;min-width:0}.sinfo b{font-size:16px;display:block}.sinfo small{color:var(--ink2);font-size:12.5px}
+.open{font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px;white-space:nowrap}.open.y{background:#E3F3D3;color:#2F5A0B}.open.n{background:#FBE0DB;color:#9A2412}
+.smeta{font-size:12.5px;color:var(--ink2);margin:10px 0 0}
+.avail{margin-top:10px;padding:9px 12px;border-radius:14px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.avail.in,.lvl.in{background:#E3F3D3;color:#2F5A0B}.avail.low,.lvl.low{background:#FDEBC2;color:#7A5200}.avail.out,.lvl.out{background:#FBE0DB;color:#9A2412}
+.sact{display:flex;gap:8px;margin-top:12px}
+.sbtn{flex:1;height:44px;border-radius:22px;background:var(--dye-soft);color:var(--ink);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .2s var(--ease)}
+.sbtn:active{transform:scale(.96)}.sbtn.dark{background:var(--ink);color:#fff}.sbtn .ico{width:17px;height:17px}
+.prow{display:flex;gap:12px;align-items:center;background:#fff;border-radius:22px;padding:10px 12px 10px 10px;margin:10px 20px 0;width:calc(100% - 40px);text-align:left}
+.prow .th{width:60px;height:60px;border-radius:16px;overflow:hidden;flex:none}.prow .th svg,.prow .th .phwrap{width:100%;height:100%}
+.prow .d{flex:1;line-height:1.25;min-width:0}.prow .d b{font-size:14.5px;display:block}.prow .d small{color:var(--ink2);font-size:12.5px}
+.lvl{font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.shx{margin:-6px 20px 0;background:#fff;border-radius:0 0 22px 22px;padding:10px 14px 6px;border-top:1px solid var(--line)}
+.shr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.shr:last-child{border:0}
+.shr i{width:14px;height:14px;border-radius:50% 50% 3px 3px;flex:none}.shr span{flex:1;font-weight:600;font-size:14px}.shr b{font-size:12.5px;color:var(--ink2);font-weight:700}
+.shr .mini{height:32px;padding:0 12px;border-radius:16px;font-weight:700;font-size:12.5px;background:var(--ink);color:#fff}.shr .mini.alt{background:var(--dye-soft);color:var(--ink)}
+.sov{position:absolute;inset:0;background:#14122b80;z-index:70;display:flex;align-items:flex-end;animation:fi .25s}
+@keyframes fi{from{opacity:0}}
+.sheet2{width:100%;background:#fff;border-radius:32px 32px 0 0;padding:14px 20px 30px;animation:in .4s var(--ease);max-height:88%;overflow-y:auto}
+.sheet2 .gb{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 16px}
+.actrow{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.actrow:last-child{border:0}.actrow .d{flex:1;line-height:1.25}.actrow small{color:var(--ink2);font-size:12.5px;display:block}
+.infr{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.infr:last-child{border:0}.infr .ico{color:var(--dye);flex:none;margin-top:1px}.infr small{display:block;color:var(--ink2);font-size:12.5px}
+.storestrip{margin:14px 20px 0;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 14px;border-radius:24px;background:#fff;text-align:left;width:calc(100% - 40px);box-shadow:0 10px 24px -20px #14122b88}
+.storestrip .ib{width:46px;height:46px;border-radius:15px;background:var(--grad);color:var(--on-dye);display:grid;place-items:center;flex:none}.storestrip .t{flex:1;line-height:1.25}.storestrip b{display:block;font-size:15px}.storestrip span{font-size:12.5px;color:var(--ink2)}
 /* banners */
 .banners{display:flex;gap:12px;overflow-x:auto;padding:22px 20px 0;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 20px}
 .banners::-webkit-scrollbar{display:none}
@@ -555,7 +700,7 @@ let after=null;
 function go(screen,extra){Object.assign(S,extra||{},{screen});after=null;render()}
 
 function rSplash(){
-  setTimeout(()=>{if(S.screen==='splash')go('onboard',{obStep:0,flooded:false})},1900);
+  setTimeout(()=>{if(S.screen==='splash')go('welcome')},1900);
   return `<div class="splash"><div class="logo">auré<i>.</i></div><small>Demo build with synthetic data</small></div>`;
 }
 
@@ -1300,8 +1445,333 @@ setInterval(()=>{
 },1000);
 
 /* ============ BOOT ============ */
+/* ============ REFERENCE SKIN LAYER (overrides earlier screens) ============ */
+Object.assign(IC,{
+ bell:I('<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15z"/><path d="M10 21h4"/>'),
+ arrow:I('<path d="M7 17L17 7M8 7h9v9"/>'),
+ trash:I('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+ card:I('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>'),
+ scanf:I('<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 12h8"/>'),
+ upi:I('<path d="M5 18L9 6h4l-3 9h6l1-3"/><path d="M14 18l3-9"/>'),
+ cash:I('<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.500"/>'),
+ pkg:I('<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>'),
+ star2:I('<path d="M12 3l2.600 5.600 6.100.8-4.500 4.200 1.100 6L12 16.600 6.700 19.600l1.100-6L3.300 9.400l6.100-.8z"/>'),
+ chat:I('<path d="M4 5h16v11H9l-5 4z"/>')
+});
+S.name='Ananya';S.authMode='login';
+const AVC=['#E8318B','#5B6EE8','#F2AE0C'];
+function tabbar(){
+  const tb=$('#tabbar');const show=S.screen==='main';tb.hidden=!show;if(!show)return;
+  tb.innerHTML=[['home','Home'],['shop','Shop'],['try','Try on'],['bag','Bag'],['me','Me']].map(([k,l])=>`<button class="tab" data-act="tab" data-t="${k}" ${S.tab===k?'aria-current="page"':''} aria-label="${l}">${IC[k==='try'?'try':k]}${k==='bag'&&cartCount()?`<i class="badge">${cartCount()}</i>`:''}</button>`).join('');
+}
+function render(keepScroll){
+  const sc=view.querySelector('.scroll');const top=keepScroll&&sc?sc.scrollTop:0;
+  const fn={splash:rSplash,welcome:rWelcome,login:rLogin,onboard:rOnboard,main:rMain,pdp:rPdp,checkout:rCheckout,success:rSuccess,fit:rFit,stores:rStores,store:rStore}[S.screen];
+  view.innerHTML=fn();tabbar();
+  const needCam=(S.screen==='main'&&S.tab==='try'&&S.live==='cam')||(S.screen==='onboard'&&S.obStep===3&&S.scanMode==='live')||(S.screen==='fit'&&S.fit.step==='cam');
+  if(!needCam&&CAM.stream){camStop();loopId++}
+  if(S.live&&!(S.screen==='main'&&S.tab==='try')){S.live=false;loopId++;if(CAM.stream)camStop()}
+  attachLive();
+  const light=S.screen==='splash'||S.screen==='welcome'||(S.screen==='onboard'&&S.flooded);
+  $('#status').style.color=light?(S.screen==='welcome'?'#fff':PIG[S.profile.pig].on):'#14122B';
+  const ns=view.querySelector('.scroll');if(ns&&top)ns.scrollTop=top;
+  after&&after();
+}
+/* ---- welcome and login ---- */
+function rWelcome(){
+  return `<div class="welcome"><img class="wimg" src="media/kurta.jpg" alt="" onerror="this.remove()"><div class="wshade"></div>
+   <button class="wskip" data-act="wskip">Skip</button>
+   <div class="wbody"><h1>Your Glow Journey Starts Now</h1><p>Step confidently into a radiant, glowing you. ${BRAND} matches beauty and fashion to your skin, your size and your day.</p>
+   <div class="wfoot"><svg width="64" height="28" viewBox="0 0 64 28" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true" style="opacity:.8"><path d="M2 14h6l4-9 6 18 6-14 4 8 5-5h6"/></svg><button class="wgo" data-act="wnext" aria-label="Continue"><i>${IC.chev}</i></button></div></div></div>`;
+}
+function rLogin(){
+  const up=S.authMode==='up';
+  return `<div class="login"><div class="lg">auré<i>.</i></div><div class="lcard">
+   <h1 class="h1">${up?'Create account':'Welcome back'}</h1><p class="sub" style="margin-top:6px">${up?'A minute now saves hours of guessing shades.':'Sign in to pick up your Style ID and bag.'}</p>
+   ${up?`<label for="ln">Name</label><input id="ln" class="field" value="Ananya" autocomplete="name">`:''}
+   <label for="le">Email</label><input id="le" class="field" type="email" value="ananya@example.com" autocomplete="email">
+   <label for="lp">Password</label><input id="lp" class="field" type="password" value="demo-password" autocomplete="current-password">
+   <div class="lrow"><span>Demo sign-in. Nothing is sent.</span><button class="link" style="color:var(--dye)" data-act="authsoon">Forgot password?</button></div>
+   <button class="btn block" data-act="wskip">${up?'Sign up':'Log in'}</button>
+   <p class="sepor">or continue with</p><div class="soc" role="group" aria-label="Social sign-in"><button data-act="wskip" aria-label="Google">G</button><button data-act="wskip" aria-label="Apple">A</button><button data-act="wskip" aria-label="Facebook">f</button></div>
+   <p class="sub" style="text-align:center;margin-top:18px">${up?'Have an account?':"Don't have an account?"} <button class="link" style="color:var(--dye)" data-act="authtoggle">${up?'Log in':'Sign up'}</button></p></div></div>`;
+}
+/* ---- products ---- */
+function pTile(p,si=0){
+  const mt=p.beauty&&p.shades.some(s=>matched(p,s)&&s.u!=='any');
+  return `<div class="pc"><div class="pcw"><button class="heart" data-act="wish" data-id="${p.id}" aria-pressed="${S.wish.has(p.id)}" aria-label="Save ${p.name}">${IC.heart}</button>${p.tag?`<span class="tag">${p.tag}</span>`:''}
+   <button class="pcimg" data-act="pdp" data-id="${p.id}" aria-label="${p.name}">${art(p,si)}</button><button class="go" data-act="pdp" data-id="${p.id}" aria-label="View ${p.name}">${IC.arrow}</button></div>
+   <div class="pcm"><b>${p.name}</b><span class="pp num">${rs(p.price)}<s>${rs(p.mrp)}</s></span><small>${p.shades.length>1?p.shades.length+(p.beauty?' shades':' colours'):p.shades[0].n}${mt?' · matches you':''}</small></div></div>`;
+}
+function rHome(){
+  const pr=S.profile,t=TONES[pr.tone];
+  const mine=LOOKS[pr.pig],list=[mine,...Object.values(LOOKS).filter(x=>x.id!==mine.id)];
+  const lipMatch=byId('lip').shades.map((s,i)=>({s,i})).sort((a,b)=>matched(0,b.s)-matched(0,a.s));
+  return `<div class="screen"><div class="scroll">
+   <header class="hdr"><div class="ava" aria-hidden="true">${S.name[0]}</div><div class="t"><b>Hi, ${S.name}</b><span>Welcome to Bengaluru</span></div>
+    <button class="rb" data-act="tab" data-t="shop" aria-label="Search">${IC.search}</button><button class="rb" data-act="notify" aria-label="Notifications">${IC.bell}<i class="dotn"></i></button></header>
+   <button class="scanpill" data-act="rescan"><span class="ib">${IC.scanf}</span>Test your skin tone with AI<span class="ch">${IC.chev}</span></button>
+   <div class="feats" role="region" aria-label="Featured looks" tabindex="0">${list.map((l,i)=>{const c=PIG[l.id];return `<article class="feat"><button class="featimg" style="--bg:${c.c};--on:${c.on}" data-act="lookopen" data-id="${l.id}" aria-label="${l.name}">${grain().replace('class="grain"','class="grain" style="position:absolute;inset:0;width:100%;height:100%;opacity:.3;mix-blend-mode:soft-light"')}<div class="fart">${lookArt(l)}</div><span class="ftitle">${l.name}<i class="fcart">${IC.bag}</i></span></button>
+     <div class="fmeta"><div class="avs" aria-hidden="true">${AVC.map((c2,k)=>`<i style="background:${c2}">${'AMR'[k]}</i>`).join('')}<b>+300</b></div><div class="ftxt"><b>Happy customers</b><span>${i===0?'Picked for you':'Wear this look'} · ${rs(lookPrice(l)*.9)}</span></div><button class="fplus" data-act="addlook" data-id="${l.id}" aria-label="Add ${l.name} to bag">+</button></div></article>`}).join('')}</div>
+   <h2 class="sec">Category</h2>
+   <div class="cats"><button class="cat" data-act="catgo" data-c="Lips"><span class="th">${art(byId('lip'),CW.indexOf(pr.pig)>-1?1:0)}</span>Beauty</button><button class="cat" data-act="catgo" data-c="Kurtas"><span class="th">${art(byId('kurta'),Math.max(0,CW.indexOf(pr.pig)))}</span>Fashion</button></div>
+   <button class="storestrip" data-act="storesgo"><span class="ib">${IC.store}</span><div class="t"><b>Find a store near you</b><span>${AURE.STORES.filter(s=>AURE.isOpen(s)).length} of ${AURE.STORES.length} stores open now. Check stock before you go</span></div>${IC.chev}</button>
+   <h2 class="sec">Matched for you<button class="link" data-act="tab" data-t="shop">See all</button></h2>
+   <div class="pgrid">${['serum','blush','lip','jhumka'].map(id=>pTile(byId(id),Math.max(0,byId(id).shades.findIndex(s=>s.u===pr.under)))).join('')}</div>
+   ${banners()}
+   <h2 class="sec">Lip shades for your tone<button class="link" data-act="tab" data-t="try">Try on</button></h2>
+   <div class="heaps" role="list">${lipMatch.map(({s,i})=>`<button class="heapbtn" role="listitem" data-act="trylip" data-i="${i}" aria-pressed="false">${heap(s.c,i+9)}<span class="nm">${s.n}</span><span class="mt">${matched(0,s)?'Matches you':''}</span></button>`).join('')}</div>
+   <button class="fitstrip" data-act="fitstart">${IC.body.replace('class="ico"','class="ico" style="width:30px;height:30px"')}<div class="t"><b>${pr.body?`Fits you: top ${pr.body.top}, bottom ${pr.body.bottom}`:'Find my fit'}</b><span>${pr.body?`${pr.body.label} shape. Tap to rescan`:'One photo. Size and silhouettes, on this phone'}</span></div>${IC.chev}</button>
+   <div class="drop"><div style="display:flex;justify-content:space-between;align-items:center"><b class="h3">Festive drop opens soon</b>${IC.gift}</div>
+     <div class="clock" id="clock2"><div><b>02</b><small>HRS</small></div><div><b>14</b><small>MIN</small></div><div><b>09</b><small>SEC</small></div></div>
+     <button class="btn sm" data-act="notify" style="align-self:flex-start;background:#fff;color:var(--ink);box-shadow:none">${S.dropNotify?'We will remind you':'Remind me, early access for Radiance and above'}</button></div>
+  </div></div>`;
+}
+function rShop(){
+  const cats=['All','Lips','Cheeks','Eyes','Skin','Kurtas','Dresses','Accessories'];
+  let list=P.filter(p=>(S.filter==='All'||p.cat===S.filter)&&(!S.q||(p.name+p.cat).toLowerCase().includes(S.q.toLowerCase())));
+  if(S.match)list=list.filter(p=>p.beauty&&p.shades.some(s=>s.u===S.profile.under||s.u==='any'));
+  return `<div class="screen"><div class="scroll">
+   <div class="shead"><h1 class="h1">My Products</h1><button class="rb" data-act="tab" data-t="bag" aria-label="Bag" style="position:relative">${IC.bag}${cartCount()?`<i class="badge">${cartCount()}</i>`:''}</button></div>
+   <label class="search">${IC.search}<input id="q" type="search" placeholder="Search lips, kurtas, jhumkas" value="${S.q}" aria-label="Search products"></label>
+   <div class="chips" role="group" aria-label="Categories">${cats.map(c=>`<button class="chip" data-act="cat" data-c="${c}" aria-pressed="${S.filter===c}">${c}</button>`).join('')}</div>
+   <div class="sorts"><span class="num">${list.length} products</span><button class="toggle" data-act="match" role="switch" aria-checked="${S.match}">Matches my tone <i class="sw" aria-hidden="true"></i></button></div>
+   ${list.length?`<div class="pgrid">${list.map(p=>pTile(p,Math.max(0,p.shades.findIndex(s=>s.u===S.profile.under)))).join('')}</div>`:`<div class="empty"><h2 class="h2">Nothing here yet</h2><p class="sub">Try another category or clear the tone filter.</p><button class="btn sm" data-act="clear">Clear filters</button></div>`}
+  </div></div>`;
+}
+function rPdp(){
+  const p=byId(S.pdp),si=S.pdpShade,sh=p.shades[si],price=p.price,pinok=S.pincheck;
+  const similar=P.filter(x=>x.id!==p.id&&(x.beauty!==p.beauty)).slice(0,4);
+  const save=Math.round((1-price/p.mrp)*100);
+  return `<div class="screen"><div class="scroll nobar" style="padding:0 0 130px">
+   <div class="pdhero" data-act="pdpimg">${art(p,si,true,S.pdpImg)}<div class="pdbar"><button class="rb" data-act="back" aria-label="Back">${IC.back}</button><div style="display:flex;gap:10px"><button class="rb" data-act="tab" data-t="bag" aria-label="Bag" style="position:relative">${IC.bag}${cartCount()?`<i class="badge">${cartCount()}</i>`:''}</button></div></div><div class="dots">${[0,1,2].map(i=>`<i class="${i===S.pdpImg?'on':''}"></i>`).join('')}</div></div>
+   <div class="pad">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:20px"><h1 class="h1" style="font-size:26px">${p.name}</h1><div style="text-align:right"><b class="h2 num" style="display:block">${rs(price)}</b><span class="pill solid" style="margin-top:4px">Save up to ${save}%</span></div></div>
+    <div class="rowline" style="margin-top:8px"><span class="stars">${IC.star}</span><b style="color:var(--ink)">${p.r}</b><span>(${p.rc.toLocaleString('en-IN')} sample ratings) · <s class="num">${rs(p.mrp)}</s></span></div>
+    <div class="seller"><div class="ava" aria-hidden="true">a</div><div><b>${BRAND} Studio</b><small>Delivered from Indiranagar hub in 30 min</small></div><button class="rb" data-act="notify" aria-label="Chat with us">${IC.chat}</button></div>
+    <p class="h3" style="margin-top:22px">Product details</p><p class="sub" style="margin-top:6px">${p.desc} Synthetic copy for demo only.</p>
+    <p class="h3" style="margin-top:22px">Select ${p.beauty?'shade':'colour'}: <span style="font-weight:500">${sh.n}</span></p>
+   </div>
+   <div class="heaps" style="margin-top:4px">${p.shades.map((s,i)=>`<button class="heapbtn" data-act="pdpshade" data-i="${i}" aria-pressed="${si===i}">${heap(s.c,i+4)}<span class="nm">${s.n}</span><span class="mt">${p.beauty&&matched(p,s)&&s.u!=='any'?'Matches you':''}${!p.beauty&&s.k===S.profile.pig?'Your pigment':''}</span></button>`).join('')}</div>
+   <div class="pad">
+    ${p.sizes?`<p class="h3" style="margin-top:14px">Select size</p><div class="sizes" style="margin-top:8px" role="group" aria-label="Size">${p.sizes.map(z=>`<button class="size" data-act="size" data-z="${z}" aria-pressed="${S.pdpSize===z}">${z}</button>`).join('')}</div>`:''}
+    ${p.sizes&&S.profile.body?`<p class="sub" style="margin-top:8px">Your estimated size: ${S.profile.body.top} top, ${S.profile.body.bottom} bottom. Based on your fit scan.</p>`:''}
+    ${p.beauty&&['lip','blush','shadow'].includes(p.id)?`<button class="btn block ink" style="margin-top:20px" data-act="trypdp">${IC.try} Try on virtually</button>`:''}
+    <button class="btn block ghost" style="margin-top:12px" data-act="pdpstores">${IC.store} Check availability in stores</button>
+    <div class="eta" style="margin:20px 0 0">${IC.truck}<span>${pinok||'Enter pincode to see delivery'}</span></div>
+    <div class="pincheck" style="margin-top:8px"><input id="pin" inputmode="numeric" maxlength="6" value="${S.pin}" aria-label="Pincode"><button class="btn sm" data-act="pin">Check</button></div>
+    <div style="margin-top:20px"><details><summary>How to use ${IC.chev}</summary><p>Apply in the morning and evening. Patch test first.</p></details><details><summary>Returns ${IC.chev}</summary><p>Easy returns for fashion in 15 days. Beauty is sealed for hygiene.</p></details></div>
+   </div>
+   <h2 class="sec">Complete the look</h2><div class="pgrid">${similar.map(x=>pTile(x,Math.max(0,x.shades.findIndex(s=>s.k===S.profile.pig)))).join('')}</div>
+  </div>
+  <div class="buybar"><button class="hbtn" data-act="wish" data-id="${p.id}" aria-pressed="${S.wish.has(p.id)}" aria-label="Save">${IC.heart}</button><button class="btn" data-act="addpdp">Add to bag · ${rs(price)}</button></div></div>`;
+}
+function rBag(){
+  const c=cartCalc();
+  const head=`<div class="pagehead"><button class="rb" data-act="tab" data-t="home" aria-label="Back">${IC.back}</button><h1>My Cart</h1><button class="rb" data-act="tab" data-t="shop" aria-label="Saved items">${IC.heart}</button></div>`;
+  if(!S.cart.length)return `<div class="screen"><div class="scroll">${head}<div class="empty">${art(byId('jhumka'),0).replace('<svg','<svg style="width:150px;border-radius:30px"')}<h2 class="h2">Your bag is empty</h2><p class="sub">Start with a complete look chosen for your Style ID. 10% off when you add all three.</p><button class="btn" data-act="addlook" data-id="${S.profile.pig}">Add ${LOOKS[S.profile.pig].name}</button><button class="link" data-act="tab" data-t="shop">Browse the shop</button></div></div></div>`;
+  const thr=999,pct=Math.min(100,c.net/thr*100);
+  return `<div class="screen"><div class="scroll">${head}
+   <div style="padding:14px 20px 0"><p class="sub" style="margin-bottom:8px">${c.net>=thr?'Free same-day delivery unlocked':`Add ${rs(thr-c.net)} more for free same-day delivery`}</p><div class="bar"><i style="width:${pct}%"></i></div></div>
+   ${S.cart.map((l,i)=>{const p=byId(l.id),sh=p.shades[l.si];return `<div class="citem"><div class="th" style="background:${tint(sh.c,17)}">${art(p,l.si,true)}</div><div class="d"><b>${p.name}</b><small>${sh.n}${l.size?' · '+l.size:''}${l.look?' · Look bundle, 10% off':''}</small><span class="pr num">${rs(p.price*l.q)}<s>was ${rs(p.mrp*l.q)}</s></span></div>
+     <div class="rt"><button class="trash" data-act="rm" data-i="${i}" aria-label="Remove ${p.name}">${IC.trash}</button><div class="stepper"><button data-act="qty" data-i="${i}" data-d="-1" aria-label="Decrease">${IC.minus}</button><span class="num">${l.q}</span><button class="plus" data-act="qty" data-i="${i}" data-d="1" aria-label="Increase">${IC.plus}</button></div></div></div>`}).join('')}
+   <div class="voucher"><span class="ib">${IC.gift}</span><input id="cpn" value="${S.coupon}" placeholder="Choose voucher: AURE100, FIRST10" aria-label="Voucher code"><button class="btn sm" data-act="coupon">Apply</button></div>
+   <div class="paycard"><h3>Payment details</h3>
+    <div><span>Subtotal</span><b class="num">${rs(c.sub)}</b></div>
+    ${c.bund?`<div class="sv"><span>Look bundle</span><b class="num">−${rs(c.bund)}</b></div>`:''}
+    ${c.cp?`<div class="sv"><span>Voucher ${S.coupon}</span><b class="num">−${rs(c.cp)}</b></div>`:''}
+    <div><span>Shipping</span><span style="color:var(--ink2)">Calculated at checkout</span></div>
+    <div class="tt"><span>Total amount</span><span class="num">${rs(c.net)}</span></div>
+    <div style="font-size:12.5px;color:var(--ink2)"><span>Earn <b style="color:var(--ink)">${c.pts} points</b> on this order</span></div></div>
+   <div style="padding:16px 20px 0"><button class="btn block" data-act="checkout">Go to checkout</button></div>
+  </div></div>`;
+}
+function rCheckout(){
+  const c=cartCalc();if(S.door&&!hasFashion())S.door=false;
+  const m=[['upi','UPI',IC.upi],['card','Card',IC.card],['cod','Cash',IC.cash]];
+  return `<div class="screen"><div class="scroll nobar" style="padding-bottom:170px">
+   <div class="pagehead"><button class="rb" data-act="back" aria-label="Back">${IC.back}</button><h1>Payment Method</h1><span></span></div>
+   <p class="sec" style="margin-top:20px">Add payment method</p>
+   <div class="methods" role="group" aria-label="Payment method">${m.map(([k,l,ic])=>`<button class="method" data-act="pay" data-k="${k}" aria-pressed="${S.pay===k}">${ic}${l}</button>`).join('')}</div>
+   ${S.pay==='card'?`<div class="cc" aria-label="Card preview"><span class="chipc"></span><div><div class="no num">4242 4242 4242 4242</div><div style="display:flex;justify-content:space-between;margin-top:12px"><span><small>Cardholder</small><b>${S.name.toUpperCase()}</b></span><span><small>Expires</small><b>12/30</b></span></div></div></div>`:''}
+   ${S.pay==='upi'?`<div class="voucher"><span class="ib">${IC.upi}</span><input value="demo@upi" aria-label="UPI ID" style="text-transform:none"></div>`:''}
+   ${S.pay==='cod'?`<div class="voucher"><span class="ib">${IC.cash}</span><span class="sub">Pay the rider in cash or UPI. A ₹40 handling fee applies.</span></div>`:''}
+   <p class="sec">Shipping to</p>
+   <div class="addr"><span class="ib">${IC.pin}</span><div><b>Home</b><div class="sub" style="font-size:12.5px">12, Palm Grove, Indiranagar, Bengaluru 560038</div></div></div>
+   <p class="sec">Delivery</p>
+   <div style="padding:0 20px">${[['express','Express in 30 min','Fashion and beauty from your nearest hub',79],['today','Today by 9 pm','Free over ₹999',c.net>=999?0:39],['tomorrow','Tomorrow','Standard',0]].map(([k,t,s,pr])=>`<button class="opt" data-act="ship" data-k="${k}" aria-pressed="${S.ship===k}"><span class="radio"></span><div class="d"><b>${t}</b><span>${s}</span></div><b class="num">${pr?rs(pr):'Free'}</b></button>`).join('')}
+   ${hasFashion()?`<button class="opt" data-act="door" aria-pressed="${S.door}" style="margin-top:8px"><span class="radio"></span><div class="d"><b>Try at door</b><span>Rider waits 10 minutes while you try fashion. Return on the spot.</span></div></button>`:''}</div>
+   <div class="paycard"><div><span>Items</span><b class="num">${rs(c.net)}</b></div><div><span>Delivery</span><b class="num">${c.ship?rs(c.ship):'Free'}</b></div>${c.cod?`<div><span>COD fee</span><b class="num">${rs(c.cod)}</b></div>`:''}<div class="tt"><span>Total payment</span><span class="num">${rs(c.total)}</span></div><span class="sub" style="font-size:12.5px">Demo payment. No money moves.</span></div>
+  </div>
+  <div class="buybar"><div class="p"><b class="num">${rs(c.total)}</b><span class="sub">+${c.pts} points</span></div><button class="btn" data-act="pay-now">${IC.lock} Confirm order</button></div></div>`;
+}
+function rSuccess(){
+  const o=S.order||{id:'AU-48213',total:0,pts:0,eta:'30 min'};const items=S._lastCart||[];
+  const steps=[['Order confirmed','We are packing your look'],['Packed','Quality-checked at your nearest hub'],['Out for delivery','Ravi is 6 minutes away'],['Delivered','Enjoy. Tell us how it fits']];
+  const tn=tierInfo(),mth={upi:'UPI',card:'card',cod:'cash on delivery'}[S.pay]||'UPI';
+  after=()=>{if(!S.trackRun){S.trackRun=true;[900,2400,4200,6200].forEach((d,i)=>setTimeout(()=>{if(S.screen==='success'){S.trackStep=i+1;view.querySelectorAll('.step').forEach((e,j)=>e.classList.toggle('on',j<=S.trackStep))}},d))}};
+  return `<div class="screen"><div class="scroll nobar" style="padding-bottom:40px">
+   <div class="pagehead"><span></span><h1>Payment Confirmation</h1><span></span></div>
+   <div class="okring"><i>${IC.check}</i></div>
+   <h1 class="h1" style="text-align:center;font-size:24px;margin-top:16px">Payment successful</h1>
+   <p class="sub" style="text-align:center;margin:6px 40px 0">Total amount paid by ${mth}. Order ${o.id} · ${o.eta}</p>
+   <div class="recp">${items.map(l=>`<div><span>${byId(l.id).name}${l.q>1?' ×'+l.q:''}</span><b class="num">${rs(byId(l.id).price*l.q)}</b></div>`).join('')}<div class="tt"><span>Total amount</span><span class="num">${rs(o.total)}</span></div></div>
+   <div class="paycard"><h3>Tracking</h3><div class="track" style="margin-top:0">${steps.map((s,i)=>`<div class="step ${i<=(S.trackStep||0)?'on':''}" style="color:var(--ink)"><span class="c" style="color:var(--dye)"><svg class="ico" viewBox="0 0 24 24" style="color:var(--on-dye)"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span><div><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join('')}</div></div>
+   <div class="paycard"><div style="display:flex;justify-content:space-between;align-items:center"><b class="h3" style="margin:0">+${o.pts} points earned</b><span class="pill solid">${tn.cur.n}</span></div><div class="bar"><i style="width:${tn.pct}%"></i></div><p class="sub" style="font-size:12.5px">${tn.next?`${tn.next.at-S.points} points to ${tn.next.n}. Early access to drops.`:'Top tier unlocked'}</p></div>
+   <div style="display:flex;gap:10px;padding:16px 20px 0"><button class="btn ghost" style="flex:1" data-act="finish">Back to home</button><button class="btn" style="flex:1" data-act="finish">Track order</button></div>
+  </div></div>`;
+}
+function rMe(){
+  const tn=tierInfo(),pr=S.profile,t=TONES[pr.tone];
+  const row=(ic,l,right,act,extra='')=>`<button class="mitem" ${act?`data-act="${act}"`:''} ${extra}><span class="ib">${ic}</span>${l}${right?`<span class="val">${right}</span>`:`<span class="ch">${IC.chev}</span>`}</button>`;
+  return `<div class="screen"><div class="scroll">
+   <div class="pagehead"><button class="rb" data-act="tab" data-t="home" aria-label="Back">${IC.back}</button><h1>Profile</h1><span></span></div>
+   <div style="display:flex;flex-direction:column;align-items:center;margin-top:14px"><div class="ava" style="width:84px;height:84px;font-size:32px">${S.name[0]}</div><b class="h2" style="margin-top:10px">${S.name}</b><span class="sub">ananya@example.com</span></div>
+   <div class="tier"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><span style="font-size:13px;opacity:.85">Rewards tier</span><div class="h1" style="font-size:36px;margin-top:2px">${tn.cur.n}</div></div><div style="text-align:right"><b class="h2 num">${S.points.toLocaleString('en-IN')}</b><div style="font-size:12px;opacity:.85">points</div></div></div><div class="bar" style="margin-top:18px"><i style="width:${tn.pct}%"></i></div><p style="font-size:13px;margin-top:8px">${tn.next?`${(tn.next.at-S.points).toLocaleString('en-IN')} points to ${tn.next.n}: early drops, free express, birthday shade`:'You are at the top tier'}</p></div>
+   <div class="mlist">
+    ${row(IC.scanf,'Style ID',`<i class="tonedot" style="width:22px;height:22px;background:${t.c}"></i>${t.n}, ${pr.under}`,'rescan')}
+    ${row(IC.body,'My fit',pr.body?`Top ${pr.body.top}, bottom ${pr.body.bottom}`:'Find my fit','fitstart')}
+    ${row(IC.store,'Stores near me','','storesgo')}
+    ${row(IC.pkg,'Orders','','orders')}
+    ${row(IC.heart,'Saved items',String(S.wish.size),'savedgo')}
+    ${row(IC.pin,'Addresses','1 saved','')}
+    ${row(IC.gift,'Refer a friend','AURE-ANAN25','copy')}
+    <div class="mitem" style="cursor:default"><span class="ib">${IC.spark}</span>My pigment<div class="dyes" role="group" aria-label="Pigment" style="margin-left:auto">${Object.keys(PIG).map(k=>`<button data-act="dye" data-k="${k}" aria-pressed="${pr.pig===k}" aria-label="${PIG[k].n}" style="background:${PIG[k].c};width:26px;height:26px"></button>`).join('')}</div></div>
+    ${row(IC.close,'Sign out','','signout')}
+   </div>
+   <p class="sub" style="margin:16px 24px 0;font-size:12.5px">Demo build. All products, prices, ratings and customers are synthetic placeholders. Placeholder photos from Wikimedia Commons: see media/CREDITS.txt (jhumka: SpeakingArch CC BY-SA 4.0; blush: Liwe-photos Photography CC BY-SA 3.0 de).</p>
+  </div></div>`;
+}
+/* ---- actions for the new layer ---- */
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-act="pay-now"]')){S._lastCart=S.cart.map(l=>({id:l.id,q:l.q}))}
+},true);
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const d=el.dataset;
+  ({
+   wnext(){go('login')},
+   wskip(){S.obStep=0;S.flooded=false;S.scanDone=false;go('onboard')},
+   authtoggle(){S.authMode=S.authMode==='up'?'login':'up';render()},
+   authsoon(){toast('Demo sign-in. Any details work')},
+   rescan(){S.obStep=3;S.scanMode='choose';S.scanDone=false;S.flooded=false;go('onboard')},
+   catgo(){S.filter=d.c;S.q='';S.tab='shop';S.screen='main';render()},
+   rm(){S.cart.splice(+d.i,1);render(true)},
+   orders(){toast('Your last order is tracked on the confirmation screen')},
+   savedgo(){S.tab='shop';render()},
+   signout(){S.profile.body=S.profile.body;go('welcome')}
+  })[d.act]?.();
+});
 setDye('rani');
 render();
+</script>
+<script>
+/* ============ STORE LOCATOR (customer side) ============ */
+Object.assign(IC,{
+ store:I('<path d="M4 9l1.500-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M4 9a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0A2.700 2.700 0 0 0 20 9"/><path d="M10 20v-5h4v5"/>'),
+ phone:I('<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+ nav:I('<path d="M3 11l18-8-8 18-2-8z"/>'),
+ share:I('<circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="6" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="M8.300 10.800l7.400-3.600M8.300 13.200l7.400 3.600"/>'),
+ clock:I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ msg:I('<path d="M4 5h16v11H9l-5 4z"/>')
+});
+Object.assign(S,{loc:{...AURE.DEFAULT_LOC,real:false},storeSel:null,storeProduct:null,storeFrom:'main',storeQ:'',storeCat:'All',storeOpenP:null,sheet:null,sheetSi:0,sheetSlot:'Within 2 hours',custPhone:'+91 90000 00000'});
+const nearList=()=>AURE.STORES.map(s=>({s,d:AURE.dist(S.loc.lat,S.loc.lng,s)})).sort((a,b)=>a.d-b.d);
+const dirLink=s=>`https://www.google.com/maps/dir/?api=1${S.loc.real?`&origin=${S.loc.lat},${S.loc.lng}`:''}&destination=${s.lat},${s.lng}`;
+const coord=(v,pos,neg)=>Math.abs(v).toFixed(4)+'° '+(v>=0?pos:neg);
+function useMyLocation(){
+  if(!navigator.geolocation){toast('Location is not available on this device');return}
+  toast('Finding you…');
+  navigator.geolocation.getCurrentPosition(p=>{S.loc={lat:p.coords.latitude,lng:p.coords.longitude,label:'Your location',real:true,acc:Math.round(p.coords.accuracy)};render(true);toast('Using your exact location')},
+   err=>toast(err.code===1?'Location blocked. Allow it in your browser':'Could not get your location'),{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
+}
+function storeMap(list,selId,single){
+  const B={la0:12.895,la1:13.025,ln0:77.54,ln1:77.78},W=360,Hh=single?190:250;
+  const X=g=>Math.max(8,Math.min(W-8,(g-B.ln0)/(B.ln1-B.ln0)*W)),Y=l=>Math.max(8,Math.min(Hh-8,(B.la1-l)/(B.la1-B.la0)*Hh));
+  const ux=X(S.loc.lng),uy=Y(S.loc.lat),sel=list.find(x=>x.s.id===selId);
+  return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Map of nearby stores">
+   <rect width="${W}" height="${Hh}" fill="#EAE6F5"/><ellipse cx="${W*.3}" cy="${Hh*.22}" rx="46" ry="22" fill="#D6DDF5"/><ellipse cx="${W*.78}" cy="${Hh*.78}" rx="52" ry="22" fill="#D9E8CC"/><ellipse cx="${W*.5}" cy="${Hh*.62}" rx="30" ry="16" fill="#D9E8CC"/>
+   <path d="M-10 ${Hh*.55}C80 ${Hh*.5} 160 ${Hh*.62} 240 ${Hh*.56}S330 ${Hh*.42} 380 ${Hh*.46}M60 -10C80 ${Hh*.4} 70 ${Hh*.7} 110 ${Hh+10}M190 -10C200 ${Hh*.4} 180 ${Hh*.7} 210 ${Hh+10}M300 -10C310 ${Hh*.4} 290 ${Hh*.7} 320 ${Hh+10}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+   ${sel?`<line x1="${ux}" y1="${uy}" x2="${X(sel.s.lng)}" y2="${Y(sel.s.lat)}" stroke="var(--dye)" stroke-width="2.4" stroke-dasharray="3 6" stroke-linecap="round"/>`:''}
+   ${list.map(({s},i)=>{const on=s.id===selId,x=X(s.lng),y=Y(s.lat);return `<g data-act="storepick" data-id="${s.id}" style="cursor:pointer" role="button" aria-label="${s.name}"><circle cx="${x}" cy="${y}" r="${on?17:13}" fill="${on?'var(--dye)':'#14122B'}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${on?13:11}" font-weight="800" fill="${on?'var(--on-dye)':'#fff'}">${i+1}</text>${on?`<text x="${x}" y="${y-22}" text-anchor="middle" font-size="12" font-weight="800" fill="#14122B" stroke="#EAE6F5" stroke-width="4" paint-order="stroke">${s.area}</text>`:''}</g>`}).join('')}
+   <g><circle cx="${ux}" cy="${uy}" r="16" fill="var(--dye)" opacity=".18"/><circle cx="${ux}" cy="${uy}" r="7" fill="#2D6BFF" stroke="#fff" stroke-width="3"/></g></svg>`;
+}
+function availBlock(s,pid){
+  if(!pid)return'';const p=AURE.prod(pid),st=AURE.getStock(s.id,pid),t=AURE.total(st),lv=AURE.prodLevel(st);
+  return `<div class="avail ${lv}"><span>${p.name}</span><span>${lv==='out'?'Out of stock':lv==='low'?`Low · ${t} left`:`In stock · ${t} units`}</span></div>`;
+}
+function rStores(){
+  const list=nearList(),selId=S.storeSel||list[0].s.id;const ctx=S.storeProduct&&AURE.prod(S.storeProduct);
+  return `<div class="screen"><div class="scroll nobar" style="padding-bottom:40px">
+   <div class="pagehead"><button class="rb" data-act="storesback" aria-label="Back">${IC.back}</button><h1>Stores near you</h1><span></span></div>
+   <div class="locbar"><span class="ib">${IC.pin}</span><div class="t"><b>${S.loc.real?'Your exact location':S.loc.label}</b><small>${S.loc.real?`${coord(S.loc.lat,'N','S')}, ${coord(S.loc.lng,'E','W')} · ±${S.loc.acc} m`:'Showing distance from the city centre'}</small></div><button class="btn sm" data-act="useloc">${S.loc.real?'Refresh':'Use my location'}</button></div>
+   ${ctx?`<div class="ctxchip">Checking: ${ctx.name}<button data-act="ctxclear" aria-label="Clear product">${IC.close}</button></div>`:''}
+   <div class="smap" id="smap">${storeMap(list,selId)}</div>
+   ${list.map(({s,d},i)=>{const open=AURE.isOpen(s);return `<article class="scard ${s.id===selId?'sel':''}"><div class="top"><span class="snum">${i+1}</span><div class="sinfo"><b>${s.name}</b><small>${s.area} · ${d.toFixed(1)} km · about ${AURE.driveMin(d)} min</small></div><span class="open ${open?'y':'n'}">${open?'Open':'Closed'}</span></div>
+     <p class="smeta">★ ${s.rating} · ${AURE.hoursText(s)}</p>${availBlock(s,S.storeProduct)}
+     <div class="sact"><a class="sbtn" href="${dirLink(s)}" target="_blank" rel="noopener">${IC.nav} Directions</a><a class="sbtn" href="tel:${s.phone.replace(/\s/g,'')}">${IC.phone} Call</a><button class="sbtn dark" data-act="storeopen" data-id="${s.id}">Check stock</button></div></article>`}).join('')}
+  </div></div>`;
+}
+function rStore(){
+  const s=AURE.store(S.storeSel),d=AURE.dist(S.loc.lat,S.loc.lng,s),open=AURE.isOpen(s);
+  const cats=['All','Lips','Cheeks','Eyes','Skin','Kurtas','Dresses','Accessories'];
+  const items=AURE.CATALOG.filter(p=>(S.storeCat==='All'||p.cat===S.storeCat)&&(!S.storeQ||(p.name+p.cat).toLowerCase().includes(S.storeQ.toLowerCase())));
+  const mine=AURE.reservations().filter(r=>r.store===s.id&&r.customer===S.name),mineR=AURE.restocks().filter(r=>r.store===s.id&&r.customer===S.name);
+  const rst={Reserved:['Held for you','low'],Ready:['Ready for pickup','in'],Collected:['Collected','in'],Cancelled:['Cancelled','out']},qst={Open:['Requested','low'],Ordered:['Restock ordered','low'],Fulfilled:['Back in stock','in'],Declined:['Not available','out']};
+  return `<div class="screen"><div class="scroll nobar" style="padding-bottom:40px">
+   <div class="pagehead"><button class="rb" data-act="storeback" aria-label="Back">${IC.back}</button><h1>${s.area} store</h1><button class="rb" data-act="storeshare" data-id="${s.id}" aria-label="Share location">${IC.share}</button></div>
+   <div class="smap" style="margin-top:14px">${storeMap([{s}],s.id,true)}</div>
+   <div class="paycard" style="margin-top:12px"><div style="align-items:center"><div><h3 style="margin:0;font-size:20px">${s.name}</h3><span class="sub" style="font-size:12.5px">${d.toFixed(1)} km from ${S.loc.real?'you':'the city centre'} · about ${AURE.driveMin(d)} min</span></div><span class="open ${open?'y':'n'}">${open?'Open':'Closed'}</span></div>
+    <div class="infr" style="padding:0;border:0"><span>${IC.pin}</span><div style="flex:1"><b>${s.addr}</b><small class="num">${coord(s.lat,'N','S')}, ${coord(s.lng,'E','W')}</small></div></div>
+    <div class="infr" style="padding:0;border:0"><span>${IC.clock}</span><div style="flex:1"><b>Today ${AURE.hoursText(s)}</b><small>${open?'Open now':'Closed now'} · ★ ${s.rating}</small></div></div>
+    <div class="infr" style="padding:0;border:0"><span>${IC.phone}</span><div style="flex:1"><b class="num">${s.phone}</b><small>Manager: ${s.manager}</small></div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${s.amen.map(a=>`<span class="pill solid">${a}</span>`).join('')}</div>
+    <div class="sact" style="margin-top:2px"><a class="sbtn dark" href="${dirLink(s)}" target="_blank" rel="noopener">${IC.nav} Directions</a><a class="sbtn" href="tel:${s.phone.replace(/\s/g,'')}">${IC.phone} Call</a><button class="sbtn" data-act="storemsg" data-id="${s.id}">${IC.msg} Message</button></div></div>
+   <h2 class="sec">Check a product</h2>
+   <label class="search" style="margin-top:0">${IC.search}<input id="sq" type="search" placeholder="Search this store's stock" value="${S.storeQ}" aria-label="Search store stock"></label>
+   <div class="chips" role="group" aria-label="Categories">${cats.map(c=>`<button class="chip" data-act="storecat" data-c="${c}" aria-pressed="${S.storeCat===c}">${c}</button>`).join('')}</div>
+   ${items.map(p=>{const st=AURE.getStock(s.id,p.id),t=AURE.total(st),lv=AURE.prodLevel(st),ip=byId(p.id),open2=S.storeOpenP===p.id;
+     return `<button class="prow" data-act="storeprod" data-id="${p.id}" aria-expanded="${open2}"><span class="th" style="background:${tint(ip.shades[0].c,17)}">${art(ip,0,true)}</span><span class="d"><b>${p.name}</b><small>${rs(p.price)} · ${p.shades.length} ${p.fashion?'colours':'shades'}</small></span><span class="lvl ${lv}">${lv==='out'?'Out of stock':lv==='low'?`Low · ${t}`:`${t} in stock`}</span></button>${open2?`<div class="shx">${p.shades.map((n,i)=>{const q=st[i],l=AURE.level(q);return `<div class="shr"><i style="background:${p.colors[i]}"></i><span>${n}</span><b>${q<=0?'Out':q+' left'}</b>${q>0?`<button class="mini" data-act="sheet" data-t="reserve" data-p="${p.id}" data-i="${i}">Reserve</button>`:''}${q<=3?`<button class="mini alt" data-act="sheet" data-t="restock" data-p="${p.id}" data-i="${i}">${q<=0?'Ask restock':'Restock'}</button>`:''}</div>`}).join('')}</div>`:''}`}).join('')||'<div class="empty"><p class="sub">No products match.</p></div>'}
+   <h2 class="sec">Your activity here</h2>
+   <div class="paycard" style="margin-top:0">${[...mine.map(r=>({t:r.ts,h:`Pickup ${r.id}`,s:`${AURE.prod(r.pid).name} · ${AURE.prod(r.pid).shades[r.si]} · ${r.slot}`,st:rst[r.status]})),...mineR.map(r=>({t:r.ts,h:`Restock ${r.id}`,s:`${AURE.prod(r.pid).name} · ${AURE.prod(r.pid).shades[r.si]}`,st:qst[r.status]}))].sort((a,b)=>b.t-a.t).map(a=>`<div class="actrow" style="display:flex"><div class="d"><b>${a.h}</b><small>${a.s} · ${AURE.ago(a.t)}</small></div><span class="lvl ${a.st[1]}">${a.st[0]}</span></div>`).join('')||'<span class="sub">Nothing yet. Reserve an item to pick up, or ask the store to restock one.</span>'}</div>
+  </div>${sheetHtml(s)}</div>`;
+}
+function sheetHtml(s){
+  const sh=S.sheet;if(!sh)return'';const p=AURE.prod(sh.pid),ip=byId(sh.pid),st=AURE.getStock(s.id,sh.pid);
+  const slots=['Within 2 hours','Today evening','Tomorrow'];
+  const shades=`<div class="heaps" style="padding:4px 0 8px">${p.shades.map((n,i)=>`<button class="heapbtn" data-act="sheetsi" data-i="${i}" aria-pressed="${S.sheetSi===i}">${heap(p.colors[i],i+3)}<span class="nm">${n}</span><span class="mt" style="color:${st[i]>0?'var(--mehendi)':'var(--sindoor)'}">${st[i]>0?st[i]+' left':'Out'}</span></button>`).join('')}</div>`;
+  if(sh.type==='reserve'){const ok=st[S.sheetSi]>0;return `<div class="sov" data-act="sheetclose"><div class="sheet2"><div class="gb"></div><h2 class="h2">Reserve to pick up</h2><p class="sub" style="margin-top:4px">${p.name} at ${s.area}. Held for 24 hours. Pay in store.</p>${shades}
+   <p class="h3" style="margin:6px 0 8px">Pick-up time</p><div class="chips" style="padding:0 0 10px">${slots.map(x=>`<button class="chip" data-act="sheetslot" data-s="${x}" aria-pressed="${S.sheetSlot===x}">${x}</button>`).join('')}</div>
+   <button class="btn block" data-act="reserveok" ${ok?'':'disabled'}>${ok?'Reserve at '+s.area:'Pick a shade in stock'}</button></div></div>`}
+  return `<div class="sov" data-act="sheetclose"><div class="sheet2"><div class="gb"></div><h2 class="h2">Ask for a restock</h2><p class="sub" style="margin-top:4px">${s.name} will see your request and tell you when ${p.name} is back.</p>${shades}
+   <label for="rmsg" class="sub" style="display:block;margin:6px 0 6px;font-weight:700">Message (optional)</label><input id="rmsg" class="field" placeholder="For example: needed before Saturday" style="margin-top:0">
+   <button class="btn block" style="margin-top:16px" data-act="restockok">Request restock</button></div></div>`;
+}
+/* ---- actions ---- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const d=el.dataset;
+  ({
+   storesgo(){S.storeFrom=S.screen==='main'?'main':S.storeFrom;S.storeProduct=null;S.storeSel=null;S.screen='stores';render()},
+   pdpstores(){S.storeProduct=S.pdp;S.storeFrom='pdp';S.storeSel=null;S.screen='stores';render()},
+   storesback(){S.screen=S.storeFrom==='pdp'?'pdp':'main';render()},
+   useloc(){useMyLocation()},
+   ctxclear(){S.storeProduct=null;render(true)},
+   storepick(){S.storeSel=d.id;render(true)},
+   storeopen(){S.storeSel=d.id;S.storeQ='';S.storeCat='All';S.storeOpenP=S.storeProduct;S.sheet=null;S.screen='store';render()},
+   storeback(){S.screen='stores';S.sheet=null;render()},
+   storeshare(){const s=AURE.store(d.id);const t=`${s.name}, ${s.addr}. https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`;if(navigator.share)navigator.share({title:s.name,text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('Store location copied')}catch(x){toast('Copy not available here')}}},
+   storemsg(){const s=AURE.store(d.id);toast(`Message sent to ${s.manager} at ${s.area}`)},
+   storecat(){S.storeCat=d.c;render(true)},
+   storeprod(){S.storeOpenP=S.storeOpenP===d.id?null:d.id;render(true)},
+   sheet(){S.sheet={type:d.t,pid:d.p};S.sheetSi=+d.i;S.sheetSlot='Within 2 hours';render(true)},
+   sheetsi(){S.sheetSi=+d.i;render(true)},
+   sheetslot(){S.sheetSlot=d.s;render(true)},
+   sheetclose(){if(e.target===el){S.sheet=null;render(true)}},
+   reserveok(){const sh=S.sheet,r=AURE.addReservation({store:S.storeSel,pid:sh.pid,si:S.sheetSi,customer:S.name,phone:S.custPhone,slot:S.sheetSlot});S.sheet=null;render(true);toast(`Reserved. Code ${r.id}`);burst(195,600,[PIG[S.profile.pig].c,'#fff'])},
+   restockok(){const sh=S.sheet,msg=($('#rmsg')||{}).value||'';const r=AURE.addRestock({store:S.storeSel,pid:sh.pid,si:S.sheetSi,customer:S.name,phone:S.custPhone,msg});S.sheet=null;render(true);toast(`Request ${r.id} sent to the store`)}
+  })[d.act]?.();
+});
+document.addEventListener('input',e=>{if(e.target.id==='sq'){S.storeQ=e.target.value;const pos=e.target.selectionStart;render(true);const i=$('#sq');i.focus();i.setSelectionRange(pos,pos)}});
+addEventListener('storage',()=>{if(S.screen==='store'||S.screen==='stores')render(true)});
 </script>
 </body>
 </html>
