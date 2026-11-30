@@ -172,7 +172,7 @@ function rHome(){
    <p class="demo">Demo personas, not real people.</p>
 
    <div class="nvsec"><h2>${IC.flame} #WearingAURÉ</h2><button class="nvsee" data-act="nvshare">Share yours ${IC.chev}</button></div>
-   <div class="ugc">${UGC.map(([id,h,l,v])=>`<button class="ug" data-act="pdp" data-id="${id}" aria-label="Shop ${byId(id).name} from ${h}">${art(byId(id),shadeFor(byId(id)))}${v?`<span class="play glass">${IC.play}</span>`:''}<span class="ov glass"><b>${h}</b><span>${IC.heart}${l}</span></span></button>`).join('')}</div>
+   <div class="nvrow">${UGC.map(([id,h,l],i)=>{const p=byId(id);return `<button class="rth" data-act="nvreel" data-i="${i}" aria-label="Watch ${h} wearing ${p.name}">${art(p,shadeFor(p))}<span class="rpl glass">${IC.play}</span><span class="rvw">${IC.play}${l}</span><span class="rpr glass-w"><b>${p.name}</b><em class="num">${rs(p.price)}</em></span></button>`}).join("")}</div>
 
    <div class="nvsec"><h2>Curated looks</h2><button class="nvsee" data-act="tab" data-t="shop">More ${IC.chev}</button></div>
    <div class="nvrow">${Object.values(LOOKS).map(l=>{const pz=lookPrice(l);return `<article class="lk nvcard"><div class="tri">${l.items.map(([id,si])=>`<div>${art(byId(id),si)}</div>`).join('')}</div><b>${l.name}</b><small>${l.note} · 3 pieces</small>
@@ -630,3 +630,19 @@ document.addEventListener('click',e=>{
 /* PDP should open at quantity 1 */
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act="pdp"]');if(el){S.pdpQ=1;S.eng='';S.pdpGift=false}},true);
 if(S.screen)render();
+
+/* ---------- reels: one per screen, vertical snap, shoppable ---------- */
+const CAPS=['Sangeet ready in 10 minutes. Rani lips + chanderi set.','My everyday matte. Lasts through two coffees.','Peach Kulfi blush, tapped on with fingers. That glow.','Linen slip for brunch, jhumka for drama.','Tiny jhumkas, big wedding energy.','Gold Dust on the lid, kohl on the waterline. Done.'];
+function rReelsX(){
+  return `<div class="reels" id="reels">${UGC.map(([id,h,l],i)=>{const p=byId(id),liked=S.wish.has(p.id);return `<section class="reel" data-i="${i}">
+   <div class="rimg">${art(p,shadeFor(p))}</div><div class="rshade"></div>
+   <div class="rbar">${UGC.map((_,j)=>`<i class="${j<i?'done':j===i?'now':''}"></i>`).join('')}</div>
+   <div class="rtop">${back('nvback')}<b>#WearingAURÉ</b><span class="nvib glass" style="color:#fff;box-shadow:none">${IC.cam}</span></div>
+   <div class="rside"><button data-act="wish" data-id="${p.id}" aria-pressed="${liked}" aria-label="Like">${IC.heart}<small>${l}</small></button><button data-act="nvsoon" data-m="Comments open here" aria-label="Comments">${IC.chat}<small>${48+i*7}</small></button><button data-act="nvshare" aria-label="Share">${IC.share2}<small>Share</small></button><button data-act="nvsoon" data-m="Saved to your looks" aria-label="Save">${IC.bookmark}<small>Save</small></button></div>
+   <div class="rcap"><div class="who"><span class="nvavatar" style="width:34px;height:34px;font-size:13px">${h[1].toUpperCase()}</span><b>${h}</b><button class="fol" data-act="nvsoon" data-m="Following ${h}">Follow</button></div><p>${CAPS[i]}</p></div>
+   <div class="rprod glass-w"><button class="th" data-act="pdp" data-id="${p.id}" aria-label="${p.name}">${art(p,shadeFor(p))}</button><span class="m"><b>${p.name}</b><span class="num"><em>${rs(p.price)}</em><s>${rs(p.mrp)}</s><i>-${offOf(p)}%</i></span></span><button class="btn" data-act="qadd" data-id="${p.id}">${IC.cart} Add</button></div>
+  </section>`}).join('')}</div>`;
+}
+XS.reels=rReelsX;
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act="nvreel"]');if(!el)return;S.reelI=+el.dataset.i;nvGo('reels');requestAnimationFrame(()=>{const r=$('#reels');if(r)r.scrollTop=S.reelI*r.clientHeight})});
+const _rr4=render;render=function(k){const r=$('#reels'),top=r?r.scrollTop:0;_rr4(k);const n=$('#reels');if(n&&k)n.scrollTop=top;if(S.screen==='reels'){$('#status').style.color='#fff'}};

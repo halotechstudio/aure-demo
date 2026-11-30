@@ -580,7 +580,7 @@ details p{margin-top:8px;color:var(--ink2);line-height:1.5}
 :focus-visible{outline:2px solid var(--dye);outline-offset:2px}
 ::selection{background:var(--dye);color:var(--on-dye)}
 </style>
-<link rel="stylesheet" href="novara.css?v=6">
+<link rel="stylesheet" href="novara.css?v=7">
 </head>
 <body>
 
@@ -1917,6 +1917,6 @@ function banners(){
   return `<div class="banners" role="region" aria-label="Offers" tabindex="0">${B.map(b=>`<button class="banner" style="--bg:${b.bg};--on:${b.on}" data-act="${b.act}" ${b.data||''} aria-label="${b.t}. ${b.cta}"><div class="bart" aria-hidden="true">${b.art.map(([c,s])=>heap(c,s)).join('')}</div><img class="bph" src="media/${b.photo}" alt="" style="object-position:${b.pos}" loading="lazy" onerror="this.remove()"><div style="position:relative"><h3>${b.t}</h3><p>${b.p}</p></div><span class="go">${b.cta} ${IC.chev.replace('class="ico"','class="ico" style="width:15px;height:15px;stroke-width:2.4"')}</span></button>`).join('')}</div><div class="bdots" aria-hidden="true">${B.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;
 }
 </script>
-<script src="novara.js?v=5"></script>
+<script src="novara.js?v=7"></script>
 </body>
 </html>
