@@ -505,13 +505,13 @@ details p{margin-top:8px;color:var(--ink2);line-height:1.5}
 .btn{background:var(--dye);height:54px;border-radius:27px;font-weight:600;font-size:15.5px;box-shadow:0 12px 22px -12px color-mix(in srgb,var(--dye) 80%,#000)}
 .h1{font-weight:700;letter-spacing:-.02em;font-size:28px;line-height:1.15}
 .sec{font-weight:700;font-size:18px;letter-spacing:-.01em}
-.link{text-decoration:none;font-weight:600}
+.link{text-decoration:none;font-weight:600;color:color-mix(in srgb,var(--dye) 78%,#000)}
 .status[data-home=true]{color:var(--on-dye)!important}
 .status.solid[data-home=true]{background:var(--dye)}
 /* colour picker */
 .nvp .inner{padding:62px 22px 26px}
 .nvp .progress i{background:color-mix(in srgb,var(--dye) 18%,#fff)}.nvp .progress i.on{background:var(--dye)}
-.pvwrap{margin:18px -6px 0;height:300px;overflow:hidden;position:relative;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.pvwrap{margin:18px -6px 0;height:372px;overflow:hidden;position:relative;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
 .pv{background:var(--ground,#fff);border-radius:30px;box-shadow:0 0 0 7px #0A0A0A,0 0 0 8px #3c3a44,0 24px 40px -22px #0a0a0a88;overflow:hidden;margin:6px 8px 0;padding-bottom:20px;background:#FFF;transition:none}
 .pvh{background:var(--dye);color:var(--on-dye);padding:20px 14px 52px;display:flex;align-items:center;gap:8px;border-radius:0 0 24px 24px}
 .pvl{flex:1;display:flex;align-items:center;gap:7px}.pvl .ico{width:17px;height:17px}.pvl small{display:block;font-size:9px;opacity:.85;line-height:1.1}.pvl b{font-size:12px;font-weight:600;line-height:1.2}
@@ -539,7 +539,7 @@ details p{margin-top:8px;color:var(--ink2);line-height:1.5}
 .nvchk{display:flex;align-items:center;gap:8px;font-weight:500;position:relative;cursor:pointer}.nvchk input{position:absolute;opacity:0}.nvchk i{width:18px;height:18px;border-radius:5px;background:var(--dye);color:var(--on-dye);display:grid;place-items:center}.nvchk i .ico{width:13px;height:13px;stroke-width:3}.nvchk input:not(:checked)+i{background:#fff;box-shadow:inset 0 0 0 1.5px #cfcad6}.nvchk input:not(:checked)+i .ico{display:none}.nvchk input:focus-visible+i{outline:2px solid var(--dye);outline-offset:2px}
 .nvor{text-align:center;color:#8d8798;font-size:12px;margin:16px 0 12px}
 .nvsoc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.nvsoc button{height:50px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #E7E4EC;display:grid;place-items:center;background:#fff}
-.nvface{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--dye-soft);font-size:13px}.nvface b{flex:1;font-weight:500}.nvface span{color:var(--dye);display:grid}.nvface .sw{background:var(--dye)}.nvface .sw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.nvface{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--dye-soft);font-size:13px}.nvface b{flex:1;font-weight:500}.nvface span{color:var(--dye);display:grid}.nvface .sw{background:var(--dye)}.nvface .sw::after{transform:translateX(16px)}.nvf input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fff inset;-webkit-text-fill-color:var(--ink)}
 .nvguest{align-self:center;margin-top:16px;color:var(--dye);font-size:14px;padding:6px 10px}
 .nvterms{text-align:center;color:#8d8798;font-size:11px;margin-top:10px;line-height:1.5}.nvterms b{color:var(--dye);font-weight:600}
 /* home header */
@@ -558,8 +558,8 @@ details p{margin-top:8px;color:var(--ink2);line-height:1.5}
 .tab span{display:block;font-size:10.5px;font-weight:500;line-height:1}
 .tab[aria-current=page]{background:none;color:var(--dye)}.tab[aria-current=page] span{font-weight:700}
 .tab .badge{top:6px;right:calc(50% - 22px)}
-.tab.fab{height:78px;justify-content:flex-end;padding-bottom:9px}
-.tab .fabc{width:58px;height:58px;border-radius:50%;background:var(--dye);color:var(--on-dye);display:grid;place-items:center;margin-top:-34px;box-shadow:0 0 0 6px #fff,0 14px 22px -8px color-mix(in srgb,var(--dye) 85%,#000);font-style:normal}
+.tab.fab{height:78px;justify-content:flex-end;padding-bottom:10px;gap:6px}
+.tab .fabc{width:56px;height:56px;border-radius:50%;background:var(--dye);color:var(--on-dye);display:grid;place-items:center;margin-top:-44px;box-shadow:0 0 0 6px #fff,0 14px 22px -8px color-mix(in srgb,var(--dye) 85%,#000);font-style:normal}
 .tab .fabc .ico{width:26px;height:26px}
 .tab.fab[aria-current=page] .fabc{box-shadow:0 0 0 6px #fff,0 0 0 8px var(--dye-mid),0 14px 22px -8px color-mix(in srgb,var(--dye) 85%,#000)}
 /* product cards */
@@ -1584,7 +1584,7 @@ function rPigment(){
   const bars=`<div class="progress" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i<=S.obStep?'on':''}"></i>`).join('')}</div>`;
   const preview=`<div class="pv" style="--dye:${p.c};--on-dye:${p.on};--dye-soft:color-mix(in srgb,${p.c} 12%,#fff)" aria-hidden="true">
     <div class="pvh"><div class="pvl">${IC.pin}<span><small>Deliver to</small><b>Home, Indiranagar</b></span></div><i class="pvb">${IC.bell}</i><i class="pvb">${IC.bag}</i></div>
-    <div class="pvs">${IC.search}<span>Search products, brands and shades</span></div>
+    <div class="pvs">${IC.search}<span>Search beauty, fashion, brands</span></div>
     <div class="pvbn"><div><small>Festive edit</small><b>Up to <em>40%</em> off</b><i>Shop now</i></div><img src="media/kurta.jpg" alt="" onerror="this.remove()"></div>
     <div class="pvp"><div><img src="media/serum.jpg" alt="" onerror="this.remove()"><b>Haldi Glow Serum</b><span>₹899 <s>₹1,099</s></span></div><div><img src="media/lip.jpg" alt="" onerror="this.remove()"><b>Velvet Matte Lip</b><span>₹699 <s>₹799</s></span></div></div></div>`;
   const sw=Object.keys(PIG).map(x=>`<button class="swb" data-act="pigsel" data-k="${x}" aria-pressed="${k===x}" aria-label="${PIG[x].n}"><i style="background:${PIG[x].c};color:${PIG[x].on};--c:${PIG[x].c}">${k===x?IC.check:''}</i><span>${PIG[x].n}</span></button>`).join('');
@@ -1641,7 +1641,7 @@ function rHome(){
     <button class="nib" data-act="notify" aria-label="Notifications">${IC.bell}<i class="nbadge nd"></i></button>
     <button class="nib" data-act="tab" data-t="bag" aria-label="Bag">${IC.bag}${cartCount()?`<i class="nbadge">${cartCount()}</i>`:''}</button>
     <span class="nava" aria-hidden="true">${S.name[0]}</span></div>
-    <div class="nsearch"><button class="nsp" data-act="tab" data-t="shop">${IC.search}<span>Search products, brands and shades</span></button><button class="nr" data-act="rescan" aria-label="Scan skin tone">${IC.cam}</button><button class="nr" data-act="micsoon" aria-label="Voice search">${IC.mic}</button></div></header>
+    <div class="nsearch"><button class="nsp" data-act="tab" data-t="shop">${IC.search}<span>Search beauty, fashion, brands</span></button><button class="nr" data-act="rescan" aria-label="Scan skin tone">${IC.cam}</button><button class="nr" data-act="micsoon" aria-label="Voice search">${IC.mic}</button></div></header>
    <button class="scanpill" data-act="rescan"><span class="ib">${IC.scanf}</span>Test your skin tone with AI<span class="ch">${IC.chev}</span></button>
    <div class="feats" role="region" aria-label="Featured looks" tabindex="0">${list.map((l,i)=>{const c=PIG[l.id];return `<article class="feat"><button class="featimg" style="--bg:${c.c};--on:${c.on}" data-act="lookopen" data-id="${l.id}" aria-label="${l.name}">${grain().replace('class="grain"','class="grain" style="position:absolute;inset:0;width:100%;height:100%;opacity:.3;mix-blend-mode:soft-light"')}<div class="fart">${lookArt(l)}</div><span class="ftitle">${l.name}<i class="fcart">${IC.bag}</i></span></button>
      <div class="fmeta"><div class="avs" aria-hidden="true">${AVC.map((c2,k)=>`<i style="background:${c2}">${'AMR'[k]}</i>`).join('')}<b>+300</b></div><div class="ftxt"><b>Happy customers</b><span>${i===0?'Picked for you':'Wear this look'} · ${rs(lookPrice(l)*.9)}</span></div><button class="fplus" data-act="addlook" data-id="${l.id}" aria-label="Add ${l.name} to bag">+</button></div></article>`}).join('')}</div>
