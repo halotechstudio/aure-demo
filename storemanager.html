@@ -251,7 +251,7 @@ function rLogin(){
 function rToday(){
   const s=st(),sales=todaySales(),rev=sales.reduce((a,o)=>a+o.total,0),ff=A.footToday(M.store),conv=ff?Math.round(sales.length/ff*100):0,atv=sales.length?rev/sales.length:0;
   const pct=Math.min(100,rev/s.target*100),hrsLeft=Math.max(0,s.hours[1]-(new Date().getHours()+new Date().getMinutes()/60));
-  const e=A.earnings(M.store),on=myOnline(),pk=myPick(),ap=myAp().filter(a=>['Requested','Confirmed'].includes(a.status)),rq=myRq(),low=lowItems();
+  const e=A.earnings(M.store),on=myOnline().filter(o=>['Placed','Accepted','Packed'].includes(o.status)),pk=myPick(),ap=myAp().filter(a=>['Requested','Confirmed'].includes(a.status)),rq=myRq(),low=lowItems();
   const nextAp=ap.find(a=>a.status==='Requested')||ap[0];const hr=new Date().getHours();
   const staffSales=s.staff.map(n=>({n,v:sales.filter(o=>o.staff===n).reduce((a,o)=>a+o.total,0),b:sales.filter(o=>o.staff===n).length}));
   const feed=A.events().filter(x=>!x.store||x.store===M.store).slice(0,6);const todo=on.length+pk.filter(r=>r.status==='Reserved').length+rq.filter(r=>r.status==='Open').length+ap.filter(a=>a.status==='Requested').length;
