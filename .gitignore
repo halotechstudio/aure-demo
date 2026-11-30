@@ -1,0 +1,5 @@
+_test/
+media/raw/
+.impeccable/
+.claude/
+*.log
