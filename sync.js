@@ -20,7 +20,7 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 let lastSig='';
 function pushProfile(){
   const t=TONES[S.profile.tone]||{},c=A.customer(ME)||{};
-  const p={id:ME,name:'Ananya Rao',app:true,shade:t.n,code:t.code,under:S.profile.under,points:S.points,mem:S.mem||[],wish:[...S.wish]};
+  const p={id:ME,app:true,shade:t.n,code:t.code,under:S.profile.under,points:S.points,mem:S.mem||[],wish:[...S.wish]};
   const sig=JSON.stringify([p.shade,p.code,p.under,p.points,p.mem,p.wish]);
   if(sig!==lastSig&&JSON.stringify([c.shade,c.code,c.under,c.points,c.mem,c.wish])!==sig){lastSig=sig;A.upsertCustomer(p)}else lastSig=sig;
 }
@@ -76,7 +76,9 @@ const _rH=rHome;
 rHome=function(){
   let h=_rH();const live=A.notifsFor(ME).filter(n=>!n.read).length,n=live+(S.nvRead?0:3);
   h=h.replace(/aria-label="Notifications, \d+ new">([\s\S]*?)(?:<i class="nbadge">\d+<\/i>)?<\/button>/,(m,inner)=>`aria-label="Notifications, ${n} new">${inner.replace(/<i class="nbadge">\d+<\/i>/,'')}${n?`<i class="nbadge">${n}</i>`:''}</button>`);
-  h=h.replace('<button class="strip nvcard" data-act="storesgo">',`<button class="strip nvcard" data-act="nvgo" data-s="book"><span class="ic">${IC.cal}</span><span><b>Book a makeover or a consult</b><small>Bridal trials, draping, alterations and free shade consults at your nearest AURÉ.</small></span>${IC.chev}</button><button class="strip nvcard" data-act="storesgo">`);
+  const BK=`<button class="strip nvcard" data-act="nvgo" data-s="book"><span class="ic">${IC.cal}</span><span><b>Book a makeover or a consult</b><small>Bridal trials, draping, alterations and free shade consults at your nearest AURÉ.</small></span>${IC.chev}</button>`;
+  const fi=h.indexOf('Flash Deals'),si=fi>-1?h.lastIndexOf('<div class="nvsec">',fi):-1;
+  h=si>-1?h.slice(0,si)+BK+h.slice(si):h.replace('<button class="strip nvcard" data-act="storesgo">',BK+'<button class="strip nvcard" data-act="storesgo">');
   return h;
 };
 
@@ -97,7 +99,7 @@ XS.book=function(){
 
 /* ---- one order history across channels ---- */
 XS.orders=function(){
-  const l=A.orders().filter(o=>o.cust===ME).sort((a,b)=>b.ts-a.ts),pk=A.reservations().filter(r=>r.customer==='Ananya'&&r.status!=='Cancelled');
+  const l=A.orders().filter(o=>o.cust===ME).sort((a,b)=>b.ts-a.ts),pk=A.reservations().filter(r=>(r.cust===ME||r.customer==='Ananya')&&r.status!=='Cancelled');
   const lbl={online:'Delivery',store:'Bought in store',endless:'Ordered in store, shipping home'};
   return `<div class="screen"><div class="scroll"><div class="nvin">
    <div class="nvbar">${back('nvback')}<h1>My orders</h1><span></span></div>
@@ -126,7 +128,10 @@ document.addEventListener('click',e=>{
 
 /* ---- keep in step with the other apps ---- */
 const _rr=render;
-render=function(k){_rr(k);pushProfile()};
+render=function(k){_rr(k);pushProfile();const st=document.getElementById('status');if(st)st.dataset.scr=S.screen+(S.screen==='main'?'-'+S.tab:'');const ph=document.getElementById('phone');if(ph)ph.scrollTop=0};
+setInterval(()=>{try{A.autopilot()}catch(e){}},3000);
+const _ar=A.addReservation,_aq=A.addRestock;A.addReservation=r=>_ar({...r,cust:ME});A.addRestock=r=>_aq({...r,cust:ME});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="wskip"]');if(!b)return;const n=document.getElementById('ln'),em=document.getElementById('le');if(n&&n.value.trim()){const full=n.value.trim();S.name=full.split(' ')[0];A.upsertCustomer({id:ME,name:full.includes(' ')?full:full+' Rao'})}if(em&&em.value.trim())S.email=em.value.trim()},true);
 A.on(()=>{
   const c=A.customer(ME),before=S.points;pullProfile();checkNew();
   const f=document.activeElement;if(f&&['INPUT','TEXTAREA'].includes(f.tagName))return;

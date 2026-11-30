@@ -193,3 +193,14 @@
 .obwill b{font-family:var(--serif);font-weight:500;font-size:17px;color:var(--ink)}
 .obwill span{display:flex;gap:8px;align-items:flex-start}.obwill .ico{width:16px;height:16px;color:var(--ink);flex:none;margin-top:2px}
 .phone *{scrollbar-width:none}.phone *::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* user-testing fixes */
+.phone{overflow:clip}#fx{height:100%!important;width:100%!important}
+@media (max-width:520px){.status span{visibility:hidden}}
+.status[data-scr=onboard],.status[data-scr=login],.status[data-scr=checkout],.status[data-scr=search],.status[data-scr=reviews],.status[data-scr=notifs],.status[data-scr=offers],.status[data-scr=rewards],.status[data-scr=gifts],.status[data-scr=ai],.status[data-scr=book],.status[data-scr=orders],.status[data-scr=fit],.status[data-scr=main-shop],.status[data-scr=main-bag],.status[data-scr=main-me],.status[data-scr=stores],.status[data-scr=store]{background:linear-gradient(var(--ivory) 58%,#faf8f500)}
+.tab.fab{justify-content:flex-end;padding-bottom:4px}.tab.fab span{visibility:visible;font-weight:700;color:var(--ink)}
+.nvlogo i{background:var(--ink);box-shadow:0 12px 22px -12px #14111699}
+.nvface{background:var(--soft)}.nvface span{color:var(--ink)}.nvface .sw{background:var(--ink)}
+.nvchk i{background:var(--ink)}.nvrow .link,.nvguest,.nvterms b,.nvseg button[aria-selected=true]{color:var(--ink)}
+.obh i,.nhi i{color:var(--dye)}
+.nwel .chipf{white-space:nowrap}

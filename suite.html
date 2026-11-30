@@ -6,7 +6,7 @@
 <meta name="description" content="Three AURÉ apps working as one: customer app, store app and ops console, with the product document by HALO Studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
-<script src="shared.js?v=10"></script>
+<script src="shared.js?v=14"></script>
 <style>
 :root{--ink:#141116;--ink2:#5C5660;--mute:#8F8890;--hair:#E7E1DA;--ivory:#FAF8F5;--soft:#F3EFEA;--accent:#F00E83;--halo:#FF5B2E;--ok:#1F8A4C;
  --sans:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;--serif:'Fraunces',Georgia,serif;--ease:cubic-bezier(.16,1,.3,1)}
@@ -108,6 +108,9 @@ td:first-child{font-weight:600}
 .halo{display:flex;align-items:center;gap:14px;margin-top:60px;padding:22px;border-radius:20px;background:linear-gradient(135deg,#F2F2F4,#E4E5EA);box-shadow:inset 0 1px 0 #fff}
 .halo svg{width:44px;height:44px;flex:none}
 .halo b{font-size:15px}.halo p{margin:2px 0 0;font-size:13.5px;color:#5C5F69}
+@media (max-width:760px){.bar{padding:0 16px;gap:10px}.bar nav a:not([href="#doc"]){display:none}.hero{padding:44px 18px 28px}.hero p{font-size:16.5px}.theatre{padding:10px 16px 24px}.dev:has(.desk){display:none}.doc{padding:0 18px 90px;margin-top:20px}.dochead h2{font-size:34px}section.s>h3{font-size:27px}article table{display:block;overflow-x:auto;white-space:normal}.arch{grid-template-columns:1fr}.phonenote{display:block!important}}
+.jumps{display:flex;flex-wrap:wrap;gap:6px}.jumps button{height:28px;border-radius:14px;padding:0 11px;font-size:12px;font-weight:600;background:#fff;box-shadow:inset 0 0 0 1px var(--hair)}.jumps button:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.phonenote{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--hair);font-size:13.5px;color:var(--ink2)}
 @media print{.bar,.theatre,.hero .cta,.toc{display:none}.doc{display:block;margin:0;padding:0}section.s{break-inside:avoid-page}}
 </style>
 </head>
@@ -124,11 +127,11 @@ td:first-child{font-weight:600}
 </section>
 
 <section class="theatre" id="demo">
- <span class="k">Live demo · everything below is running, in this browser</span>
+ <span class="k">Live demo · everything below is running, in this browser</span><p class="phonenote">On a phone you see the two mobile apps. Open this page on a laptop to watch all three side by side, including the ops console.</p>
  <div class="stage">
-  <div class="dev"><header><b>Customer app</b><a href="index.html" target="_blank" rel="noopener">Open full ↗</a></header><div class="phonef"><iframe src="index.html?v=12" title="AURÉ customer app" loading="lazy"></iframe></div></div>
-  <div class="dev"><header><b>Store app</b><a href="storemanager.html" target="_blank" rel="noopener">Open full ↗</a></header><div class="phonef"><iframe src="storemanager.html?v=12" title="AURÉ store app" loading="lazy"></iframe></div></div>
-  <div class="dev"><header><b>Ops console</b><a href="admin.html" target="_blank" rel="noopener">Open full ↗</a></header><div class="desk" id="desk"><div class="chrome"><i></i><i></i><i></i><span>ops.aure.in</span></div><div class="vp"><iframe id="opsf" src="admin.html?v=12" title="AURÉ ops console" loading="lazy"></iframe></div></div></div>
+  <div class="dev"><header><b>Customer app</b><a href="index.html" target="_blank" rel="noopener">Open full ↗</a></header><div class="jumps" data-f="0"><button data-to="home">Home</button><button data-to="try">Try-on</button><button data-to="bag">Bag</button><button data-to="success">Tracking</button><button data-to="onboard">Onboarding</button></div><div class="phonef"><iframe src="index.html?v=14" title="AURÉ customer app" loading="lazy"></iframe></div></div>
+  <div class="dev"><header><b>Store app</b><a href="storemanager.html" target="_blank" rel="noopener">Open full ↗</a></header><div class="phonef"><iframe src="storemanager.html?v=14" title="AURÉ store app" loading="lazy"></iframe></div></div>
+  <div class="dev"><header><b>Ops console</b><a href="admin.html" target="_blank" rel="noopener">Open full ↗</a></header><div class="desk" id="desk"><div class="chrome"><i></i><i></i><i></i><span>ops.aure.in</span></div><div class="vp"><iframe id="opsf" src="admin.html?v=14" title="AURÉ ops console" loading="lazy"></iframe></div></div></div>
  </div>
  <p class="feedrow" id="feedrow"></p>
  <div class="script">
@@ -315,6 +318,7 @@ addEventListener('resize',fitOps);fitOps();
 /* live ticker from the shared feed */
 function tick(){const e=AURE.events()[0];if(e)document.getElementById('feedrow').innerHTML=`<span class="live"><i></i>Latest</span><b>${e.t}</b><span>· ${e.src==='app'?'customer app':e.src==='store'?'store app':'ops console'} · ${AURE.ago(e.ts)}</span>`}
 AURE.on(tick);tick();setInterval(tick,15000);
+document.querySelectorAll('.jumps button').forEach(b=>b.onclick=()=>{const f=document.querySelectorAll('iframe')[0];try{const j=f.contentWindow.document.querySelector('[data-act="jump"][data-to="'+b.dataset.to+'"]');if(j)j.click()}catch(e){}});
 document.getElementById('reset').onclick=()=>{if(confirm('Reset demo data in all three apps?')){AURE.resetDemo();document.querySelectorAll('iframe').forEach(f=>f.src=f.src)}};
 </script>
 </body>

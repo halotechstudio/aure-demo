@@ -6,7 +6,7 @@
 <meta name="description" content="AURÉ store app: billing, online orders, pickups, bookings, clients, stock, team and earnings. Synced with the customer app and ops console.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
-<script src="shared.js?v=10"></script>
+<script src="shared.js?v=14"></script>
 <style>
 :root{--ink:#141116;--ink2:#5C5660;--mute:#8F8890;--hair:#ECE7E1;--ivory:#FAF8F5;--soft:#F3EFEA;--paper:#fff;--accent:#F00E83;--ok:#1F8A4C;--warn:#B7791F;--bad:#B4235A;
  --sans:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;--serif:'Fraunces',Georgia,serif;--ease:cubic-bezier(.16,1,.3,1)}
@@ -31,12 +31,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,
 .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ok)}.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #1F8A4C66}100%{box-shadow:0 0 0 8px #1F8A4C00}}
 @media (max-width:900px){.notes{display:none}}
-.phone{position:relative;width:390px;height:844px;border-radius:52px;background:var(--ivory);box-shadow:0 0 0 10px #141116,0 0 0 11px #3a363e,0 40px 80px -24px #14111688;overflow:hidden;flex:none}
+.phone{position:relative;width:390px;height:844px;border-radius:52px;background:var(--ivory);overflow:clip;box-shadow:0 0 0 10px #141116,0 0 0 11px #3a363e,0 40px 80px -24px #14111688;overflow:hidden;flex:none}
 .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#0b0a0e;z-index:60}
 .status{position:absolute;top:0;left:0;right:0;height:50px;padding:16px 30px 0;display:flex;justify-content:space-between;font-weight:700;font-size:15px;z-index:55;pointer-events:none;background:linear-gradient(var(--ivory) 62%,#faf8f500)}
 #view{position:absolute;inset:0}
 .scr{position:absolute;inset:0;overflow-y:auto;padding:58px 0 112px;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
-@media (max-width:520px){body{padding:0;display:block}.phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}.island{display:none}}
+@media (max-width:520px){.status span{visibility:hidden}body{padding:0;display:block}.phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}.island{display:none}}
 @media (max-height:900px) and (min-width:521px){.phone{transform:scale(calc((100vh - 48px)/844))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 .pad{padding:0 18px}
@@ -80,7 +80,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,
 .tab{width:20%;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#9A939C;font-size:10.5px;font-weight:600;position:relative}
 .tab .ico{width:22px;height:22px}
 .tab[aria-current=page]{color:var(--ink)}.tab[aria-current=page]::after{content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--ink)}
-.tab.fab span{visibility:hidden}
+.tab.fab{justify-content:flex-end;padding-bottom:4px}.tab.fab>span:last-of-type{font-weight:700;color:var(--ink)}
 .tab .fc{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 5px #fff,0 10px 20px -10px #141116;visibility:visible}
 .tab .fc .ico{width:26px;height:26px}
 .tab .bd{position:absolute;top:6px;right:calc(50% - 20px);min-width:17px;height:17px;border-radius:9px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;font-style:normal;display:grid;place-items:center;padding:0 4px;box-shadow:0 0 0 2px #fff}
@@ -291,6 +291,7 @@ function cres(q){
   return `<section class="card mx" style="margin-top:12px;padding:4px 14px">${res.slice(0,5).map(c=>`<button class="cl" data-a="pickcust" data-id="${c.id}"><span class="av" style="background:${c.app?'var(--ink)':'#9A939C'}">${initials(c.name)}</span><span style="flex:1;min-width:0"><b>${c.name}</b><small>${c.phone} · ${c.shade} ${c.code}${c.app?' · App':''}</small></span><span class="sw" style="background:${shadeHex(c.shade)}"></span></button>`).join('')}</section>`;
 }
 function qrSvg(){let r='';const h=A.hash(M.store+'upi');for(let y=0;y<21;y++)for(let x=0;x<21;x++){const fx=x<7?x:x>13?x-14:-1,fy=y<7?y:y>13?y-14:-1;const fin=fx>-1&&fy>-1&&!(x>13&&y>13);let on;if(fin)on=(fx===0||fx===6||fy===0||fy===6||(fx>1&&fx<5&&fy>1&&fy<5));else on=((h>>((x*7+y*13)%29))^(x*y+x+y))&1;if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="-1 -1 23 23" width="150" height="150" role="img" aria-label="UPI QR code"><g fill="#141116">${r}</g></svg>`}
+function cashHtml(tot){const s=M.sell,opts=[tot,...[500,1000,2000,5000].filter(v=>v>tot)].slice(0,4),got=s.cash&&s.cash>=tot?s.cash:tot;return `<p class="k mx" style="margin-top:16px">Cash received</p><div class="chips" style="margin-top:8px">${opts.map(v=>`<button class="chip" data-a="cash" data-v="${v}" aria-pressed="${got===v}">${v===tot?'Exact':inr(v)}</button>`).join('')}</div><section class="card cardp mx" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center"><span class="sub">Give back</span><b class="num" style="font-size:22px">${inr(Math.max(0,got-tot))}</b></section>`}
 function rSell(){
   if(!M.sell)sell0();const s=M.sell,c=s.cust&&A.customer(s.cust);
   const steps=`<div class="steps">${[0,1,2].map(i=>`<i class="${i<=s.step?'on':''}"></i>`).join('')}</div>`;
@@ -323,7 +324,7 @@ function rSell(){
     <div class="tot big"><span>To collect</span><span class="num">${inr(k.tot)}</span></div>
     ${c?`<p class="sub" style="font-size:12.5px;margin-top:4px">${first(c.name)} earns ${k.pts} points on this bill.</p>`:''}</section>
    <div class="pm">${[['UPI',IC.qr],['Card',IC.card],['Cash',IC.cash]].map(([m,ic])=>`<button data-a="pm" data-m="${m}" aria-pressed="${s.pay===m}">${ic}${m}</button>`).join('')}</div>
-   ${s.pay==='UPI'?`<div class="qr">${qrSvg()}</div><p class="sub" style="text-align:center;margin-top:8px;font-size:12.5px">Customer scans to pay aure.${M.store.toLowerCase()}@okhdfc</p>`:s.pay==='Card'?`<p class="sub mx" style="margin-top:14px;text-align:center">Tap or insert on the card machine. It confirms here.</p>`:`<p class="sub mx" style="margin-top:14px;text-align:center">Count the cash. It goes into tonight's drawer count.</p>`}
+   ${s.pay==='UPI'?`<div class="qr">${qrSvg()}</div><p class="sub" style="text-align:center;margin-top:8px;font-size:12.5px">Customer scans to pay aure.${M.store.toLowerCase()}@okhdfc</p>`:s.pay==='Card'?`<p class="sub mx" style="margin-top:14px;text-align:center">Tap or insert on the card machine. It confirms here.</p>`:cashHtml(k.tot)}
    </div><div class="paybar"><span class="t"><small>To collect</small><b class="num">${inr(k.tot)}</b></span><button class="btn acc" data-a="charge">Mark paid</button></div>`;
 }
 /* ---------- orders ---------- */
@@ -417,7 +418,7 @@ function sheetHtml(){
      <p class="k" style="margin-top:16px">${p.beauty?'Shade':'Colour'} · on this shelf</p><div class="shades">${p.shades.map((n,i)=>`<button class="shb ${a[i]?'':'out'}" data-a="shsi" data-i="${i}" aria-pressed="${si===i}"><span class="sw" style="background:${p.colors[i]}"></span>${n}<em>${a[i]?a[i]+' here':'Out here'}</em></button>`).join('')}</div>
      ${p.sizes?`<p class="k" style="margin-top:16px">Size</p><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${p.sizes.map(z=>`<button class="chip" data-a="shsz" data-z="${z}" aria-pressed="${sh.size===z}">${z}</button>`).join('')}</div>`:''}
      ${q>0?`<button class="btn block" style="margin-top:20px" data-a="addline">Add to bill</button>`:`<div class="card cardp" style="margin-top:18px"><b style="font-size:14px">Out on this shelf</b><p class="sub" style="font-size:12.5px;margin-top:4px">Sell it anyway. The warehouse ships it to her home in 2 days and the store keeps ${Math.round(A.ECON.ea*100)}%.</p><button class="btn block acc" style="margin-top:12px" data-a="endless">Order to her home</button>${nearby(p.id,si)}</div>`}</div></div>`;}
-  if(sh.t==='newcust')return `<div class="sh" data-a="shx"><div class="in" role="dialog" aria-label="New customer"><div class="gb"></div><h2 class="h2">New customer</h2><p class="sub" style="margin-top:4px">Ten seconds. She earns points on this bill and gets an app invite.</p>
+  if(sh.t==='newcust')return `<div class="sh" data-a="shx"><div class="in" role="dialog" aria-label="New customer"><div class="gb"></div><h2 class="h2">New customer</h2><p class="sub" style="margin-top:4px">${sh.then?"We need her name and number to ship it home.":"Ten seconds. She earns points on this bill and gets an app invite."}</p>
      <label class="srch" style="margin:14px 0 0"><input id="ncn" placeholder="Full name" aria-label="Full name"></label><label class="srch" style="margin:10px 0 0"><input id="ncp" placeholder="Phone number" inputmode="tel" aria-label="Phone"></label>
      <p class="k" style="margin-top:14px">Shade, from a quick swatch on the jaw</p><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${Object.keys(SHADEHEX).filter((_,i)=>i%2===1).map(n=>`<button class="chip" data-a="ncs" data-n="${n}" aria-pressed="${sh.shade===n}"><span class="sw" style="background:${SHADEHEX[n]};width:14px;height:14px"></span>${n}</button>`).join('')}</div>
      <button class="btn block" style="margin-top:18px" data-a="ncsave">Save and continue</button></div></div>`;
@@ -458,16 +459,16 @@ document.addEventListener('click',e=>{
    shsi(){M.sheet.si=+d.i;render(true)},shsz(){M.sheet.size=d.z;render(true)},
    shx(){if(e.target===el){M.sheet=null;render(true)}},
    addline(){const sh=M.sheet,p=A.prod(sh.id),a=A.getStock(M.store,p.id),si=sh.si??Math.max(0,a.findIndex(x=>x>0));if(p.sizes&&!sh.size){toast('Pick a size');return}const ex=M.sell.lines.find(l=>l.id===p.id&&l.si===si&&l.size===sh.size);if(ex)ex.q++;else M.sell.lines.push({id:p.id,si,q:1,price:p.price,size:sh.size});M.sheet=null;toast(`${p.name} added`);render(true)},
-   endless(){const sh=M.sheet,p=A.prod(sh.id),si=sh.si??0;if(p.sizes&&!sh.size){toast('Pick a size');return}if(!M.sell.cust){toast('Add the customer first, so we know where to ship');return}A.addEndless({store:M.store,staff:M.staff,cust:M.sell.cust,id:p.id,si,size:sh.size});M.sheet=null;toast('Ordered to her home · commission added');render(true)},
+   endless(){const sh=M.sheet,p=A.prod(sh.id),si=sh.si??0;if(p.sizes&&!sh.size){toast('Pick a size');return}if(!M.sell.cust){M.sheet={t:'newcust',then:{id:p.id,si,size:sh.size}};toast('Add her name and number so we can ship it');render(true);return}A.addEndless({store:M.store,staff:M.staff,cust:M.sell.cust,id:p.id,si,size:sh.size});M.sheet=null;toast('Ordered to her home · commission added');render(true)},
    lq(){const l=M.sell.lines[+d.i];l.q+=+d.d;if(l.q<1)M.sell.lines.splice(+d.i,1);render(true)},
    topay(){M.sell.step=2;render()},
-   disc(){M.sell.disc=+d.d;render(true)},redeem(){M.sell.redeem=!M.sell.redeem;render(true)},pm(){M.sell.pay=d.m;render(true)},
+   cash(){M.sell.cash=+d.v;render(true)},disc(){M.sell.disc=+d.d;render(true)},redeem(){M.sell.redeem=!M.sell.redeem;render(true)},pm(){M.sell.pay=d.m;render(true)},
    charge(){const k=sellCalc(),s=M.sell;el.disabled=true;el.textContent='Confirming…';setTimeout(()=>{s.done=A.addSale({store:M.store,staff:M.staff,cust:s.cust,lines:s.lines,disc:k.disc,pay:s.pay,redeem:k.red});render()},700)},
    newbill(){sell0();render()},
    billfor(){sell0(d.id);M.tab='sell';M.client=null;render()},
    ncs(){M.sheet.shade=d.n;render(true)},
    ncsave(){const n=($('#ncn').value||'').trim(),p=($('#ncp').value||'').replace(/\D/g,'');if(!n||p.length<10){toast('Add a name and a 10-digit phone');return}const id='C-'+(2000+A.customers().length),sh=M.sheet.shade||'Gehun',ks=Object.keys(SHADEHEX),ci=ks.indexOf(sh);
-     A.upsertCustomer({id,name:n,phone:'+91 '+p.slice(-10,-5)+' '+p.slice(-5),app:false,shade:sh,code:['F','L','M','T','D','R'][Math.floor(ci/3)]+(ci%3+1),under:'neutral',home:M.store,tags:['Walk-in','New'],last:Date.now()});A.emit('store','customer',`${n} joined at ${st().area}`,{store:M.store});M.sheet=null;M.sell.cust=id;M.sell.step=1;toast('Customer added');render()},
+     A.upsertCustomer({id,name:n,phone:'+91 '+p.slice(-10,-5)+' '+p.slice(-5),app:false,shade:sh,code:['F','L','M','T','D','R'][Math.floor(ci/3)]+(ci%3+1),under:'neutral',home:M.store,tags:['Walk-in','New'],last:Date.now()});A.emit('store','customer',`${n} joined at ${st().area}`,{store:M.store});const then=M.sheet.then;M.sheet=null;M.sell.cust=id;M.sell.step=1;if(then){A.addEndless({store:M.store,staff:M.staff,cust:id,id:then.id,si:then.si,size:then.size});toast('Customer added, order placed to her home')}else toast('Customer added');render()},
    ot(){M.ot=d.o;render()},
    ostat(){A.setOrderStatus(d.id,d.s,'store');toast(`${d.id} · ${d.s}`);render(true)},
    oreject(){A.assignOrder(d.id,'WH-BLR','store');toast('Sent back to HQ to re-route');render(true)},
@@ -498,7 +499,7 @@ $('#reset').onclick=()=>{if(confirm('Reset demo data in all three apps?')){A.res
 const busy=()=>{const f=document.activeElement;return (f&&['INPUT','TEXTAREA'].includes(f.tagName))||M.sheet||(M.tab==='sell'&&M.sell&&M.sell.step===2)};
 A.on(()=>{if(!busy())render(true)});
 function clock(){$('#clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).replace(/\s?[ap]m/i,'')}
-clock();setInterval(clock,20000);setInterval(()=>{if((M.tab==='orders'||M.tab==='today')&&!busy())render(true)},30000);
+clock();setInterval(clock,20000);A.beat("store");setInterval(()=>A.beat("store"),8000);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&M.sheet){M.sheet=null;render(true)}});setInterval(()=>{if((M.tab==='orders'||M.tab==='today')&&!busy())render(true)},30000);
 M.tab=M.store&&M.staff?'today':'login';
 render();
 </script>

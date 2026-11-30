@@ -98,12 +98,12 @@ function rSplash(){
   return `<div class="nspl"><div class="c"><div class="tile">${IC.bag}</div><b>auré</b></div><small>Demo build · synthetic data</small></div>`;
 }
 function rWelcome(){
-  const f=(id,x,y,r,d,lbl)=>`<div class="nflt" style="left:${x}px;top:${y}px;--r:${r}deg;animation-delay:${d}s"><div>${art(byId(id),shadeFor(byId(id)))}</div><span>${lbl}</span></div>`;
+  const f=(id,pos,r,d,lbl)=>`<div class="nflt" style="${pos};--r:${r}deg;animation-delay:${d}s"><div>${art(byId(id),shadeFor(byId(id)))}</div><span>${lbl}</span></div>`;
   return `<div class="nwel"><div class="bigw" aria-hidden="true">auré</div>
    <button class="skip glass" data-act="wnext">Skip</button>
-   ${f('serum',22,96,-8,0,'Haldi Glow Serum <em>₹899</em>')}${f('lip',236,84,7,.6,'Velvet Matte Lip <em>₹699</em>')}${f('jhumka',138,212,-3,1.1,'Mini Jhumka <em>₹799</em>')}
-   <div class="chipf glass" style="left:24px;top:300px;color:#fff">${IC.spark} Matched to your skin</div>
-   <div class="chipf glass" style="right:20px;top:330px;color:#fff;animation-delay:1.4s">${IC.bolt} 30-min delivery</div>
+   ${f('serum','left:6%;top:78px',-7,0,'Haldi Glow Serum <em>₹899</em>')}${f('lip','right:6%;top:112px',6,.6,'Velvet Matte Lip <em>₹699</em>')}${f('jhumka','left:calc(50% - 59px);top:232px',-2,1.1,'Mini Jhumka <em>₹799</em>')}
+   <div class="chipf glass" style="left:5%;top:412px;color:#fff">${IC.spark} Matched to your skin</div>
+   <div class="chipf glass" style="right:5%;top:412px;color:#fff;animation-delay:1.4s">${IC.bolt} 30-min delivery</div>
    <div class="sheet3"><div class="lg"><i>${IC.bag}</i>auré</div>
     <h1>Beauty and fashion, <i>made for you.</i></h1>
     <p>Shades matched to your skin, sizes read from one photo, and looks that put both together.</p>
@@ -183,16 +183,21 @@ function rHome(){
      <button class="pp" data-act="pdp" data-id="${p.id}"><div>${art(p,shadeFor(p))}</div>${p.name}</button></article>`}).join('')}</div>
 
    <div class="nvsec"><h2>Recommended for you</h2></div>
-   <div class="ngrid">${['serum','blush','dress','liner'].map(id=>nvCard(byId(id),{off:1})).join('')}</div>
+   <div class="ngrid">${nvReco().map(id=>nvCard(byId(id),{off:1})).join('')}</div>
    <button class="strip nvcard" data-act="storesgo"><span class="ic">${IC.store}</span><span><b>Find a store near you</b><small>${AURE.STORES.filter(s=>AURE.isOpen(s)).length} of ${AURE.STORES.length} stores open now. Check stock, reserve, try on.</small></span>${IC.chev}</button>
   </div></div><button class="aipill" data-act="nvgo" data-s="ai"><i>${IC.spark}</i>Ask AURÉ AI</button></div>`;
 }
 
 /* ---------- categories / results ---------- */
+const SYN={lipstick:'lip',lipsticks:'lip',lips:'lip',lipstic:'lip',matte:'matte',kajal:'kohl',kajol:'kohl',kaajal:'kohl',eyeliner:'kohl',liner:'kohl',surma:'kohl',earring:'jhumka',earrings:'jhumka',jhumkas:'jhumki',jhumki:'jhumka',jewellery:'jhumka',jewelry:'jhumka',purse:'potli',handbag:'potli',bag:'potli',bags:'potli',clutch:'potli',blusher:'blush',cheek:'blush',cheeks:'blush',rouge:'blush',eyeshadow:'shadow',eyeshadows:'shadow',palette:'shadow',skincare:'serum',glow:'serum',face:'serum',kurti:'kurta',kurtis:'kurta',kurtas:'kurta',suit:'kurta',salwar:'kurta',ethnic:'kurta',dresses:'dress',frock:'dress',western:'dress',coord:'co-ord',coords:'co-ord',set:'set',makeup:'beauty',cosmetics:'beauty'};
+const STOP=new Set(['for','me','a','the','an','and','or','pls','please','some','in','of','to','my','with','show','want','need','i','under','best']);
+function searchScore(p,q){const hay=(p.name+' '+p.cat+' '+p.type+' '+p.shades.map(s=>s.n).join(' ')+' '+(p.beauty?'beauty makeup':'fashion clothing')).toLowerCase().split(/[^a-z-]+/).filter(Boolean);
+  let s=0;q.toLowerCase().split(/[^a-z-]+/).filter(t=>t&&!STOP.has(t)).forEach(t=>{const e=(SYN[t]||t).split(' ');if(e.some(x=>hay.some(w=>w===x||(x.length>2&&w.startsWith(x)))))s+=t===e[0]?2:1});return s}
+function nvReco(){return ['serum','blush','dress','liner']}
 function nvList(){
   let l=P.slice();
   if(S.filter&&S.filter!=='All')l=l.filter(p=>p.cat===S.filter);
-  if(S.q){const q=S.q.toLowerCase();l=l.filter(p=>(p.name+' '+p.cat+' '+(p.beauty?'beauty makeup':'fashion')).toLowerCase().includes(q))}
+  if(S.q){const sc=p=>searchScore(p,S.q);l=l.filter(p=>sc(p)>0).sort((a,b)=>sc(b)-sc(a))}
   if(S.fl.tone)l=l.filter(p=>!p.beauty||p.shades.some(s=>s.u!=='any'&&matched(p,s)));
   if(S.fl.rating)l=l.filter(p=>p.r>=S.fl.rating);
   l=l.filter(p=>p.price<=S.fl.max);
@@ -210,7 +215,7 @@ function rShop(){
    ${act.length?`<div class="achips">${act.map(([k,v])=>`<button class="achip" data-act="nvunf" data-k="${k}">${v}${IC.close}</button>`).join('')}<button class="clr" data-act="nvclear">Clear all</button></div>`:''}
    <div class="catrow">${['All',...CATS.map(c=>c[0])].map(c=>`<button class="nvchip${(S.filter||'All')===c?' solid':''}" data-act="catgo" data-c="${c}">${c}</button>`).join('')}</div>
    ${l.length?(S.nvView==='grid'?`<div class="ngrid">${l.map(p=>nvCard(p,{off:1})).join('')}</div>`:`<div class="nlist">${l.map(p=>nvCard(p,{cart:1})).join('')}</div>`)
-     :`<div class="emp"><span class="ic">${IC.search}</span><h2>Nothing matches yet</h2><p>Try a wider price or clear a filter.</p><button class="btn" data-act="nvclear">Clear filters</button></div>`}
+     :`<div class="emp"><span class="ic">${IC.search}</span><h2>${S.q?`No “${S.q}” yet`:'Nothing matches yet'}</h2><p>${S.q?'We may not stock it yet. Try one of these:':'Try a wider price or clear a filter.'}</p><div class="trend" style="justify-content:center">${['Lipstick','Kohl','Serum','Kurtas','Jhumkas'].map(t=>`<button data-act="nvsearch" data-q="${t.toLowerCase()}">${t}</button>`).join('')}</div><button class="btn" data-act="nvclear" style="margin-top:10px">Clear search</button></div>`}
   </div></div>${S.nvSheet==='filters'?filtersSheet(l.length):''}</div>`;
 }
 function filtersSheet(n){

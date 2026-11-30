@@ -134,11 +134,11 @@ function addEndless({store:sid,staff,cust,id,si,q=1,size=null}){
 /* ---------- reservations (click and collect), restocks, POs, notes ---------- */
 const restocks=()=>LSg('aure_restocks',[]);
 function addRestock(r){const l=restocks();const o={id:'RQ-'+(1000+l.length+1),ts:now(),status:'Open',...r};l.unshift(o);LSs('aure_restocks',l);emit(r.src||'app','restock',`Restock asked for ${prod(r.pid).name} at ${store(r.store).area}`,{store:r.store,ref:o.id});return o}
-function setRestock(id,patch,src='store'){const l=restocks();const o=l.find(x=>x.id===id);if(o)Object.assign(o,patch);LSs('aure_restocks',l);if(o&&patch.status){emit(src,'restock',`${id} ${patch.status.toLowerCase()}`,{store:o.store,ref:id});if(patch.status==='Fulfilled'&&o.customer==='Ananya')notify(APP_ID,'Back in stock for you',`${prod(o.pid).name} is back at ${store(o.store).name}.`,'stock')}return o}
+function setRestock(id,patch,src='store'){const l=restocks();const o=l.find(x=>x.id===id);if(o)Object.assign(o,patch);LSs('aure_restocks',l);if(o&&patch.status){emit(src,'restock',`${id} ${patch.status.toLowerCase()}`,{store:o.store,ref:id});if(patch.status==='Fulfilled'&&(o.cust===APP_ID||o.customer==='Ananya'))notify(APP_ID,'Back in stock for you',`${prod(o.pid).name} is back at ${store(o.store).name}.`,'stock')}return o}
 const reservations=()=>LSg('aure_reservations',[]);
 function addReservation(r){const l=reservations();const o={id:'RS-'+(2000+l.length+1),ts:now(),status:'Reserved',q:1,...r};l.unshift(o);LSs('aure_reservations',l);adjust(r.store,r.pid,r.si,-o.q);emit(r.src||'app','pickup',`${r.customer} reserved ${prod(r.pid).name} at ${store(r.store).area}`,{store:r.store,ref:o.id});return o}
 function setReservation(id,patch,src='store'){const l=reservations();const o=l.find(x=>x.id===id);if(!o)return;const was=o.status;Object.assign(o,patch);if(patch.status==='Cancelled'&&was!=='Cancelled')adjust(o.store,o.pid,o.si,o.q);LSs('aure_reservations',l);
-  if(patch.status){emit(src,'pickup',`${id} ${patch.status.toLowerCase()}`,{store:o.store,ref:id});if(o.customer==='Ananya'){const m=ST_MSG[patch.status==='Picked up'?'Collected':patch.status];if(m)notify(APP_ID,m[0],m[1].replace('{node}',store(o.store).name).replace('{id}',id),'pickup',{ref:id})}}return o}
+  if(patch.status){emit(src,'pickup',`${id} ${patch.status.toLowerCase()}`,{store:o.store,ref:id});if((o.cust===APP_ID||o.customer==='Ananya')){const m=ST_MSG[patch.status==='Picked up'?'Collected':patch.status];if(m)notify(APP_ID,m[0],m[1].replace('{node}',store(o.store).name).replace('{id}',id),'pickup',{ref:id})}}return o}
 const poList=()=>LSg('aure_store_po',[]);
 function addPO(r){const l=poList();const o={id:'PO-'+(500+l.length+1),ts:now(),status:'Ordered',eta:'2 days',...r};l.unshift(o);LSs('aure_store_po',l);emit(r.src||'store','po',`${store(r.store).area} ordered ${r.q} × ${prod(r.pid).name} from HQ`,{store:r.store,ref:o.id});return o}
 function setPO(id,patch,src='ops'){const l=poList();const o=l.find(x=>x.id===id);if(o)Object.assign(o,patch);LSs('aure_store_po',l);if(o&&patch.status)emit(src,'po',`${id} ${patch.status.toLowerCase()}`,{store:o.store,ref:id});return o}
@@ -189,10 +189,10 @@ function seedAll(){
    {id:'C-1010',name:'Lakshmi Pillai',phone:'+91 94481 30219',app:true,shade:'Haldi Doodh',code:'M1',under:'warm',points:2240,spend:15200,visits:11,home:'S5',tags:['Regular'],last:N-8*86400000,notes:''}
   ];
   if(!customers().length)LSs('aure_customers',C);
-  const pick=(a,i)=>a[i%a.length];const ids=['lip','blush','serum','kurta','jhumka','dress','liner','shadow','bag','coord'];
+  const pick=(a,i)=>a[i%a.length];const span=Math.max(10,Math.min(480,Math.floor((N-dayStart())/M)-5));const ids=['lip','blush','serum','kurta','jhumka','dress','liner','shadow','bag','coord'];
   const ord=LSg('aure_orders',[]);
   STORES.forEach((s,si)=>{const n=[9,7,11,5,4][si];for(let i=0;i<n;i++){const a=pick(ids,i+si),b=pick(ids,i*3+si+1),p=prod(a),q=prod(b);const tot=p.price+(i%2?q.price:0);
-    ord.push({id:'POS-'+(51000+si*40+i),ch:'store',node:s.id,store:s.id,staff:pick(s.staff,i),cust:i%3===0?pick(['C-1002','C-1003','C-1004','C-1006','C-1007','C-1010'],i+si):null,items:[{id:a,q:1,si:0},...(i%2?[{id:b,q:1,si:1}]:[])],sub:tot,disc:0,total:tot,pay:pick(['UPI','Card','Cash'],i),ts:N-(i*37+11+si*7)*M,status:'Completed',city:'Bengaluru'})}});
+    ord.push({id:'POS-'+(51000+si*40+i),ch:'store',node:s.id,store:s.id,staff:pick(s.staff,i),cust:i%3===0?pick(['C-1002','C-1003','C-1004','C-1006','C-1007','C-1010'],i+si):null,items:[{id:a,q:1,si:0},...(i%2?[{id:b,q:1,si:1}]:[])],sub:tot,disc:0,total:tot,pay:pick(['UPI','Card','Cash'],i),ts:N-(((i*37+11+si*7)%span)+2)*M,status:'Completed',city:'Bengaluru'})}});
   ord.push({id:'AU-40871',ch:'online',cust:'C-1004',node:'S1',items:[{id:'lip',q:1},{id:'blush',q:1}],total:1348,ship:'express',pay:'upi',ts:N-14*M,status:'Accepted',city:'Bengaluru'});
   ord.push({id:'AU-40866',ch:'online',cust:'C-1008',node:'S1',items:[{id:'serum',q:1}],total:978,ship:'express',pay:'card',ts:N-26*M,status:'Placed',city:'Bengaluru'});
   ord.push({id:'AU-40852',ch:'online',cust:'C-1010',node:'WH-BLR',items:[{id:'kurta',q:1},{id:'jhumka',q:1}],total:3298,ship:'tomorrow',pay:'upi',ts:N-95*M,status:'Packed',city:'Bengaluru'});
@@ -219,15 +219,32 @@ function seedAll(){
    {id:'EV-3',ts:N-17*M,src:'ops',kind:'campaign',t:'Campaign sent: Diwali Glow Sale'},
    {id:'EV-4',ts:N-31*M,src:'app',kind:'pickup',t:'Sana Khan reserved Chanderi Kurta Set at Indiranagar',store:'S1'},
    {id:'EV-5',ts:N-40*M,src:'app',kind:'appt',t:'Aisha Thomas booked Skin and shade consult at Indiranagar',store:'S1'}]);
-  LSs('aure_seed_v2',true);
+  LSs('aure_seed_v2',true);LSs('aure_day',dayStart());
 }
-function resetDemo(){Object.keys(localStorage).filter(k=>k.startsWith('aure_')).forEach(k=>localStorage.removeItem(k));seedAll();ping('aure_reset')}
-seedAll();
+function seedV3(){if(LSg('aure_seed_v3',false))return;const N=now(),M=60000;const l=poList();
+  if(!l.some(p=>p.status==='Requested'))LSs('aure_store_po',[{id:'PO-501',store:'S2',pid:'shadow',si:0,q:6,ts:N-48*M,status:'Requested',eta:'2 days'},{id:'PO-502',store:'S1',pid:'serum',si:0,q:8,ts:N-95*M,status:'Approved',eta:'today'},...l]);
+  LSs('aure_seed_v3',true)}
+/* a demo opened on a later day keeps its history but moves it to today */
+function refreshDay(){const was=LSg('aure_day',null),t=dayStart();if(was==null){localStorage.setItem('aure_day',JSON.stringify(t));return}if(was>=t)return;const d=t-was;
+  const sh=o=>{const r={...o};Object.keys(r).forEach(k=>{if((k==='ts'||k==='last'||k.startsWith('t_'))&&typeof r[k]==='number')r[k]+=d});return r};
+  ['aure_orders','aure_events','aure_reservations','aure_restocks','aure_appts','aure_notifs','aure_store_po','aure_customers','aure_campaigns'].forEach(k=>{const v=LSg(k,null);if(Array.isArray(v))localStorage.setItem(k,JSON.stringify(v.map(sh)))});
+  const f=LSg('aure_footfall',{}),nf={};STORES.forEach((s,i)=>{const prev=Object.keys(f).filter(k=>k.startsWith(s.id+':')).map(k=>f[k]).pop();nf[s.id+':'+new Date().toDateString()]=prev||[38,29,51,21,17][i]});localStorage.setItem('aure_footfall',JSON.stringify(nf));
+  localStorage.setItem('aure_day',JSON.stringify(t))}
+/* heartbeat: which apps are open right now (no sync ping) */
+function beat(app){try{localStorage.setItem('aure_hb_'+app,String(now()))}catch(e){}}
+function alive(app,ms=25000){try{return now()-(+localStorage.getItem('aure_hb_'+app)||0)<ms}catch(e){return false}}
+/* autopilot: when no store app is open, the nearest store answers on its own so a solo demo still flows */
+function autopilot(){if(alive('store'))return;const t=now();
+  orders().filter(o=>o.ch==='online'&&o.cust===APP_ID&&o.node!=='WH-BLR'&&o.status!=='Delivered').forEach(o=>{const last=Math.max(o.ts,...Object.keys(o).filter(k=>k.startsWith('t_')).map(k=>o[k]));const gap={Placed:7000,Accepted:12000,Packed:12000,'Out for delivery':60000}[o.status];if(gap&&t-last>gap){const nx=ORDER_FLOW.online[ORDER_FLOW.online.indexOf(o.status)+1];setOrderStatus(o.id,nx,'store')}});
+  appts().filter(a=>a.cust===APP_ID&&a.status==='Requested'&&t-a.ts>10000).forEach(a=>setAppt(a.id,{status:'Confirmed',artist:store(a.store).staff[1]||store(a.store).manager},'store'));
+  reservations().filter(r=>(r.cust===APP_ID||r.customer==='Ananya')&&r.status==='Reserved'&&t-r.ts>15000).forEach(r=>setReservation(r.id,{status:'Ready'},'store'));}
+function resetDemo(){Object.keys(localStorage).filter(k=>k.startsWith('aure_')).forEach(k=>localStorage.removeItem(k));seedAll();seedV3();ping('aure_reset')}
+refreshDay();seedAll();seedV3();
 
 window.AURE={LSg,LSs,on,emit,events,now,dayStart,inr,ago,STORES,CATALOG,SERVICES,ECON,ECON_DEF,setEcon,prod,store,hash,getStock,setStock,adjust,total,level,prodLevel,dist,driveMin,hav,isOpen,hoursText,fmtH,
  APP_ID,customers,customer,custByPhone,upsertCustomer,addPoints,tierOf,notifs,notifsFor,notify,readAll,
  ORDER_FLOW,orders,order,saveOrder,routeOrder,setOrderStatus,assignOrder,addSale,addEndless,
  restocks,addRestock,setRestock,reservations,addReservation,setReservation,poList,addPO,setPO,notes,setNote,
- appts,addAppt,setAppt,campaigns,sendCampaign,earnings,footfall,addFootfall,footToday,resetDemo,
+ appts,addAppt,setAppt,campaigns,sendCampaign,earnings,footfall,addFootfall,footToday,resetDemo,beat,alive,autopilot,
  DEFAULT_LOC:{lat:12.9716,lng:77.5946,label:'Bengaluru centre'}};
 })();

@@ -40,9 +40,10 @@ function parseDesc(t){
   else if(/wheatish/.test(s))out.push({c:'Shade',v:'Wheatish, medium range',t:7});
   else if(/dusky|dark skin/.test(s))out.push({c:'Shade',v:'Dusky, deep range',t:13});
   else if(/\bfair\b/.test(s))out.push({c:'Shade',v:'Fair range',t:1});
+  if(out.some(m=>m.v==='Combination skin'))return out.filter(m=>m.v!=='Oily skin'&&m.v!=='Dry skin');
   return out;
 }
-function memMerge(items){items.forEach(m=>{if(!S.mem.some(x=>x.v===m.v))S.mem.push({c:m.c,v:m.v});if(m.u)S.profile.under=m.u;if(m.t!==undefined)S.profile.tone=m.t});memSave()}
+function memMerge(items){if(items.some(m=>m.v==='Combination skin'))S.mem=S.mem.filter(m=>m.v!=='Oily skin'&&m.v!=='Dry skin');items.forEach(m=>{if(!S.mem.some(x=>x.v===m.v))S.mem.push({c:m.c,v:m.v});if(m.u)S.profile.under=m.u;if(m.t!==undefined)S.profile.tone=m.t});memSave()}
 const memBudget=()=>{const m=S.mem.find(x=>x.c==='Budget');return m?+m.v.replace(/\D/g,''):null};
 const EXAMPLES=['My skin is oily with some pigmentation. Natural matte look for office, bold reds for weddings. Fragrance-free please.','Wheatish, gold jewellery suits me. Dry skin in winter. Ethnic kurtas in size M, budget under 2000.','Dusky skin, love berry lips and dewy skin. Mostly college and parties. Comfortable cotton fits.'];
 
@@ -111,7 +112,8 @@ document.addEventListener('click',e=>{
    nvskipd(){S.obStep=2;render()},
    nvmemx(){S.mem.splice(+d.i,1);memSave();render(true)},
    nvcolour(){S.nvSheet='colour';render(true)},
-   nvmemedit(){S.obStep=1;S.screen='onboard';render()}
+   nvmemedit(){S.obStep=1;S.screen='onboard';render()},
+   nvforget(){if(!confirm('Delete your Style ID and everything AURÉ remembers? Orders and points stay.'))return;S.mem=[];memSave();S.desc='';S.profile.tone=7;S.profile.under='neutral';S.profile.body=null;if(window.AURE)AURE.upsertCustomer({id:AURE.APP_ID,mem:[],shade:TONES[7].n,code:TONES[7].code,under:'neutral'});toast('Deleted. Your Style ID is reset');render(true)}
   };
   if(A[d.act])A[d.act]();
 });
@@ -127,9 +129,11 @@ rHome=function(){
 const _aiReply5=aiReply;
 aiReply=function(q){
   const r=_aiReply5(q),b=memBudget();
-  if(b&&!/\d/.test(q))r.ids=[...r.ids.filter(id=>byId(id).price<=b),...P.filter(p=>p.price<=b).map(p=>p.id)].filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
+  if(b&&!/\d/.test(q)){const keep=r.ids.filter(id=>byId(id).price<=b);r.ids=keep.length?keep:P.filter(p=>p.price<=b).slice(0,3).map(p=>p.id)}
+  const lipS=byId('lip').shades,nude=S.mem.some(m=>/nude/i.test(m.v)),pickS=nude?lipS.find(s=>/nude/i.test(s.n)):lipS.find(s=>s.u===S.profile.under);
   const notes=S.mem.filter(m=>['Skin type','Avoid','Finish'].includes(m.c)).map(m=>m.v.toLowerCase()).slice(0,3);
   if(notes.length)r.t=`Keeping in mind ${notes.join(', ')}${b?` and your ${rs(b)} budget`:''}, here are my picks:`;
+  if(r.ids.includes('lip')&&pickS)r.t+=` For lips, try ${pickS.n}. It suits your ${S.profile.under} undertone.`;
   return r;
 };
 const _rMe5=rMe;
@@ -137,7 +141,9 @@ rMe=function(){
   let h=_rMe5().replace('data-act="redo"','data-act="nvcolour"');
   const mem=`<div class="nvsec"><h2>${IC.spark} AURÉ remembers</h2><button class="nvsee" data-act="nvmemedit">Edit ${IC.chev}</button></div>
    <section class="nmlist nvcard" style="padding:14px"><div class="memwrap">${S.mem.length?S.mem.map((m,i)=>`<button class="mem x" data-act="nvmemx" data-i="${i}">${m.v}${IC.close}</button>`).join(''):'<span class="nvmute" style="font-size:13px">Nothing yet. Tell AURÉ about your skin and style.</span>'}</div></section>`;
+  const priv=`<div class="nvsec"><h2>Privacy and your data</h2></div><section class="nmlist nvcard" style="padding:14px"><p style="font-size:13px;color:var(--ink2);line-height:1.5">Face and body scans run on this phone and are never uploaded. We keep only your shade, undertone, size and what you told AURÉ. Stores see them to serve you better.</p><button class="btn block ghost" style="margin-top:12px;height:46px" data-act="nvforget">Delete my Style ID and memory</button></section>`;
   h=h.replace('<div class="nvsec"><h2>Account</h2>',mem+'<div class="nvsec"><h2>Account</h2>');
+  h=h.replace('${IC.back}</i>Sign out','${IC.back}</i>Sign out');h=h.replace(/(<\/section>\s*<\/div><\/div><\/div>)$/,'</section>'+priv+'</div></div></div>');
   if(S.nvSheet==='colour'){const i=h.lastIndexOf('</div>');h=h.slice(0,i)+`<div class="nvsh" data-act="nvsheetx"><div class="in" role="dialog" aria-label="App colour"><div class="gb"></div><h2>App colour</h2><p class="nvmute" style="font-size:13px;margin-top:4px">The whole app wears it.</p>
    <div class="swrow" style="margin-top:18px">${Object.keys(PIG).map(x=>`<button class="swb" data-act="pigsel" data-k="${x}" aria-pressed="${S.profile.pig===x}" aria-label="${PIG[x].n}"><i style="background:${PIG[x].c};color:${PIG[x].on};--c:${PIG[x].c}">${S.profile.pig===x?IC.check:''}</i><span>${PIG[x].n}</span></button>`).join('')}</div>
    <button class="btn block" style="margin-top:22px" data-act="nvsheetc">Done</button></div></div>`+h.slice(i);}
@@ -145,3 +151,12 @@ rMe=function(){
 };
 /* picking a colour from Account keeps you on Account with the sheet open */
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act="pigsel"]');if(el&&S.nvSheet==='colour'){setTimeout(()=>{S.screen='main';S.tab='me';S.nvSheet='colour';render(true)},0)}});
+
+/* recommendations follow memory: budget first, then style and concerns */
+nvReco=function(){
+  const b=memBudget(),has=re=>S.mem.some(m=>re.test(m.v));let pref=[];
+  if(has(/Ethnic/))pref.push('kurta','jhumka');if(has(/Western|Fitted|Relaxed/))pref.push('dress','coord');
+  if(has(/Pigment|Dull|Uneven|Tanning|Acne|Oily|Dry|Combination/))pref.push('serum');if(has(/Nude|Bold|Reds|Berries|Pinks/))pref.push('lip');if(has(/Dewy|Natural/))pref.push('blush');if(has(/Weddings|Festive/))pref.push('kurta','shadow');
+  const pool=[...new Set([...pref,'serum','blush','lip','liner','jhumka','shadow','dress','kurta','bag','coord'])].filter(id=>!b||byId(id).price<=b);
+  return (pool.length>=2?pool:['serum','blush','dress','liner']).slice(0,4);
+};

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AURÉ — App Simulation</title>
 <meta name="description" content="Clickable mobile app simulation for a beauty and fashion D2C brand. Placeholder brand, synthetic data.">
-<script src="shared.js?v=10"></script>
+<script src="shared.js?v=14"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -580,8 +580,8 @@ details p{margin-top:8px;color:var(--ink2);line-height:1.5}
 :focus-visible{outline:2px solid var(--dye);outline-offset:2px}
 ::selection{background:var(--dye);color:var(--on-dye)}
 </style>
-<link rel="stylesheet" href="novara.css?v=9">
-<link rel="stylesheet" href="premium.css?v=10">
+<link rel="stylesheet" href="novara.css?v=14">
+<link rel="stylesheet" href="premium.css?v=14">
 </head>
 <body>
 
@@ -1920,8 +1920,8 @@ function banners(){
   return `<div class="banners" role="region" aria-label="Offers" tabindex="0">${B.map(b=>`<button class="banner" style="--bg:${b.bg};--on:${b.on}" data-act="${b.act}" ${b.data||''} aria-label="${b.t}. ${b.cta}"><div class="bart" aria-hidden="true">${b.art.map(([c,s])=>heap(c,s)).join('')}</div><img class="bph" src="media/${b.photo}" alt="" style="object-position:${b.pos}" loading="lazy" onerror="this.remove()"><div style="position:relative"><h3>${b.t}</h3><p>${b.p}</p></div><span class="go">${b.cta} ${IC.chev.replace('class="ico"','class="ico" style="width:15px;height:15px;stroke-width:2.4"')}</span></button>`).join('')}</div><div class="bdots" aria-hidden="true">${B.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;
 }
 </script>
-<script src="novara.js?v=9"></script>
-<script src="profile.js?v=9"></script>
-<script src="sync.js?v=10"></script>
+<script src="novara.js?v=14"></script>
+<script src="profile.js?v=14"></script>
+<script src="sync.js?v=14"></script>
 </body>
 </html>
