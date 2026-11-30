@@ -449,6 +449,13 @@ details p{margin-top:8px;color:var(--ink2);line-height:1.5}
 .infr{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.infr:last-child{border:0}.infr .ico{color:var(--dye);flex:none;margin-top:1px}.infr small{display:block;color:var(--ink2);font-size:12.5px}
 .storestrip{margin:14px 20px 0;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 14px;border-radius:24px;background:#fff;text-align:left;width:calc(100% - 40px);box-shadow:0 10px 24px -20px #14122b88}
 .storestrip .ib{width:46px;height:46px;border-radius:15px;background:var(--grad);color:var(--on-dye);display:grid;place-items:center;flex:none}.storestrip .t{flex:1;line-height:1.25}.storestrip b{display:block;font-size:15px}.storestrip span{font-size:12.5px;color:var(--ink2)}
+/* review fixes */
+.banner .go{white-space:nowrap;width:max-content;max-width:none;flex:none}
+.phwrap img{object-position:50% 26%}
+.pill.solid,.pdhero~.pad .pill{white-space:nowrap}
+.voucher input::placeholder{text-transform:none;font-weight:500;color:var(--ink2)}
+.citem .pr s{display:block;margin:2px 0 0}
+.sbtn{font-size:13px;padding:0 6px;white-space:nowrap}
 /* banners */
 .banners{display:flex;gap:12px;overflow-x:auto;padding:22px 20px 0;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 20px}
 .banners::-webkit-scrollbar{display:none}
@@ -1547,7 +1554,7 @@ function rPdp(){
   return `<div class="screen"><div class="scroll nobar" style="padding:0 0 130px">
    <div class="pdhero" data-act="pdpimg">${art(p,si,true,S.pdpImg)}<div class="pdbar"><button class="rb" data-act="back" aria-label="Back">${IC.back}</button><div style="display:flex;gap:10px"><button class="rb" data-act="tab" data-t="bag" aria-label="Bag" style="position:relative">${IC.bag}${cartCount()?`<i class="badge">${cartCount()}</i>`:''}</button></div></div><div class="dots">${[0,1,2].map(i=>`<i class="${i===S.pdpImg?'on':''}"></i>`).join('')}</div></div>
    <div class="pad">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:20px"><h1 class="h1" style="font-size:26px">${p.name}</h1><div style="text-align:right"><b class="h2 num" style="display:block">${rs(price)}</b><span class="pill solid" style="margin-top:4px">Save up to ${save}%</span></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:20px"><h1 class="h1" style="font-size:26px">${p.name}</h1><div style="text-align:right"><b class="h2 num" style="display:block">${rs(price)}</b><span class="pill solid" style="margin-top:4px;white-space:nowrap;height:26px;font-size:12px">Save ${save}%</span></div></div>
     <div class="rowline" style="margin-top:8px"><span class="stars">${IC.star}</span><b style="color:var(--ink)">${p.r}</b><span>(${p.rc.toLocaleString('en-IN')} sample ratings) · <s class="num">${rs(p.mrp)}</s></span></div>
     <div class="seller"><div class="ava" aria-hidden="true">a</div><div><b>${BRAND} Studio</b><small>Delivered from Indiranagar hub in 30 min</small></div><button class="rb" data-act="notify" aria-label="Chat with us">${IC.chat}</button></div>
     <p class="h3" style="margin-top:22px">Product details</p><p class="sub" style="margin-top:6px">${p.desc} Synthetic copy for demo only.</p>
@@ -1576,7 +1583,7 @@ function rBag(){
    <div style="padding:14px 20px 0"><p class="sub" style="margin-bottom:8px">${c.net>=thr?'Free same-day delivery unlocked':`Add ${rs(thr-c.net)} more for free same-day delivery`}</p><div class="bar"><i style="width:${pct}%"></i></div></div>
    ${S.cart.map((l,i)=>{const p=byId(l.id),sh=p.shades[l.si];return `<div class="citem"><div class="th" style="background:${tint(sh.c,17)}">${art(p,l.si,true)}</div><div class="d"><b>${p.name}</b><small>${sh.n}${l.size?' · '+l.size:''}${l.look?' · Look bundle, 10% off':''}</small><span class="pr num">${rs(p.price*l.q)}<s>was ${rs(p.mrp*l.q)}</s></span></div>
      <div class="rt"><button class="trash" data-act="rm" data-i="${i}" aria-label="Remove ${p.name}">${IC.trash}</button><div class="stepper"><button data-act="qty" data-i="${i}" data-d="-1" aria-label="Decrease">${IC.minus}</button><span class="num">${l.q}</span><button class="plus" data-act="qty" data-i="${i}" data-d="1" aria-label="Increase">${IC.plus}</button></div></div></div>`}).join('')}
-   <div class="voucher"><span class="ib">${IC.gift}</span><input id="cpn" value="${S.coupon}" placeholder="Choose voucher: AURE100, FIRST10" aria-label="Voucher code"><button class="btn sm" data-act="coupon">Apply</button></div>
+   <div class="voucher"><span class="ib">${IC.gift}</span><input id="cpn" value="${S.coupon}" placeholder="Voucher code" aria-label="Voucher code"><button class="btn sm" data-act="coupon">Apply</button></div>
    <div class="paycard"><h3>Payment details</h3>
     <div><span>Subtotal</span><b class="num">${rs(c.sub)}</b></div>
     ${c.bund?`<div class="sv"><span>Look bundle</span><b class="num">−${rs(c.bund)}</b></div>`:''}
