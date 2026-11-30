@@ -107,7 +107,6 @@ function rWelcome(){
    <div class="sheet3"><div class="lg"><i>${IC.bag}</i>auré</div>
     <h1>Beauty and fashion, <i>made for you.</i></h1>
     <p>Shades matched to your skin, sizes read from one photo, and looks that put both together.</p>
-    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     <button class="btn block" data-act="wsignup">Get started</button>
     <button class="alt" data-act="wnext">I already have an account. <b>Log in</b></button></div></div>`;
 }
@@ -133,7 +132,7 @@ function rHome(){
 
    <section class="hero" aria-label="Offers"><div class="nvrow nvcar" id="hcar">${slides.map(s=>`<button class="hs${s.led?' led dark':''}" style="background:${s.bg};${s.hl?`--hl:${s.hl}`:''}" ${s.a}>${twinkles(8)}<img class="bgimg" src="media/${s.img}.jpg" alt="" onerror="this.remove()"><span class="chipg glass">${s.chip}</span>
      <div class="tx"><small>${IC.spark.replace('class="ico"','class="ico" style="width:13px;height:13px"')}${s.k}</small><b>${s.t}</b><p>${s.p}</p><span class="go2">Shop now ${IC.chev}</span></div></button>`).join('')}</div>
-    <div class="dots" data-for="hcar" aria-hidden="true">${slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></section>
+    <div class="ndots" data-for="hcar" aria-hidden="true">${slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></section>
 
    <div class="nvsec"><h2>Updates</h2><button class="nvsee" data-act="nvgo" data-s="notifs">All ${IC.chev}</button></div>
    <div class="nvrow">${[['New in','dress','nvgo','data-s="search"'],['Festive','kurta','catgo','data-c="Kurtas"'],['Creators','lip','nvjump','data-to="creators"'],['Offers','bag','nvgo','data-s="offers"'],['Try-on','blush','tab','data-t="try"'],['Stores','jhumka','storesgo','']].map(([l,id,a,x],i)=>
@@ -254,20 +253,20 @@ function rPdp(){
     <div class="brand"><b><i></i>AURÉ</b><span class="sep"></span><button data-act="nvrev" data-id="${p.id}"><span class="nvstar">${IC.star}</span><b>${p.r}</b> (${fmtK(p.rc)} reviews)</button></div>
     <h1>${p.name}</h1>
     <div class="price num"><b>${rs(p.price)}</b><s>${rs(p.mrp)}</s><span class="off">-${off}%</span><span class="sold">${fmtK(p.rc*6)}+ sold</span></div>
-    <div class="opt"><span>${p.beauty?'Shade':'Colour'}</span><div class="swt">${p.shades.map((s,i)=>`<button data-act="pdpshade" data-i="${i}" aria-pressed="${i===si}" aria-label="${s.n}" style="background:${s.c}"></button>`).join('')}</div></div>
-    <p class="optn"><b>${sh.n}</b>${p.beauty&&sh.u!=='any'&&matched(p,sh)?' · <span style="color:var(--dye);font-weight:700">Matches your skin</span>':''}</p>
-    ${p.sizes?`<div class="opt"><span>Size</span><div class="vp">${p.sizes.map(z=>`<button data-act="size" data-z="${z}" aria-pressed="${S.pdpSize===z}">${z}</button>`).join('')}</div></div>${S.profile.body?`<p class="optn">Your fit scan says <b>${S.profile.body.top}</b></p>`:`<p class="optn"><button class="link" style="color:var(--dye)" data-act="fitstart">Not sure? Find your size from a photo</button></p>`}`:''}
+    <div class="nopt"><span>${p.beauty?'Shade':'Colour'}</span><div class="swt">${p.shades.map((s,i)=>`<button data-act="pdpshade" data-i="${i}" aria-pressed="${i===si}" aria-label="${s.n}" style="background:${s.c}"></button>`).join('')}</div></div>
+    <p class="noptn"><b>${sh.n}</b>${p.beauty&&sh.u!=='any'&&matched(p,sh)?' · <span style="color:var(--dye);font-weight:700">Matches your skin</span>':''}</p>
+    ${p.sizes?`<div class="nopt"><span>Size</span><div class="vp">${p.sizes.map(z=>`<button data-act="size" data-z="${z}" aria-pressed="${S.pdpSize===z}">${z}</button>`).join('')}</div></div>${S.profile.body?`<p class="noptn">Your fit scan says <b>${S.profile.body.top}</b></p>`:`<p class="noptn"><button class="link" style="color:var(--dye)" data-act="fitstart">Not sure? Find your size from a photo</button></p>`}`:''}
     <div class="perks"><div>${IC.truck}${st&&p.beauty?'Express in 30 min':'Free delivery tomorrow'}</div><div>${IC.returns}15-day easy returns</div><div>${IC.shield}100% authentic</div></div>
     ${p.id==='lip'||p.id==='bag'?`<div class="custom"><h4>${IC.edit} Make it yours</h4><p>${p.id==='lip'?'Engrave a name on the case. Free this festive season.':'Add initials on the clasp. Free this festive season.'}</p>
      <div class="eng"><input id="nveng" maxlength="10" placeholder="Up to 10 letters" value="${S.eng}" aria-label="Engraving text"><span class="engprev" id="nvengp">${S.eng||'Ananya'}</span></div>
      <button class="tg" style="padding-top:12px" data-act="nvpgift" role="switch" aria-checked="${S.pdpGift}">${IC.gift}Gift wrap with a card<i class="sw2"></i></button></div>`:''}
-    <div class="seller"><span class="lg">a</span><span><b>${st.name} ${IC.verified}</b><small><span class="nvstar">${IC.star}</span>4.9 (24.8k ratings) · in stock nearby</small></span><button data-act="pdpstores">Visit</button></div>
+    <div class="nseller"><span class="lg">a</span><span><b>${st.name} ${IC.verified}</b><small><span class="nvstar">${IC.star}</span>4.9 (24.8k ratings) · in stock nearby</small></span><button data-act="pdpstores">Visit</button></div>
     <p class="desc">${p.desc}</p>
     <button class="rvlink" data-act="nvrev" data-id="${p.id}"><span class="big">${p.r}</span><span><span class="nvstar">${IC.star.repeat(5)}</span><small>${p.rc.toLocaleString('en-IN')} sample reviews · read what customers say</small></span>${IC.chev}</button>
     <div class="nvsec" style="margin:24px 0 12px"><h2>You may also like</h2></div></div>
    <div class="nvrow">${P.filter(x=>x.id!==p.id&&(x.beauty===p.beauty)).slice(0,5).map(x=>nvCard(x,{cart:1})).join('')}</div>
   </div></div>
-  <div class="pbuy glass-w"><div class="qty"><button data-act="nvpq" data-d="-1" aria-label="Decrease">${IC.minus}</button><b class="num">${S.pdpQ}</b><button data-act="nvpq" data-d="1" aria-label="Increase">${IC.plus}</button></div>
+  <div class="pbuy glass-w"><div class="nqty"><button data-act="nvpq" data-d="-1" aria-label="Decrease">${IC.minus}</button><b class="num">${S.pdpQ}</b><button data-act="nvpq" data-d="1" aria-label="Increase">${IC.plus}</button></div>
    <button class="btn" data-act="nvadd">Add to Cart</button><button class="nvbtn2" data-act="nvadd" data-buy="1">Buy Now</button></div></div>`;
 }
 
@@ -317,7 +316,7 @@ function rBag(){
    <div class="nvrow">${fbt.map(p=>`<div class="fbt nvcard"><button class="th" data-act="pdp" data-id="${p.id}" aria-label="${p.name}">${art(p,shadeFor(p))}</button><button class="ncc" data-act="qadd" data-id="${p.id}" aria-label="Add ${p.name}">${IC.plus}</button><b>${p.name}</b><span class="num">${rs(p.price)}</span></div>`).join('')}</div>
    <label class="disc">${IC.ticket}<input id="cpn" value="${S.coupon}" placeholder="Enter discount code" aria-label="Discount code"><button data-act="nvcoupon">Apply</button></label>
    <p style="padding:8px 20px 0;font-size:12px" class="nvmute">Try FIRST10, AURE100, FESTIVE15 or GIFT200. <button class="link" style="color:var(--dye)" data-act="nvgo" data-s="offers">See all offers</button></p>
-   <div class="sum nvcard num"><div><span>Subtotal (${sel} items)</span><b>${rs(c.sub)}</b></div>${c.bund?`<div class="g"><span>Look bundle</span><b>−${rs(c.bund)}</b></div>`:''}${c.cp?`<div class="g"><span>Voucher ${S.coupon}</span><b>−${rs(c.cp)}</b></div>`:''}${c.gift?`<div><span>Gift wrap</span><b>${rs(c.gift)}</b></div>`:''}
+   <div class="nsum nvcard num"><div><span>Subtotal (${sel} items)</span><b>${rs(c.sub)}</b></div>${c.bund?`<div class="g"><span>Look bundle</span><b>−${rs(c.bund)}</b></div>`:''}${c.cp?`<div class="g"><span>Voucher ${S.coupon}</span><b>−${rs(c.cp)}</b></div>`:''}${c.gift?`<div><span>Gift wrap</span><b>${rs(c.gift)}</b></div>`:''}
     <div><span>Delivery</span><span class="nvmute">Chosen at checkout</span></div><div class="tt"><span>Total</span><span>${rs(c.net)}</span></div><div class="pts">${IC.crown}You earn ${c.pts} points on this order</div></div>
   </div></div>
   <div class="cbar glass-w"><div class="t"><small>Total</small><b class="num">${rs(c.net)}</b></div><button class="btn" data-act="checkout" ${sel?'':'disabled'}>Checkout (${sel})</button></div></div>`;
@@ -332,7 +331,7 @@ function rCheckout(){
    <div class="nvbar"><button class="nvib" data-act="tab" data-t="bag" aria-label="Back">${IC.back}</button><h1>Checkout</h1><span></span></div>
    <div class="stp"><div class="done"><i>${IC.check}</i>Address</div><div class="cur"><i>2</i>Delivery</div><div><i>3</i>Payment</div></div>
    <section class="ck2 nvcard"><h3>Shipping address <button data-act="nvsoon" data-m="Address book opens here">Change</button></h3>
-    <div class="addr"><div class="mmap">${miniMap}</div><div><b>${S.name} Rao</b><p>14, 100 Feet Road, Indiranagar, Bengaluru 560038</p><small>${IC.phone2}+91 98450 12345</small></div></div></section>
+    <div class="naddr"><div class="mmap">${miniMap}</div><div><b>${S.name} Rao</b><p>14, 100 Feet Road, Indiranagar, Bengaluru 560038</p><small>${IC.phone2}+91 98450 12345</small></div></div></section>
    <section class="ck2 nvcard" role="radiogroup" aria-label="Delivery options"><h3>Delivery options</h3>
     ${rad('ship','tomorrow',S.ship==='tomorrow',IC.truck,'Standard','Tomorrow by 9 pm','Free')}
     ${rad('ship','express',S.ship==='express',IC.bolt,'Express','In 30 minutes from Indiranagar hub','₹79')}
@@ -342,7 +341,7 @@ function rCheckout(){
     ${rad('pay','upi',S.pay==='upi',`<span class="pmi" style="background:linear-gradient(135deg,#16A34A,#0EA5E9)">UPI</span>`,'UPI','ananya@okaxis · instant')}
     ${rad('pay','card',S.pay==='card',`<span class="pmi">VISA</span>`,'Credit card ending 4242','Pay in 3 with no-cost EMI')}
     ${rad('pay','cod',S.pay==='cod',`<span class="pmi" style="background:#F5B301;color:#0a0a0a">₹</span>`,'Cash on delivery','+₹40 handling','')}</section>
-   <div class="sum nvcard num"><div><span>Items</span><b>${rs(c.sub)}</b></div>${c.bund?`<div class="g"><span>Look bundle</span><b>−${rs(c.bund)}</b></div>`:''}${c.cp?`<div class="g"><span>Voucher ${S.coupon}</span><b>−${rs(c.cp)}</b></div>`:''}${c.gift?`<div><span>Gift wrap</span><b>${rs(c.gift)}</b></div>`:''}
+   <div class="nsum nvcard num"><div><span>Items</span><b>${rs(c.sub)}</b></div>${c.bund?`<div class="g"><span>Look bundle</span><b>−${rs(c.bund)}</b></div>`:''}${c.cp?`<div class="g"><span>Voucher ${S.coupon}</span><b>−${rs(c.cp)}</b></div>`:''}${c.gift?`<div><span>Gift wrap</span><b>${rs(c.gift)}</b></div>`:''}
     <div><span>Delivery</span><b>${c.ship?rs(c.ship):'Free'}</b></div>${c.cod?`<div><span>COD fee</span><b>${rs(c.cod)}</b></div>`:''}<div class="tt"><span>Total</span><span>${rs(c.total)}</span></div><div class="pts">${IC.crown}+${c.pts} points with this order</div></div>
    <p class="priv">${IC.lock}Payments are simulated. Nothing is charged.</p>
   </div></div>
@@ -369,7 +368,7 @@ function rSuccess(){
     <span class="rider">${IC.scooter}</span>
     <div class="tb"><button class="nvib" data-act="finish" aria-label="Back to home">${IC.back}</button><button class="nvib" data-act="nvsoon" data-m="Help is a chat away in the full app" aria-label="Help">${IC.help}</button></div></div>
    <div class="tsh"><div class="gb"></div><div class="nvin">
-    <div class="eta"><h1>${eta}</h1><span class="ontime"><i></i>On time</span></div>
+    <div class="neta"><h1>${eta}</h1><span class="ontime"><i></i>On time</span></div>
     <p class="nvmute" style="font-size:12.5px;margin-top:2px">Order ${o.id} · paid ${rs(o.total)}</p>
     <div class="rdr nvcard"><span class="nvavatar" style="width:52px;height:52px;--c1:#0EA5E9;--c2:#5B6EE8">RK</span><div><b>Ravi Kumar</b><small><span class="nvstar">${IC.star}</span>4.9 · ${IC.scooter}Electric scooter</small></div>
      <div class="cta"><button data-act="nvsoon" data-m="Calling is disabled in the demo" aria-label="Call rider">${IC.phone2}</button><button data-act="nvsoon" data-m="Chat with Ravi opens here" aria-label="Message rider">${IC.chat||IC.send}</button></div></div>
@@ -387,20 +386,20 @@ function rMe(){
   const mi=(ic,l,v,act,x='')=>`<button class="mi" ${act?`data-act="${act}"`:''} ${x}><i>${IC[ic]}</i>${l}<span class="v">${v||''}${IC.chev}</span></button>`;
   return `<div class="screen"><div class="scroll"><div class="nvin">
    <div class="pfh"><div class="pfa"><span class="nvavatar">${S.name[0]}</span><button data-act="nvsoon" data-m="Photo upload opens here" aria-label="Edit photo">${IC.edit}</button></div>
-    <div><h1>${S.name} Rao</h1><p>ananya@example.com</p><span class="tier">${IC.crown}${tn.cur.n} Member</span></div><button class="nvib gear" data-act="nvsoon" data-m="Settings open here" aria-label="Settings">${IC.gear}</button></div>
+    <div><h1>${S.name} Rao</h1><p>ananya@example.com</p><span class="ntier">${IC.crown}${tn.cur.n} Member</span></div><button class="nvib gear" data-act="nvsoon" data-m="Settings open here" aria-label="Settings">${IC.gear}</button></div>
    <div class="stats"><button class="nvcard" data-act="nvsoon" data-m="Order history"><span>${IC.box}</span><b>${3+ordered}</b><small>Orders</small></button><button class="nvcard" data-act="savedgo"><span>${IC.heart}</span><b>${S.wish.size}</b><small>Wishlist</small></button>
     <button class="nvcard" data-act="nvgo" data-s="offers"><span>${IC.ticket}</span><b>${COUPONS.length}</b><small>Vouchers</small></button><button class="nvcard" data-act="nvgo" data-s="rewards"><span>${IC.crown}</span><b class="num">${S.points.toLocaleString('en-IN')}</b><small>Points</small></button></div>
    <section class="myo nvcard"><h3>My Orders <span>${IC.chev}</span></h3><div class="r5">
     ${[['wallet','To Pay',0],['box','To Ship',ordered],['truck','To Receive',ordered],['star2','To Review',2],['returns','Returns',0]].map(([ic,l,n])=>`<button data-act="${l==='To Receive'&&ordered?'nvtrack':'nvsoon'}" data-m="${l}"><i>${IC[ic]||IC.star}${n?`<em>${n}</em>`:''}</i>${l.replace(' ','<br>')}</button>`).join('')}</div></section>
    <div class="nvsec"><h2>${IC.spark} Personal</h2></div>
-   <section class="mlist nvcard">
+   <section class="nmlist nvcard">
     ${mi('scanf','My Style ID',`${t.n}, ${pr.under}`,'rescan')}
     ${mi('body','My fit',pr.body?`${pr.body.top} / ${pr.body.bottom}`:'Not scanned','fitstart')}
     ${mi('drop','App colour',PIG[pr.pig].n,'redo')}
     ${mi('try','Virtual try-on','','tab','data-t="try"')}
     ${mi('spark','Ask AURÉ AI','','nvgo','data-s="ai"')}</section>
    <div class="nvsec"><h2>Account</h2></div>
-   <section class="mlist nvcard">
+   <section class="nmlist nvcard">
     ${mi('pin','Addresses','2 saved','nvsoon','data-m="Address book"')}
     ${mi('card','Payment methods','UPI, Visa','nvsoon','data-m="Payment methods"')}
     ${mi('gift','Gift studio','','nvgo','data-s="gifts"')}
@@ -446,7 +445,7 @@ function rRewardsX(){
   const tn=tierInfo();
   return `<div class="screen"><div class="scroll"><div class="nvin">
    <div class="nvbar">${back('nvback')}<h1>AURÉ Rewards</h1><span></span></div>
-   <section class="rwh led dark"><span class="tier tierb">${IC.crown}${tn.cur.n}</span><small>Your points</small><div class="pts num" data-count="${S.points}">${S.points.toLocaleString('en-IN')}<span>pts</span></div>
+   <section class="rwh led dark"><span class="ntier tierb">${IC.crown}${tn.cur.n}</span><small>Your points</small><div class="pts num" data-count="${S.points}">${S.points.toLocaleString('en-IN')}<span>pts</span></div>
     <div class="tb2"><span>${tn.cur.n}</span><span>${tn.next?tn.next.n+' at '+tn.next.at.toLocaleString('en-IN'):'Top tier'}</span></div><div class="bar"><i style="width:${tn.pct}%"></i></div>
     <p style="font-size:12px;opacity:.85;margin-top:8px">${tn.next?`${(tn.next.at-S.points).toLocaleString('en-IN')} points to ${tn.next.n}. Early access to festive drops.`:'You get every perk.'}</p></section>
    <div class="nvsec"><h2>Your perks</h2></div>
