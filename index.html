@@ -1467,7 +1467,7 @@ function tabbar(){
 }
 function render(keepScroll){
   const sc=view.querySelector('.scroll');const top=keepScroll&&sc?sc.scrollTop:0;
-  const fn={splash:rSplash,welcome:rWelcome,login:rLogin,onboard:rOnboard,main:rMain,pdp:rPdp,checkout:rCheckout,success:rSuccess,fit:rFit,stores:rStores,store:rStore}[S.screen];
+  const fn={splash:rSplash,welcome:rWelcome,login:rLogin,onboard:rOnboard,main:rMain,pdp:rPdp,checkout:rCheckout,success:rSuccess,fit:rFit,stores:()=>rStores(),store:()=>rStore()}[S.screen];
   view.innerHTML=fn();tabbar();
   const needCam=(S.screen==='main'&&S.tab==='try'&&S.live==='cam')||(S.screen==='onboard'&&S.obStep===3&&S.scanMode==='live')||(S.screen==='fit'&&S.fit.step==='cam');
   if(!needCam&&CAM.stream){camStop();loopId++}
