@@ -627,3 +627,5 @@ body{font-family:var(--body)}
 .tl .s.cur .dt{background:var(--dye);color:var(--on-dye);box-shadow:0 0 0 5px var(--blush2)}
 .tl .s:not(.on):not(.cur) .dt .ico{display:none}
 .rdr small{white-space:nowrap}
+/* no coloured bar when the home screen scrolls: status text turns dark over a light frosted strip */
+.status.solid,.status.solid[data-home=true]{background:linear-gradient(#ffffffe6 55%,#ffffff00);-webkit-backdrop-filter:none;backdrop-filter:none;color:#0A0A0A!important}
