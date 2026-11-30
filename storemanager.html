@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AURÉ Store Manager</title>
+<meta name="description" content="Store manager app simulation: stock, restock requests, pickups and store customers. Placeholder brand, synthetic data.">
+<script src="shared.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14122B;--ink2:#4B4766;--line:#DEDAEA;--dust:#E8E4F1;--dye:#2D3FA6;--on-dye:#fff;--dye-soft:color-mix(in srgb,var(--dye) 11%,#fff);
+ --grad:linear-gradient(96deg,var(--dye) 0%,color-mix(in srgb,var(--dye) 42%,#F7CF5A) 100%);--sindoor:#D1321A;--mehendi:#4E7A15;--haldi:#F2AE0C;
+ --f:'DM Sans','Segoe UI',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{font-family:var(--f);background:#d9d4e8;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:56px;min-height:100vh;padding:24px;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 20%,#2D3FA655,transparent 40%),radial-gradient(circle at 85% 80%,#F2AE0C44,transparent 42%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px;border-radius:8px}
+svg{display:block}.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums}
+.notes{width:300px;display:flex;flex-direction:column;gap:16px}.notes h1{font-weight:800;font-size:36px;letter-spacing:-.04em;line-height:1}.notes p{color:var(--ink2);font-size:15px;line-height:1.5}
+.notes a{display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:#ffffffb0;font-weight:600;font-size:14px;color:var(--ink);text-decoration:none}.notes a:hover{background:#fff}
+.phone{position:relative;width:390px;height:844px;border-radius:52px;background:linear-gradient(180deg,#F8F6FD 0%,#F1EDFA 58%,color-mix(in srgb,var(--dye) 9%,#F4F1FA) 100%);box-shadow:0 0 0 10px #14122B,0 0 0 12px #3c3858,0 40px 80px -20px #14122b88;overflow:hidden;flex:none}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#0b0a18;z-index:60}
+.status{position:absolute;top:0;left:0;right:0;height:50px;padding:16px 30px 0;display:flex;justify-content:space-between;font-weight:700;font-size:15px;z-index:55;pointer-events:none}
+#view{position:absolute;inset:0}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;animation:in .45s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.scroll{flex:1;overflow-y:auto;padding:56px 0 120px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.h1{font-weight:800;font-size:30px;letter-spacing:-.03em;line-height:1.05}.h2{font-weight:700;font-size:20px;letter-spacing:-.02em}.h3{font-weight:700;font-size:16px}
+.sub{color:var(--ink2);font-size:13.5px;line-height:1.4}
+.hdr{display:flex;align-items:center;gap:12px;padding:0 20px}.ava{width:48px;height:48px;border-radius:50%;background:var(--grad);color:var(--on-dye);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.hdr .t{flex:1;line-height:1.2;min-width:0}.hdr .t b{font-size:18px;display:block}.hdr .t span{font-size:12.5px;color:var(--ink2)}
+.rb{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 18px -12px #14122b88;position:relative;flex:none}
+.pagehead{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;padding:0 20px;gap:8px}.pagehead h1{text-align:center;font-size:19px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:26px;background:var(--grad);color:var(--on-dye);font-weight:700;font-size:15px;transition:transform .2s var(--ease)}
+.btn:active{transform:scale(.97)}.btn.block{width:100%}.btn.sm{height:36px;padding:0 15px;font-size:13px;border-radius:18px}.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.dark{background:var(--ink);color:#fff}.btn.bad{background:#FBE0DB;color:#9A2412}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.pad{padding:0 20px}.sec{font-weight:700;font-size:19px;letter-spacing:-.02em;margin:26px 20px 12px;display:flex;justify-content:space-between;align-items:baseline}
+.card{background:#fff;border-radius:24px;padding:16px;margin:12px 20px 0;box-shadow:0 12px 26px -22px #14122b99}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 20px 0}.kp div{background:#fff;border-radius:22px;padding:14px 16px}.kp span{font-size:12.5px;color:var(--ink2);font-weight:600}.kp b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:2px}.kp small{font-size:12px;font-weight:700;color:var(--mehendi)}
+.open{font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px;white-space:nowrap}.open.y,.lvl.in{background:#E3F3D3;color:#2F5A0B}.open.n,.lvl.out{background:#FBE0DB;color:#9A2412}.lvl.low{background:#FDEBC2;color:#7A5200}
+.lvl{font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px;white-space:nowrap}.lvl.dyeb{background:var(--dye-soft);color:var(--ink)}
+.attn{display:flex;gap:12px;align-items:center;width:calc(100% - 40px);margin:10px 20px 0;padding:14px;border-radius:22px;background:#fff;text-align:left}
+.attn .ib{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--dye-soft);color:var(--dye)}.attn .ib.r{background:#FBE0DB;color:#9A2412}.attn .ib.y{background:#FDEBC2;color:#7A5200}
+.attn .d{flex:1;line-height:1.25}.attn b{font-size:14.5px;display:block}.attn small{color:var(--ink2);font-size:12.5px}
+.bar{height:8px;border-radius:4px;background:var(--dust);overflow:hidden}.bar i{display:block;height:100%;background:var(--grad);border-radius:4px}
+.search{display:flex;align-items:center;gap:10px;margin:14px 20px 0;height:48px;border-radius:24px;background:#fff;padding:0 16px}.search input{flex:1;border:0;outline:0;background:none;font-size:15px;min-width:0}.search:focus-within{box-shadow:inset 0 0 0 2px var(--dye)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 20px 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 16px;border-radius:19px;font-weight:600;font-size:14px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--dye) 35%,#fff)}.chip[aria-pressed=true]{background:var(--grad);color:var(--on-dye);box-shadow:none}
+.row{display:flex;gap:12px;align-items:center;background:#fff;border-radius:22px;padding:12px;margin:10px 20px 0;width:calc(100% - 40px);text-align:left}
+.row .dots{display:flex;flex:none;width:52px;flex-wrap:wrap;gap:3px}.row .dots i{width:14px;height:14px;border-radius:50% 50% 3px 3px;display:block}
+.row .d{flex:1;line-height:1.25;min-width:0}.row b{font-size:14.5px;display:block}.row small{color:var(--ink2);font-size:12.5px}
+.seg{display:flex;background:#fff;border-radius:18px;padding:4px;margin:14px 20px 0}.seg button{flex:1;height:42px;border-radius:14px;font-weight:700;font-size:14px;color:var(--ink2)}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tabbar{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;height:66px;padding:0 10px;gap:4px;border-radius:33px;background:#ffffffe6;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 16px 36px -16px #14122b99,inset 0 0 0 1px #fff;display:flex;align-items:center;z-index:50}
+.tab{width:56px;height:48px;border-radius:24px;display:grid;place-items:center;color:var(--ink2);position:relative}.tab[aria-current=page]{background:var(--grad);color:var(--on-dye)}
+.tab .badge{position:absolute;top:2px;right:6px;min-width:17px;height:17px;border-radius:9px;background:var(--sindoor);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.sov{position:absolute;inset:0;background:#14122b80;z-index:70;display:flex;align-items:flex-end;animation:fi .25s}@keyframes fi{from{opacity:0}}
+.sheet{width:100%;background:#fff;border-radius:32px 32px 0 0;padding:14px 20px 30px;animation:in .4s var(--ease);max-height:90%;overflow-y:auto}.sheet .gb{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 16px}
+.shr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.shr:last-child{border:0}.shr i{width:15px;height:15px;border-radius:50% 50% 3px 3px;flex:none}.shr span{flex:1;font-weight:600;font-size:14px}
+.stepper{display:flex;align-items:center;gap:9px}.stepper button{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);display:grid;place-items:center}.stepper .ico{width:15px;height:15px;stroke-width:2.4}.stepper b{min-width:26px;text-align:center;font-weight:800}
+.actbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.field{width:100%;min-height:48px;border-radius:14px;border:0;background:#F7F5FC;padding:12px 14px;outline:0;font-size:15px}.field:focus{box-shadow:inset 0 0 0 2px var(--dye)}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.kv:last-child{border:0}.kv span:first-child{color:var(--ink2)}
+.login{position:absolute;inset:0;padding:74px 22px 24px;overflow-y:auto;background:linear-gradient(180deg,color-mix(in srgb,var(--dye) 22%,#fff),#F7F5FC 60%)}
+.login .lg{text-align:center;font-weight:800;font-size:30px;letter-spacing:-.04em}.login .lg i{font-style:normal;color:var(--dye)}
+.scard{display:flex;gap:12px;align-items:center;background:#fff;border-radius:22px;padding:14px;margin-top:10px;width:100%;text-align:left;box-shadow:0 10px 22px -20px #14122b99}.scard .snum{width:38px;height:38px;border-radius:50%;background:var(--grad);color:var(--on-dye);display:grid;place-items:center;font-weight:800;flex:none}
+.scard .d{flex:1;line-height:1.25}.scard b{display:block;font-size:15px}.scard small{color:var(--ink2);font-size:12.5px}
+#toast{position:absolute;left:50%;top:60px;transform:translate(-50%,-90px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:22px;font-weight:600;font-size:14px;z-index:80;transition:transform .5s var(--ease);white-space:nowrap;max-width:350px}#toast.show{transform:translate(-50%,0)}
+.empty{text-align:center;color:var(--ink2);padding:36px 30px;font-size:14px}
+@media (max-width:900px){.notes{display:none}}
+@media (max-width:520px){body{padding:0;display:block}.phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}.island{display:none}}
+@media (max-height:900px) and (min-width:521px){.phone{transform:scale(calc((100vh - 48px)/844))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<aside class="notes"><h1>auré<br>store</h1><p>The store manager app. Sign in as a store, then manage stock, answer customer restock requests, hand over pickups and look after the store's customers. Everything here is linked to the customer app in the same browser.</p>
+ <a href="index.html" target="_blank" rel="noopener">Customer app <span>new tab</span></a><a href="admin.html" target="_blank" rel="noopener">Admin ops console <span>new tab</span></a>
+ <p style="font-size:12px">Demo data. Store names, addresses and phone numbers are fictional placeholders.</p></aside>
+<main class="phone" id="phone"><div class="island"></div><div class="status"><span id="clock">9:41</span><span></span></div><div id="view"></div><nav class="tabbar" id="tabbar" hidden></nav><div id="toast" role="status" aria-live="polite"></div></main>
+<script>
+const $=s=>document.querySelector(s),view=$('#view');
+const I=d=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC={today:I('<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'),stock:I('<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>'),req:I('<path d="M4 5h16v11H9l-5 4z"/>'),cust:I('<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.600 3.500-5.500 7-5.500s6.200 1.900 7 5.500"/><circle cx="17" cy="9" r="2.500"/><path d="M17 14c2.500.2 4.300 1.800 5 4.500"/>'),store:I('<path d="M4 9l1.500-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M4 9a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0A2.700 2.700 0 0 0 20 9"/><path d="M10 20v-5h4v5"/>'),
+ search:I('<circle cx="11" cy="11" r="6.500"/><path d="M20 20l-4.200-4.200"/>'),bell:I('<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15z"/><path d="M10 21h4"/>'),plus:I('<path d="M12 5v14M5 12h14"/>'),minus:I('<path d="M5 12h14"/>'),back:I('<path d="M15 5l-7 7 7 7"/>'),chev:I('<path d="M9 6l6 6-6 6"/>'),phone:I('<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),msg:I('<path d="M4 5h16v11H9l-5 4z"/>'),warn:I('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'),box:I('<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/>'),clock:I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),check:I('<path d="M5 12.500l4.500 4.500L19 7.500"/>'),close:I('<path d="M6 6l12 12M18 6L6 18"/>')};
+const M={store:AURE.LSg('aure_mgr_store',null),tab:'today',q:'',cat:'All',lowOnly:false,sheet:null,req:'restock',cq:'',seg:'All',cust:null,poQty:24};
+const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const st=()=>AURE.store(M.store);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2300)}
+const log=(msg)=>{const l=AURE.LSg('aure_store_log',[]);l.unshift({t:Date.now(),store:M.store,msg});l.length=Math.min(l.length,60);AURE.LSs('aure_store_log',l)};
+/* ---------- seed demo requests once ---------- */
+if(!AURE.LSg('aure_mgr_seeded',false)){
+  const who=[['Meera K.','+91 90000 11201'],['Riya S.','+91 90000 11202'],['Tanvi D.','+91 90000 11203'],['Kavya N.','+91 90000 11204']];
+  AURE.STORES.forEach((s,i)=>{
+    ['lip:1','blush:2','shadow:0'].forEach((k,j)=>{const [pid,si]=k.split(':');const w=who[(i+j)%4];const r=AURE.addRestock({store:s.id,pid,si:+si,customer:w[0],phone:w[1],msg:j===1?'Needed for a wedding this weekend':''});r.ts=Date.now()-(j+1)*47*60000;});
+    ['serum:0','jhumka:1'].forEach((k,j)=>{const [pid,si]=k.split(':');const w=who[(i+j+2)%4];AURE.addReservation({store:s.id,pid,si:+si,customer:w[0],phone:w[1],slot:['Within 2 hours','Today evening'][j]})});
+  });
+  /* timestamps for the seeded restocks */
+  const l=AURE.restocks();l.forEach((r,k)=>{if(r.customer!=='Ananya')r.ts=Date.now()-((k%5)+1)*38*60000});AURE.LSs('aure_restocks',l);
+  const rl=AURE.reservations();rl.forEach((r,k)=>{if(r.customer!=='Ananya')r.ts=Date.now()-((k%4)+1)*21*60000});AURE.LSs('aure_reservations',rl);
+  AURE.LSs('aure_mgr_seeded',true);
+}
+/* ---------- customers ---------- */
+const FN=['Ananya','Meera','Riya','Kavya','Ishita','Tanvi','Sanya','Diya','Nisha','Pooja','Aditi','Sneha','Isha','Naina','Prerna','Zoya','Aarohi','Mira','Tara','Kiara','Anika','Rhea','Vani','Esha','Leela','Myra'];
+const TONES=[['Porcelain','#F3D7C2'],['Wheat','#E3B48F'],['Honey','#C98D62'],['Caramel','#A96A43'],['Cocoa','#7B4A30'],['Espresso','#4F2E20']];
+const PIGS={Sindoor:'#D1321A',Haldi:'#F2AE0C',Rani:'#D81B72',Neel:'#2D3FA6',Mehendi:'#4E7A15'};
+function custs(sid){
+  const base=Array.from({length:24},(_,i)=>{const h=AURE.hash(sid+'c'+i);const visits=1+h%12,pig=Object.keys(PIGS)[h%5];
+    return{id:'C-'+sid+'-'+i,name:FN[(h>>>3)%FN.length]+' '+String.fromCharCode(65+h%26)+'.',phone:'+91 90000 '+String(20000+(h%70000)),tone:TONES[(h>>>5)%6],under:['Warm','Neutral','Cool'][(h>>>7)%3],pig,visits,ltv:visits*(900+(h%1700)),last:(h>>>9)%80,tier:visits>8?'Aura':visits>4?'Radiance':'Glow',fav:AURE.CATALOG[(h>>>11)%10].name,live:false}});
+  const seen=new Set(base.map(b=>b.name));const out=[...base];
+  [...AURE.reservations(),...AURE.restocks()].filter(r=>r.store===sid).forEach(r=>{if(!out.some(o=>o.name===r.customer&&o.live)){const h=AURE.hash(r.customer);out.unshift({id:'L-'+h,name:r.customer,phone:r.phone||'+91 90000 00000',tone:TONES[2],under:'Warm',pig:'Rani',visits:1,ltv:0,last:0,tier:'Glow',fav:AURE.prod(r.pid).name,live:true})}});
+  return out;
+}
+/* ---------- screens ---------- */
+function rLogin(){
+  return `<div class="login"><div class="lg">auré<i>.</i> store</div><p class="sub" style="text-align:center;margin:6px 0 24px">Sign in as a store manager</p>
+   ${AURE.STORES.map(s=>`<button class="scard" data-act="signin" data-id="${s.id}"><span class="snum">${s.id.slice(1)}</span><span class="d"><b>${s.name}</b><small>${s.manager} · ${s.area}</small></span>${IC.chev}</button>`).join('')}
+   <p class="sub" style="text-align:center;margin-top:18px;font-size:12.5px">Demo sign-in. Pick any store.</p></div>`;
+}
+function counts(){
+  const sid=M.store;const stockLow=[];
+  AURE.CATALOG.forEach(p=>{const a=AURE.getStock(sid,p.id);const lv=AURE.prodLevel(a);if(lv!=='in')stockLow.push({p,a,lv})});
+  const rq=AURE.restocks().filter(r=>r.store===sid&&(r.status==='Open'||r.status==='Ordered'));
+  const rsv=AURE.reservations().filter(r=>r.store===sid&&(r.status==='Reserved'||r.status==='Ready'));
+  return{stockLow,rq,rsv,newRq:rq.filter(r=>r.status==='Open').length,newRs:rsv.filter(r=>r.status==='Reserved').length};
+}
+function rToday(){
+  const s=st(),c=counts(),h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening',open=AURE.isOpen(s);
+  const top=[['Velvet Matte Lip',34],['Kohl Pencil',28],['Haldi Glow Serum',19],['Mini Jhumka',14],['Chanderi Kurta Set',6]];
+  return `<div class="screen"><div class="scroll">
+   <header class="hdr"><div class="ava">${s.manager[0]}</div><div class="t"><b>${g}, ${s.manager.split(' ')[0]}</b><span>${s.name}</span></div><span class="open ${open?'y':'n'}">${open?'Open':'Closed'}</span></header>
+   <div class="kp"><div><span>Footfall today</span><b class="num">${s.footfall}</b><small>▲ 8% vs last Sat</small></div><div><span>Sales today</span><b class="num">${rs(s.sales)}</b><small>▲ 12%</small></div><div><span>Pickups to hand over</span><b class="num">${c.rsv.length}</b></div><div><span>Open restock requests</span><b class="num">${c.rq.length}</b></div></div>
+   <h2 class="sec">Needs attention</h2>
+   ${c.newRs?`<button class="attn" data-act="goreq" data-r="pickup"><span class="ib y">${IC.clock}</span><span class="d"><b>${c.newRs} pickup${c.newRs>1?'s':''} waiting to be packed</b><small>Customers are on their way</small></span>${IC.chev}</button>`:''}
+   ${c.newRq?`<button class="attn" data-act="goreq" data-r="restock"><span class="ib">${IC.msg}</span><span class="d"><b>${c.newRq} customer restock request${c.newRq>1?'s':''}</b><small>Reply to keep them in store</small></span>${IC.chev}</button>`:''}
+   ${c.stockLow.length?`<button class="attn" data-act="golow"><span class="ib r">${IC.warn}</span><span class="d"><b>${c.stockLow.length} product${c.stockLow.length>1?'s':''} low or out</b><small>${c.stockLow.slice(0,2).map(x=>x.p.name).join(', ')}${c.stockLow.length>2?'…':''}</small></span>${IC.chev}</button>`:''}
+   ${!c.newRs&&!c.newRq&&!c.stockLow.length?'<div class="empty">All clear. Nothing needs you right now.</div>':''}
+   <h2 class="sec">Top sellers today</h2><div class="card" style="margin-top:0">${top.map(([n,v])=>`<div style="display:grid;grid-template-columns:120px 1fr 30px;gap:10px;align-items:center;padding:6px 0;font-size:13.5px"><span>${n}</span><div class="bar"><i style="width:${v/34*100}%"></i></div><b class="num" style="text-align:right">${v}</b></div>`).join('')}</div>
+   <h2 class="sec">On shift</h2><div class="chips" style="padding-top:0">${s.staff.map((n,i)=>`<span class="lvl dyeb" style="height:34px;display:inline-flex;align-items:center;padding:0 14px;font-size:13px">${n} · ${['10:30–6','1–9:30','10:30–6','1–9:30','11–8'][i%5]}</span>`).join('')}</div>
+  </div></div>`;
+}
+function rStock(){
+  const sid=M.store,cats=['All','Lips','Cheeks','Eyes','Skin','Kurtas','Dresses','Accessories'];
+  let list=AURE.CATALOG.filter(p=>(M.cat==='All'||p.cat===M.cat)&&(!M.q||(p.name+p.cat).toLowerCase().includes(M.q.toLowerCase())));
+  if(M.lowOnly)list=list.filter(p=>AURE.prodLevel(AURE.getStock(sid,p.id))!=='in');
+  const po=AURE.poList().filter(x=>x.store===sid&&x.status==='Ordered');
+  return `<div class="screen"><div class="scroll">
+   <div class="pad" style="display:flex;justify-content:space-between;align-items:center"><h1 class="h1">Stock</h1><button class="btn sm ghost" data-act="lowtoggle" aria-pressed="${M.lowOnly}" style="${M.lowOnly?'background:var(--ink);color:#fff':''}">Low only</button></div>
+   <label class="search">${IC.search}<input id="q" type="search" placeholder="Search products" value="${M.q}" aria-label="Search products"></label>
+   <div class="chips" role="group" aria-label="Categories">${cats.map(c=>`<button class="chip" data-act="cat" data-c="${c}" aria-pressed="${M.cat===c}">${c}</button>`).join('')}</div>
+   ${po.length?`<h2 class="sec">Incoming from warehouse</h2>${po.map(x=>`<div class="card" style="margin-top:8px;display:flex;gap:12px;align-items:center"><div style="flex:1;line-height:1.25"><b>${AURE.prod(x.pid).name}</b><div class="sub" style="font-size:12.5px">${AURE.prod(x.pid).shades[x.si]} · ${x.qty} units · ${x.id} · ETA ${x.eta}</div></div><button class="btn sm" data-act="porecv" data-id="${x.id}">Received</button></div>`).join('')}`:''}
+   <h2 class="sec" style="margin-top:20px">${list.length} products</h2>
+   ${list.map(p=>{const a=AURE.getStock(sid,p.id),lv=AURE.prodLevel(a),t=AURE.total(a);return `<button class="row" data-act="stocksheet" data-id="${p.id}"><span class="dots">${p.colors.slice(0,6).map((c,i)=>`<i style="background:${c};opacity:${a[i]>0?1:.25}"></i>`).join('')}</span><span class="d"><b>${p.name}</b><small>${rs(p.price)} · ${p.shades.length} ${p.fashion?'colours':'shades'}</small></span><span class="lvl ${lv}">${lv==='out'?'Out':t+' units'}</span></button>`}).join('')||'<div class="empty">No products match.</div>'}
+  </div></div>`;
+}
+function rReq(){
+  const sid=M.store;const rq=AURE.restocks().filter(r=>r.store===sid),rv=AURE.reservations().filter(r=>r.store===sid);
+  const qa=rq.filter(r=>r.status==='Open'||r.status==='Ordered').length,ra=rv.filter(r=>r.status==='Reserved'||r.status==='Ready').length;
+  const stc={Open:['Open','low'],Ordered:['Ordered','dyeb'],Fulfilled:['Fulfilled','in'],Declined:['Declined','out']},rvc={Reserved:['To pack','low'],Ready:['Ready','in'],Collected:['Collected','dyeb'],Cancelled:['Cancelled','out']};
+  const tel=p=>`tel:${p.replace(/\s/g,'')}`;
+  return `<div class="screen"><div class="scroll"><div class="pad"><h1 class="h1">Requests</h1></div>
+   <div class="seg" role="tablist"><button data-act="reqtab" data-r="restock" aria-pressed="${M.req==='restock'}">Restock ${qa?`(${qa})`:''}</button><button data-act="reqtab" data-r="pickup" aria-pressed="${M.req==='pickup'}">Pickups ${ra?`(${ra})`:''}</button></div>
+   ${M.req==='restock'?(rq.map(r=>{const p=AURE.prod(r.pid),c=stc[r.status],q=AURE.getStock(sid,r.pid)[r.si];return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div style="line-height:1.25"><b>${r.customer}</b><div class="sub" style="font-size:12.5px">${r.id} · ${AURE.ago(r.ts)}${r.customer==='Ananya'?' · Live from app':''}</div></div><span class="lvl ${c[1]}">${c[0]}</span></div>
+     <div style="margin-top:10px;font-weight:700">${p.name} · ${p.shades[r.si]}</div><div class="sub" style="font-size:12.5px">In store now: ${q>0?q+' units':'out of stock'}${r.msg?` · “${r.msg}”`:''}</div>
+     <div class="actbtns">${r.status==='Open'?`<button class="btn sm" data-act="rqorder" data-id="${r.id}">Order stock</button>${q>0?`<button class="btn sm ghost" data-act="rqfulfil" data-id="${r.id}">Tell customer it is here</button>`:''}<button class="btn sm bad" data-act="rqdecline" data-id="${r.id}">Decline</button>`:''}${r.status==='Ordered'?`<button class="btn sm" data-act="rqrecv" data-id="${r.id}">Stock received</button>`:''}<a class="btn sm ghost" href="${tel(r.phone||'')}" style="text-decoration:none">${IC.phone} Call</a></div></div>`}).join('')||'<div class="empty">No restock requests.</div>')
+   :(rv.map(r=>{const p=AURE.prod(r.pid),c=rvc[r.status];return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div style="line-height:1.25"><b>${r.customer}</b><div class="sub" style="font-size:12.5px">${r.id} · ${AURE.ago(r.ts)} · ${r.slot}${r.customer==='Ananya'?' · Live from app':''}</div></div><span class="lvl ${c[1]}">${c[0]}</span></div>
+     <div style="margin-top:10px;font-weight:700">${p.name} · ${p.shades[r.si]} × ${r.q}</div>
+     <div class="actbtns">${r.status==='Reserved'?`<button class="btn sm" data-act="rvready" data-id="${r.id}">Mark ready</button>`:''}${r.status==='Ready'?`<button class="btn sm" data-act="rvdone" data-id="${r.id}">Handed over</button>`:''}${r.status==='Reserved'||r.status==='Ready'?`<button class="btn sm bad" data-act="rvcancel" data-id="${r.id}">Cancel</button>`:''}<a class="btn sm ghost" href="${tel(r.phone||'')}" style="text-decoration:none">${IC.phone} Call</a></div></div>`}).join('')||'<div class="empty">No pickups.</div>')}
+  </div></div>`;
+}
+function rCust(){
+  const L=custs(M.store).filter(c=>(M.seg==='All'||(M.seg==='Lapsed'?c.last>=30:M.seg==='Live'?c.live:c.tier===M.seg))&&(!M.cq||(c.name+c.tier).toLowerCase().includes(M.cq.toLowerCase())));
+  return `<div class="screen"><div class="scroll"><div class="pad"><h1 class="h1">Customers</h1><p class="sub" style="margin-top:4px">${custs(M.store).length} known at ${st().area}</p></div>
+   <label class="search">${IC.search}<input id="cq" type="search" placeholder="Search customers" value="${M.cq}" aria-label="Search customers"></label>
+   <div class="chips" role="group" aria-label="Segments">${['All','Live','Aura','Radiance','Glow','Lapsed'].map(c=>`<button class="chip" data-act="seg" data-c="${c}" aria-pressed="${M.seg===c}">${c==='Lapsed'?'Lapsed 30d+':c==='Live'?'From the app':c}</button>`).join('')}</div>
+   ${L.map(c=>`<button class="row" data-act="custsheet" data-id="${c.id}"><span class="ava" style="width:44px;height:44px;font-size:15px;background:${PIGS[c.pig]};color:#fff">${c.name[0]}</span><span class="d"><b>${c.name}${c.live?' · Live':''}</b><small>${c.tone[0]}, ${c.under} · ${c.visits} visit${c.visits>1?'s':''} · ${c.last===0?'today':c.last+' d ago'}</small></span><span class="lvl dyeb">${c.tier}</span></button>`).join('')||'<div class="empty">No customers match.</div>'}
+  </div></div>`;
+}
+function rStoreTab(){
+  const s=st(),c=counts();
+  return `<div class="screen"><div class="scroll"><div class="pagehead"><span></span><h1>My store</h1><span></span></div>
+   <div class="card"><h2 class="h2">${s.name}</h2><div class="kv"><span>Address</span><span style="text-align:right;max-width:210px">${s.addr}</span></div><div class="kv"><span>Location</span><span class="num">${s.lat.toFixed(4)}° N, ${s.lng.toFixed(4)}° E</span></div><div class="kv"><span>Hours</span><span>${AURE.hoursText(s)}</span></div><div class="kv"><span>Phone</span><span class="num">${s.phone}</span></div><div class="kv"><span>Rating</span><span>★ ${s.rating}</span></div></div>
+   <div class="card"><h3 class="h3" style="margin-bottom:6px">Stock health</h3><div class="kv"><span>Out of stock</span><b>${c.stockLow.filter(x=>x.lv==='out').length}</b></div><div class="kv"><span>Low</span><b>${c.stockLow.filter(x=>x.lv==='low').length}</b></div><div class="kv"><span>Healthy</span><b>${AURE.CATALOG.length-c.stockLow.length}</b></div></div>
+   <div class="card"><h3 class="h3" style="margin-bottom:6px">Team</h3>${s.staff.map((n,i)=>`<div class="kv"><span>${n}${i===0?' · Manager':''}</span><span>${['10:30 am – 6 pm','1 pm – 9:30 pm','10:30 am – 6 pm','1 pm – 9:30 pm','11 am – 8 pm'][i%5]}</span></div>`).join('')}</div>
+   <div class="card"><h3 class="h3" style="margin-bottom:6px">Recent activity</h3>${AURE.LSg('aure_store_log',[]).filter(l=>l.store===M.store).slice(0,6).map(l=>`<div class="kv"><span style="color:var(--ink)">${l.msg}</span><span>${AURE.ago(l.t)}</span></div>`).join('')||'<span class="sub">Nothing yet.</span>'}</div>
+   <div style="padding:16px 20px 0;display:flex;gap:10px"><button class="btn ghost" style="flex:1" data-act="switch">Switch store</button><button class="btn dark" style="flex:1" data-act="signout">Sign out</button></div>
+  </div></div>`;
+}
+function sheetHtml(){
+  const sh=M.sheet;if(!sh)return'';
+  if(sh.t==='stock'){const p=AURE.prod(sh.id),a=AURE.getStock(M.store,sh.id),lv=AURE.prodLevel(a);
+    return `<div class="sov" data-act="sheetclose"><div class="sheet"><div class="gb"></div><div style="display:flex;justify-content:space-between;align-items:center"><div><h2 class="h2">${p.name}</h2><p class="sub">${rs(p.price)} · ${AURE.total(a)} units total</p></div><span class="lvl ${lv}">${lv==='out'?'Out':lv==='low'?'Low':'In stock'}</span></div>
+     <div style="margin-top:8px">${p.shades.map((n,i)=>`<div class="shr"><i style="background:${p.colors[i]}"></i><span>${n}</span><div class="stepper"><button data-act="adj" data-i="${i}" data-d="-1" aria-label="Remove one ${n}">${IC.minus}</button><b class="num">${a[i]}</b><button data-act="adj" data-i="${i}" data-d="1" aria-label="Add one ${n}">${IC.plus}</button></div></div>`).join('')}</div>
+     <h3 class="h3" style="margin:18px 0 8px">Order from warehouse</h3><div style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-label="Shade to order">${p.shades.map((n,i)=>`<button class="chip" data-act="posi" data-i="${i}" aria-pressed="${(sh.si??p.shades.findIndex((_,k)=>a[k]===Math.min(...a)))===i}">${n}</button>`).join('')}</div>
+     <div style="display:flex;align-items:center;gap:12px;margin:12px 0"><span class="sub" style="flex:1">Quantity</span><div class="stepper"><button data-act="poq" data-d="-6" aria-label="Fewer">${IC.minus}</button><b class="num">${M.poQty}</b><button data-act="poq" data-d="6" aria-label="More">${IC.plus}</button></div></div>
+     <button class="btn block" data-act="poplace">Place warehouse order</button></div></div>`}
+  if(sh.t==='cust'){const c=custs(M.store).find(x=>x.id===sh.id);if(!c)return'';const my=[...AURE.reservations(),...AURE.restocks()].filter(r=>r.store===M.store&&r.customer===c.name);const note=AURE.notes()[c.id]||'';
+    const hist=[0,1,2].map(k=>{const p=AURE.CATALOG[(AURE.hash(c.id)>>>(k+1))%10];return [p.name,rs(p.price),(k+1)*18+(AURE.hash(c.id)%9)+' d ago']});
+    return `<div class="sov" data-act="sheetclose"><div class="sheet"><div class="gb"></div><div style="display:flex;gap:14px;align-items:center"><span class="ava" style="width:60px;height:60px;font-size:22px;background:${PIGS[c.pig]};color:#fff">${c.name[0]}</span><div style="flex:1"><h2 class="h2">${c.name}</h2><p class="sub num">${c.phone}</p></div><span class="lvl dyeb">${c.tier}</span></div>
+     <div class="actbtns"><a class="btn sm" href="tel:${c.phone.replace(/\s/g,'')}" style="text-decoration:none">${IC.phone} Call</a><a class="btn sm ghost" href="sms:${c.phone.replace(/\s/g,'')}" style="text-decoration:none">${IC.msg} Message</a></div>
+     <div class="card" style="margin:14px 0 0;padding:6px 14px;box-shadow:inset 0 0 0 1px var(--line)"><div class="kv"><span>Style ID</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${c.tone[1]};vertical-align:-1px;margin-right:6px"></i>${c.tone[0]}, ${c.under}</span></div><div class="kv"><span>Pigment</span><span style="color:${PIGS[c.pig]};font-weight:700">${c.pig}</span></div><div class="kv"><span>Visits</span><b>${c.visits}</b></div><div class="kv"><span>Lifetime spend</span><b class="num">${rs(c.ltv)}</b></div><div class="kv"><span>Loves</span><span>${c.fav}</span></div></div>
+     <h3 class="h3" style="margin:16px 0 4px">Recent purchases</h3>${hist.map(h=>`<div class="kv"><span style="color:var(--ink)">${h[0]}</span><span>${h[1]} · ${h[2]}</span></div>`).join('')}
+     ${my.length?`<h3 class="h3" style="margin:16px 0 4px">Open with this store</h3>${my.map(r=>`<div class="kv"><span style="color:var(--ink)">${r.id} · ${AURE.prod(r.pid).name}</span><span>${r.status}</span></div>`).join('')}`:''}
+     <h3 class="h3" style="margin:16px 0 8px">Note</h3><textarea id="cnote" class="field" rows="2" placeholder="Shade preferences, allergies, birthday…">${note}</textarea><button class="btn sm ghost" style="margin-top:8px" data-act="savenote" data-id="${c.id}">Save note</button>
+     <h3 class="h3" style="margin:16px 0 8px">Send an offer</h3><div class="actbtns" style="margin-top:0">${['Festive preview','10% off next visit','Shade match session'].map(o=>`<button class="btn sm ghost" data-act="offer" data-id="${c.id}" data-o="${o}">${o}</button>`).join('')}</div></div></div>`}
+  return'';
+}
+function tabbar(){
+  const tb=$('#tabbar');tb.hidden=!M.store;if(!M.store)return;const c=counts();
+  tb.innerHTML=[['today','Today',IC.today,0],['stock','Stock',IC.stock,c.stockLow.filter(x=>x.lv==='out').length],['req','Requests',IC.req,c.newRq+c.newRs],['cust','Customers',IC.cust,0],['store','Store',IC.store,0]].map(([k,l,ic,n])=>`<button class="tab" data-act="tab" data-t="${k}" aria-label="${l}" ${M.tab===k?'aria-current="page"':''}>${ic}${n?`<i class="badge">${n}</i>`:''}</button>`).join('');
+}
+function render(keep){
+  const sc=view.querySelector('.scroll'),top=keep&&sc?sc.scrollTop:0;
+  if(!M.store){view.innerHTML=rLogin();tabbar();return}
+  document.documentElement.style.setProperty('--dye',['#2D3FA6','#D81B72','#4E7A15','#D1321A','#B7791F'][+M.store.slice(1)-1]);
+  const fn={today:rToday,stock:rStock,req:rReq,cust:rCust,store:rStoreTab}[M.tab];
+  view.innerHTML=fn()+sheetHtml();tabbar();
+  const ns=view.querySelector('.scroll');if(ns&&top)ns.scrollTop=top;
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const d=el.dataset,sid=M.store;
+  ({
+   signin(){M.store=d.id;AURE.LSs('aure_mgr_store',M.store);M.tab='today';render()},
+   signout(){M.store=null;AURE.LSs('aure_mgr_store',null);render()},
+   switch(){M.store=null;render()},
+   tab(){M.tab=d.t;M.sheet=null;render()},
+   goreq(){M.tab='req';M.req=d.r;render()},
+   golow(){M.tab='stock';M.lowOnly=true;render()},
+   lowtoggle(){M.lowOnly=!M.lowOnly;render(true)},
+   cat(){M.cat=d.c;render(true)},
+   reqtab(){M.req=d.r;render()},
+   seg(){M.seg=d.c;render(true)},
+   stocksheet(){M.sheet={t:'stock',id:d.id};M.poQty=24;render(true)},
+   custsheet(){M.sheet={t:'cust',id:d.id};render(true)},
+   sheetclose(){if(e.target===el){M.sheet=null;render(true)}},
+   adj(){AURE.adjust(sid,M.sheet.id,+d.i,+d.d);log(`${AURE.prod(M.sheet.id).name} ${AURE.prod(M.sheet.id).shades[+d.i]} stock ${+d.d>0?'+':''}${d.d}`);render(true)},
+   posi(){M.sheet.si=+d.i;render(true)},
+   poq(){M.poQty=Math.max(6,M.poQty+ +d.d);render(true)},
+   poplace(){const p=AURE.prod(M.sheet.id),a=AURE.getStock(sid,M.sheet.id),si=M.sheet.si??a.indexOf(Math.min(...a));const o=AURE.addPO({store:sid,pid:p.id,si,qty:M.poQty});log(`Warehouse order ${o.id}: ${p.name} ${p.shades[si]} × ${o.qty}`);M.sheet=null;render(true);toast(`Order ${o.id} placed. ETA ${o.eta}`)},
+   porecv(){const o=AURE.poList().find(x=>x.id===d.id);AURE.adjust(sid,o.pid,o.si,o.qty);AURE.setPO(o.id,{status:'Received'});AURE.restocks().filter(r=>r.store===sid&&r.pid===o.pid&&r.si===o.si&&r.status==='Ordered').forEach(r=>AURE.setRestock(r.id,{status:'Fulfilled'}));log(`Received ${o.id}: ${AURE.prod(o.pid).name} × ${o.qty}`);render(true);toast('Stock added. Waiting customers notified')},
+   rqorder(){const r=AURE.restocks().find(x=>x.id===d.id);const o=AURE.addPO({store:sid,pid:r.pid,si:r.si,qty:24});AURE.setRestock(r.id,{status:'Ordered',po:o.id});log(`Ordered stock for ${r.id} (${o.id})`);render(true);toast(`Ordered. ${r.customer} will see it in the app`)},
+   rqfulfil(){AURE.setRestock(d.id,{status:'Fulfilled'});log(`Told customer ${d.id} is in stock`);render(true);toast('Customer notified')},
+   rqrecv(){const r=AURE.restocks().find(x=>x.id===d.id);AURE.adjust(sid,r.pid,r.si,24);AURE.setRestock(d.id,{status:'Fulfilled'});AURE.poList().filter(x=>x.id===r.po).forEach(x=>AURE.setPO(x.id,{status:'Received'}));log(`Stock received for ${d.id}`);render(true);toast('Stock added. Customer notified')},
+   rqdecline(){AURE.setRestock(d.id,{status:'Declined'});log(`Declined ${d.id}`);render(true)},
+   rvready(){AURE.setReservation(d.id,{status:'Ready'});log(`Pickup ${d.id} ready`);render(true);toast('Customer sees "Ready for pickup"')},
+   rvdone(){AURE.setReservation(d.id,{status:'Collected'});log(`Pickup ${d.id} handed over`);render(true)},
+   rvcancel(){AURE.setReservation(d.id,{status:'Cancelled'});log(`Pickup ${d.id} cancelled, stock returned`);render(true)},
+   savenote(){AURE.setNote(d.id,($('#cnote')||{}).value||'');toast('Note saved')},
+   offer(){const c=custs(sid).find(x=>x.id===d.id);log(`Sent "${d.o}" to ${c.name}`);toast(`Offer sent to ${c.name}`)}
+  })[d.act]?.();
+});
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='q'||id==='cq'){if(id==='q')M.q=e.target.value;else M.cq=e.target.value;const p=e.target.selectionStart;render(true);const i=$('#'+id);i.focus();i.setSelectionRange(p,p)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&M.sheet){M.sheet=null;render(true)}});
+addEventListener('storage',()=>render(true));
+setInterval(()=>{$('#clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})},1000);$('#clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+render();
+</script>
+</body>
+</html>
