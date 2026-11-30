@@ -957,11 +957,11 @@ function attachLive(){
   if(host){host.insertBefore(LIVE.cv,host.firstChild);LIVE.cv.className='livecv'+(LIVE.mirror?' mir':'')}
   if(S.live==='photo'&&LIVE.still){
     drawStill();
-    /* keep the face in view: cover-crop the photo so the face sits about 36% down the stage */
+    /* keep the face in view: cover-crop the photo so the face sits about 46% down the stage */
     const cv=LIVE.cv,Wd=(host&&host.clientWidth)||390,Ht=(host&&host.clientHeight)||430;
     const ys=LIVE.still.lm.map(p=>p.y),fy=(Math.min(...ys)+Math.max(...ys))/2;
     const sc=Math.max(Wd/cv.width,Ht/cv.height),Hs=cv.height*sc;
-    const p=Hs>Ht?Math.max(0,Math.min(1,(.36*Ht-fy*Hs)/(Ht-Hs))):.5;
+    const p=Hs>Ht?Math.max(0,Math.min(1,(.46*Ht-fy*Hs)/(Ht-Hs))):.5;
     cv.style.objectPosition='50% '+(p*100).toFixed(1)+'%';
   }else LIVE.cv.style.objectPosition='';
   if(S.screen==='onboard'&&S.obStep===3&&S.scanMode==='live'&&!CAM.stream&&!scanStarting)startScanCam();
