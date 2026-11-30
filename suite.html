@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURÉ Omnichannel Suite — HALO Studio</title>
+<meta name="description" content="Three AURÉ apps working as one: customer app, store app and ops console, with the product document by HALO Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<script src="shared.js?v=10"></script>
+<style>
+:root{--ink:#141116;--ink2:#5C5660;--mute:#8F8890;--hair:#E7E1DA;--ivory:#FAF8F5;--soft:#F3EFEA;--accent:#F00E83;--halo:#FF5B2E;--ok:#1F8A4C;
+ --sans:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;--serif:'Fraunces',Georgia,serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sans);color:var(--ink);background:var(--ivory);font-size:16px;line-height:1.6}
+::selection{background:var(--ink);color:#fff}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;height:64px;padding:0 32px;background:#faf8f5e6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
+.bar .lg{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.bar .lg i{width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-weight:500;font-size:16px}
+.bar nav{display:flex;gap:4px;margin-left:auto}
+.bar nav a{text-decoration:none;font-size:14px;font-weight:600;color:var(--ink2);padding:8px 12px;border-radius:10px}
+.bar nav a:hover{background:var(--soft);color:var(--ink)}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ok)}.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #1F8A4C66}100%{box-shadow:0 0 0 8px #1F8A4C00}}
+/* hero */
+.hero{padding:72px 32px 40px;max-width:1240px;margin:0 auto}
+.k{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,84px);line-height:1;letter-spacing:-.03em;margin-top:16px;max-width:15ch}
+.hero h1 i{color:var(--accent)}
+.hero p{font-size:19px;color:var(--ink2);max-width:62ch;margin-top:22px;line-height:1.55}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:24px;background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.by{display:flex;align-items:center;gap:12px;margin-top:40px;font-size:13.5px;color:var(--ink2)}
+.by svg{width:34px;height:34px}
+/* theatre */
+.theatre{max-width:1400px;margin:0 auto;padding:10px 32px 30px}
+.stage{display:grid;grid-template-columns:auto auto 1fr;gap:22px;align-items:start;margin-top:18px}
+.dev{display:flex;flex-direction:column;gap:10px}
+.dev header{display:flex;align-items:baseline;gap:10px}
+.dev header b{font-family:var(--serif);font-weight:500;font-size:19px}
+.dev header a{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.phonef{width:328px;height:710px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 9px #141116,0 0 0 10px #3a363e,0 30px 60px -28px #14111688;background:#fff;position:relative}
+.phonef iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform:scale(.841);transform-origin:0 0}
+.desk{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--hair),0 30px 60px -30px #14111666;background:#fff;position:relative;height:710px}
+.desk .chrome{height:34px;background:#F1EDE8;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--hair)}
+.desk .chrome i{width:10px;height:10px;border-radius:50%;background:#DDD5CD}
+.desk .chrome span{margin-left:12px;font-size:12px;color:var(--mute)}
+.desk .vp{position:absolute;left:0;right:0;top:34px;bottom:0;overflow:hidden}
+.desk iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+@media (max-width:1240px){.stage{grid-template-columns:auto auto}.desk{grid-column:1/-1}}
+@media (max-width:760px){.stage{grid-template-columns:1fr;justify-items:center}.desk{display:none}}
+.script{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+.step{background:#fff;border-radius:18px;padding:16px;box-shadow:inset 0 0 0 1px var(--hair)}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.step b{display:block;font-size:14.5px;margin-top:10px;line-height:1.35}
+.step p{font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.5}
+@media (max-width:1100px){.script{grid-template-columns:1fr 1fr}}
+.feedrow{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:13px;color:var(--ink2);overflow:hidden;white-space:nowrap}
+.feedrow b{color:var(--ink)}
+/* document */
+.doc{max-width:1240px;margin:40px auto 0;padding:0 32px 120px;display:grid;grid-template-columns:240px 1fr;gap:56px}
+.toc{position:sticky;top:88px;align-self:start;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 110px);overflow-y:auto}
+.toc a{text-decoration:none;font-size:13.5px;color:var(--ink2);padding:6px 10px;border-radius:8px;font-weight:500}
+.toc a:hover{background:var(--soft);color:var(--ink)}
+.toc a.on{background:var(--ink);color:#fff}
+@media (max-width:980px){.doc{grid-template-columns:1fr}.toc{display:none}}
+article{max-width:76ch;min-width:0}
+.dochead{padding:34px 0 30px;border-bottom:1px solid var(--hair);margin-bottom:10px}
+.dochead h2{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.05;letter-spacing:-.02em;margin-top:10px}
+.dochead .meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px;font-size:13.5px;color:var(--ink2)}
+.dochead .meta b{display:block;color:var(--ink);font-size:14px}
+section.s{padding-top:44px}
+section.s>h3{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.015em;line-height:1.15}
+section.s>h3 small{display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+h4{font-size:17px;font-weight:700;margin-top:28px}
+p{margin-top:12px}
+article p,article li{color:#2E2A31}
+ul,ol{margin-top:12px;padding-left:22px}li{margin-top:6px}
+.lede{font-size:19px;line-height:1.55;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:10px 12px;border-bottom:1px solid var(--hair)}
+td{padding:11px 12px;border-bottom:1px solid var(--hair);vertical-align:top}
+td:first-child{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:720px){.cards,.cards.c3{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:inset 0 0 0 1px var(--hair)}
+.card b{font-size:15px;display:block}.card p{font-size:14px;color:var(--ink2);margin-top:6px}
+.card .t{font-family:var(--serif);font-size:20px;font-weight:500}
+.quote{margin-top:20px;padding:20px 24px;border-radius:18px;background:#17121A;color:#fff;font-family:var(--serif);font-size:21px;line-height:1.45;font-style:italic}
+.quote small{display:block;font-family:var(--sans);font-style:normal;font-size:12.5px;color:#ffffffa0;margin-top:10px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:13.5px}
+.flow span{background:#fff;border-radius:10px;padding:7px 12px;box-shadow:inset 0 0 0 1px var(--hair);font-weight:600}
+.flow em{font-style:normal;color:var(--mute)}
+.arch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.arch div{border-radius:16px;padding:14px;text-align:center;font-size:13.5px;font-weight:600;background:#fff;box-shadow:inset 0 0 0 1px var(--hair)}
+.arch div small{display:block;font-weight:500;color:var(--mute);font-size:12px;margin-top:4px}
+.arch .wide{grid-column:1/-1;background:#17121A;color:#fff;box-shadow:none}
+.arch .wide small{color:#ffffffa0}
+.arch .mid{grid-column:1/-1;background:var(--soft)}
+.note{margin-top:18px;padding:14px 16px;border-radius:14px;background:#FFF4EE;box-shadow:inset 0 0 0 1px #FFD9C8;font-size:14px;color:#5A2A16}
+.halo{display:flex;align-items:center;gap:14px;margin-top:60px;padding:22px;border-radius:20px;background:linear-gradient(135deg,#F2F2F4,#E4E5EA);box-shadow:inset 0 1px 0 #fff}
+.halo svg{width:44px;height:44px;flex:none}
+.halo b{font-size:15px}.halo p{margin:2px 0 0;font-size:13.5px;color:#5C5F69}
+@media print{.bar,.theatre,.hero .cta,.toc{display:none}.doc{display:block;margin:0;padding:0}section.s{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<header class="bar"><span class="lg"><i>a</i>AURÉ Suite</span><span class="live" id="lv"><i></i>3 apps live</span>
+ <nav><a href="#demo">Live demo</a><a href="#doc">Document</a><a href="index.html" target="_blank" rel="noopener">Customer</a><a href="storemanager.html" target="_blank" rel="noopener">Store</a><a href="admin.html" target="_blank" rel="noopener">Ops</a></nav></header>
+
+<section class="hero">
+ <span class="k">AURÉ omnichannel suite · prepared by HALO Studio</span>
+ <h1>One customer, three apps, <i>no seams.</i></h1>
+ <p>The customer app, the store app and the ops console share one customer profile, one stock picture and one order list. When she orders in the app, the nearest store packs it. When she walks in, the counter knows her shade. When HQ sends an offer, it lands on her phone.</p>
+ <div class="cta"><a class="btn" href="#demo">Watch them sync</a><a class="btn ghost" href="#doc">Read the document</a><button class="btn ghost" id="reset">Reset demo data</button></div>
+ <div class="by"><svg viewBox="0 0 48 48" aria-hidden="true"></svg><span>Designed and built by <b>HALO Studio</b> · a product-engineering brand of FGI Media LLP</span></div>
+</section>
+
+<section class="theatre" id="demo">
+ <span class="k">Live demo · everything below is running, in this browser</span>
+ <div class="stage">
+  <div class="dev"><header><b>Customer app</b><a href="index.html" target="_blank" rel="noopener">Open full ↗</a></header><div class="phonef"><iframe src="index.html" title="AURÉ customer app" loading="lazy"></iframe></div></div>
+  <div class="dev"><header><b>Store app</b><a href="storemanager.html" target="_blank" rel="noopener">Open full ↗</a></header><div class="phonef"><iframe src="storemanager.html" title="AURÉ store app" loading="lazy"></iframe></div></div>
+  <div class="dev"><header><b>Ops console</b><a href="admin.html" target="_blank" rel="noopener">Open full ↗</a></header><div class="desk" id="desk"><div class="chrome"><i></i><i></i><i></i><span>ops.aure.in</span></div><div class="vp"><iframe id="opsf" src="admin.html" title="AURÉ ops console" loading="lazy"></iframe></div></div></div>
+ </div>
+ <p class="feedrow" id="feedrow"></p>
+ <div class="script">
+  <div class="step"><span class="n">1</span><b>Order in the app</b><p>Customer app: add a lipstick, check out with Express. The ops feed shows it, and the order is routed to Indiranagar.</p></div>
+  <div class="step"><span class="n">2</span><b>Pack it in the store</b><p>Store app (start a shift at Indiranagar): Orders, Accept, Packed, Hand to rider. Her tracking screen and a push banner follow each tap.</p></div>
+  <div class="step"><span class="n">3</span><b>She walks in</b><p>Store app: Bill, search 98450. Ananya's shade, memory and wishlist appear. Bill her. Points land in her app.</p></div>
+  <div class="step"><span class="n">4</span><b>HQ sends an offer</b><p>Ops: Marketing, Send now. The push drops into the customer app's notifications.</p></div>
+  <div class="step"><span class="n">5</span><b>Book a makeover</b><p>Customer app: Home, Book a makeover. The store confirms in Clients, and she gets the confirmation.</p></div>
+ </div>
+</section>
+
+<div class="doc" id="doc">
+ <nav class="toc" id="toc" aria-label="Document contents"></nav>
+ <article>
+  <div class="dochead"><span class="k">Product document · v1.0</span><h2>AURÉ: an omnichannel beauty and fashion business, designed end to end.</h2>
+   <div class="meta"><span><b>Prepared by</b>HALO Studio</span><span><b>For</b>AURÉ founding team</span><span><b>Platform</b>Flutter, iOS, Android, web</span><span><b>Status</b>Interactive prototype</span></div></div>
+
+  <section class="s" id="summary"><h3><small>01</small>Summary</h3>
+   <p class="lede">AURÉ is a D2C brand that sells beauty and fashion as one look, online and in its own stores. This suite is the operating system for that business: three apps that share one customer, one inventory and one order book.</p>
+   <div class="cards c3"><div class="card"><span class="t">Customer app</span><p>Shade-matched shopping, live try-on, size from one photo, looks, rewards, bookings and tracking.</p></div><div class="card"><span class="t">Store app</span><p>Billing with the customer's Style ID on screen, ship-from-store, pickups, services, clienteling, stock, team and earnings.</p></div><div class="card"><span class="t">Ops console</span><p>Every channel and store live, order routing, replenishment, customers, campaigns, roles and store economics.</p></div></div>
+   <p>The thesis is simple. Indian shoppers in their late twenties and early thirties move between Instagram, the app and a store in the same week. Brands lose them at the seams: the store doesn't know what she bought online, the app doesn't know she tried a shade in the store, and out-of-stock ends the conversation. AURÉ removes the seams. Every touchpoint reads and writes the same profile, and every store is also a warehouse, a service studio and a sales channel.</p>
+  </section>
+
+  <section class="s" id="audience"><h3><small>02</small>Audience</h3>
+   <p>Primary: women aged 25 to 35 in Indian metros and tier-1 cities, premium-accessible budget, shopping on their phones, comparing against Nykaa, Tira, Myntra and Palette. Secondary: brides and their families in wedding season, and gift buyers during festivals.</p>
+   <div class="cards">
+    <div class="card"><b>Ananya, 29 · app-first professional</b><p>Wheatish, warm undertone, works in Indiranagar. Buys a lipstick on her lunch break and a kurta set before Diwali. Wants her shade right the first time and her order in 30 minutes.</p></div>
+    <div class="card"><b>Priya, 27 · bride-to-be</b><p>Wedding in eight weeks. Books a bridal trial, shops looks for five functions, brings her mother. Needs a person, not a feed, and a plan she can follow in the app.</p></div>
+    <div class="card"><b>Kavya, 32 · walk-in</b><p>Not on the app. Walks into the store because it's on her way. The store captures her number, matches her shade and turns her into an app customer with points.</p></div>
+    <div class="card"><b>Meera, 35 · store manager</b><p>Runs a 1,800 sq ft store with four staff. Cares about today's target, her team's incentives and not losing a sale because a shade is out.</p></div>
+   </div>
+  </section>
+
+  <section class="s" id="cx"><h3><small>03</small>Customer experience principles</h3>
+   <ol>
+    <li><b>One profile everywhere.</b> Shade, undertone, size, memory, wishlist and points live in one record. The app, the counter and HQ all read it.</li>
+    <li><b>Shade first, not catalogue first.</b> Onboarding asks for a shade from an 18-step Indian range with real names, or a face scan. Everything after is filtered through it.</li>
+    <li><b>Beauty and fashion as one look.</b> Looks bundle a lip shade, an outfit and an accessory. The bundle carries a discount and a story.</li>
+    <li><b>Tell us, don't fill forms.</b> Customers describe their skin and style in their own words or by voice. AURÉ turns it into editable memory and shows exactly what it remembers.</li>
+    <li><b>No dead ends.</b> Out of stock becomes a reservation at a nearby store, a restock alert, or an endless-aisle order from the counter.</li>
+    <li><b>The store is a service.</b> Makeovers, bridal trials, draping and alterations are bookable in the app and paid for in products.</li>
+    <li><b>Calm, premium, Indian.</b> Ivory and ink with one accent colour, editorial serif headlines, Indian shade names, rupee pricing, UPI first.</li>
+   </ol>
+   <div class="quote">“The best service is the one where she never has to repeat herself.”<small>The test every screen in this suite was designed against.</small></div>
+  </section>
+
+  <section class="s" id="journeys"><h3><small>04</small>Journeys across channels</h3>
+   <table><thead><tr><th>Moment</th><th>Customer app</th><th>Store app</th><th>Ops console</th></tr></thead><tbody>
+    <tr><td>Discover</td><td>Personal home, reels, creator picks, festive edits</td><td>Window and table set from the daily checklist</td><td>Campaigns, banners, reel approval</td></tr>
+    <tr><td>Personalise</td><td>Shade, undertone, AI memory, face and body scan</td><td>Quick shade swatch for walk-ins, notes</td><td>Segments built from memory and history</td></tr>
+    <tr><td>Try</td><td>Live try-on, size from a photo</td><td>Testers, advisor, bookable services</td><td>Service mix and conversion by store</td></tr>
+    <tr><td>Buy</td><td>Checkout with UPI, card or COD, coupons, points</td><td>Billing with Style ID, discount limit, points</td><td>One order list for every channel</td></tr>
+    <tr><td>Fulfil</td><td>Express tracking, pickup codes</td><td>Pack online orders, hand over pickups</td><td>Route to nearest store or warehouse</td></tr>
+    <tr><td>Stay</td><td>Rewards, notifications, bookings, order history</td><td>Clienteling messages, follow-ups</td><td>Push offers, apology points, loyalty tiers</td></tr>
+   </tbody></table>
+  </section>
+
+  <section class="s" id="features"><h3><small>05</small>Feature inventory</h3>
+   <h4>Customer app</h4>
+   <ul><li>Onboarding: 18 Indian skin shades with names and codes, undertone, AI describe-yourself with voice input, editable memory.</li><li>On-device face scan for shade and undertone; on-device body scan for size and shape. Nothing is uploaded.</li><li>Live virtual try-on for lips, cheeks and eyes.</li><li>Home: personal Style ID card, campaigns, categories, flash deals with countdown, coupons, gifting, creator picks, shoppable reels, curated looks, reviews.</li><li>Search with suggestions and trending; results with sort, filters and matching-my-tone.</li><li>Product page: shade and size, perks, engraving, gift wrap, nearest store stock, reviews with AI summary.</li><li>Bag with selection, save for later, gift wrap and card message, frequently bought together, coupons.</li><li>Checkout with three delivery speeds, try-at-door for fashion, UPI, card, COD.</li><li>Live order tracking driven by the store's packing status.</li><li>Store locator with stock by shade, reserve for pickup, restock alerts, service booking.</li><li>Rewards with tiers, perks and redemption; offers wallet; notifications from stores and HQ; gift studio; AI stylist chat.</li></ul>
+   <h4>Store app</h4>
+   <ul><li>Shift sign-in by store and staff member.</li><li>Today: sales against target, walk-in counter, conversion, average bill, store earnings, what needs attention, team on the floor, live feed.</li><li>Billing in three steps: find the customer by phone, build the bill with stock by shade and "suits her" hints, take UPI, card or cash with discount limits and points.</li><li>Endless aisle: when the shelf is out, order to her home from the counter; the store keeps a commission.</li><li>Orders: ship-from-store queue with SLA timers, pickups, endless-aisle tracking, customer restock asks.</li><li>Clients: bookings to confirm, clientele segments, profile with Style ID and history, message templates, notes.</li><li>Store: stock by shade with adjustments and HQ requests, incoming deliveries, team incentives, daily checklist, earnings by channel.</li></ul>
+   <h4>Ops console</h4>
+   <ul><li>Overview: revenue across channels, live network map, live event feed, store leaderboard, alerts, sales by hour, channel mix.</li><li>Orders: one table for app, store and endless-aisle orders; route open orders to any store or the warehouse; advance status; apology points.</li><li>Stores, customers, inventory matrix, replenishment approvals, restock asks.</li><li>Marketing: push composer with preview, sent history, coupons, reel moderation.</li><li>Team and access: role and permission matrix, people by store.</li><li>Store economics: edit the rates that drive every store's earnings.</li></ul>
+  </section>
+
+  <section class="s" id="model"><h3><small>06</small>The store business model</h3>
+   <p class="lede">A store is paid for every channel it serves, not only for what crosses its till. That is what makes store teams want the app to win.</p>
+   <table><thead><tr><th>Channel</th><th>What the store does</th><th>What it earns</th></tr></thead><tbody>
+    <tr><td>In-store sale</td><td>Bills a walk-in or an app customer</td><td>Beauty margin 32%, fashion margin 38%</td></tr>
+    <tr><td>Ship from store</td><td>Packs an express app order from its shelf</td><td>₹60 per order</td></tr>
+    <tr><td>Click and collect</td><td>Keeps a reserved item ready and hands it over</td><td>₹25 per pickup, plus the add-on sale</td></tr>
+    <tr><td>Endless aisle</td><td>Sells an item it doesn't have; the warehouse ships it</td><td>8% commission</td></tr>
+    <tr><td>Services</td><td>Makeovers, bridal trials, draping, alterations</td><td>70% of service revenue</td></tr>
+    <tr><td>App sign-up</td><td>Turns a walk-in into an app customer</td><td>₹20 per sign-up, to the staff member</td></tr>
+   </tbody></table>
+   <p>Rates are illustrative and editable in the ops console. Two store types run on the same channels. Company-owned flagships use the numbers as the store's contribution for targets and incentives. Franchise stores keep the margin and fees as income, buy stock from HQ at transfer price, and follow HQ pricing so the customer sees one price everywhere.</p>
+   <h4>A day at Indiranagar (illustrative)</h4>
+   <table><thead><tr><th>Line</th><th>Volume</th><th>Store earns</th></tr></thead><tbody><tr><td>In-store bills</td><td>38 bills · ₹1,72,000</td><td class="num">₹58,500</td></tr><tr><td>Ship from store</td><td>22 orders</td><td class="num">₹1,320</td></tr><tr><td>Click and collect</td><td>9 pickups</td><td class="num">₹225</td></tr><tr><td>Endless aisle</td><td>6 orders · ₹13,800</td><td class="num">₹1,104</td></tr><tr><td>Services</td><td>5 sessions · ₹8,500</td><td class="num">₹5,950</td></tr><tr><td><b>Total</b></td><td></td><td class="num"><b>₹67,099</b></td></tr></tbody></table>
+   <h4>Incentives</h4><p>Staff earn 1% of what they bill and ₹20 per app sign-up. The store's daily target counts every channel above, so packing an online order is never "extra work". It is part of the day's number.</p>
+  </section>
+
+  <section class="s" id="cycles"><h3><small>07</small>Sales cycles</h3>
+   <h4>App order, shipped from a store</h4><div class="flow"><span>Placed in app</span><em>→</em><span>Routed to nearest store with stock</span><em>→</em><span>Accepted</span><em>→</em><span>Packed</span><em>→</em><span>Rider picks up</span><em>→</em><span>Delivered</span><em>→</em><span>Points and review ask</span></div>
+   <p>Express orders are promised in 30 minutes. The store sees a timer; ops sees anything older than 20 minutes in red and can re-route or send apology points.</p>
+   <h4>In-store sale</h4><div class="flow"><span>Walk-in counted</span><em>→</em><span>Phone lookup</span><em>→</em><span>Style ID on screen</span><em>→</em><span>Bill with "suits her" picks</span><em>→</em><span>UPI, card or cash</span><em>→</em><span>WhatsApp receipt and points</span><em>→</em><span>App invite</span></div>
+   <h4>Click and collect</h4><div class="flow"><span>Reserved in app</span><em>→</em><span>Stock held</span><em>→</em><span>Ready</span><em>→</em><span>Push to customer</span><em>→</em><span>Handed over</span><em>→</em><span>Add-on sale</span></div>
+   <h4>Endless aisle</h4><div class="flow"><span>Shelf is out</span><em>→</em><span>Ordered at the counter</span><em>→</em><span>Warehouse ships home</span><em>→</em><span>Store earns commission</span></div>
+   <h4>Service to sale</h4><div class="flow"><span>Booked in app or at the counter</span><em>→</em><span>Confirmed by store</span><em>→</em><span>Session</span><em>→</em><span>Look saved to profile</span><em>→</em><span>Products billed</span></div>
+   <h4>Replenishment</h4><div class="flow"><span>Customer asks or stock runs low</span><em>→</em><span>Store requests from HQ</span><em>→</em><span>Ops approves</span><em>→</em><span>Dispatched</span><em>→</em><span>Received</span><em>→</em><span>Customer told it's back</span></div>
+   <h4>Seasons</h4>
+   <table><thead><tr><th>Window</th><th>Focus</th><th>Levers</th></tr></thead><tbody><tr><td>Oct–Nov</td><td>Diwali and festive</td><td>Gift studio, hampers, FESTIVE15, engraving, extended store hours</td></tr><tr><td>Nov–Feb</td><td>Wedding season</td><td>Bridal trials, function-wise looks, family bundles, VIP clienteling</td></tr><tr><td>Mar–May</td><td>Summer skin</td><td>Serum and sunscreen routines, light finishes, skin consults</td></tr><tr><td>Jun–Aug</td><td>Back to work, monsoon</td><td>Long-wear, smudge-proof kohl, office edit, co-ords</td></tr></tbody></table>
+  </section>
+
+  <section class="s" id="team"><h3><small>08</small>Team and roles</h3>
+   <table><thead><tr><th>Role</th><th>Uses</th><th>Owns</th></tr></thead><tbody>
+    <tr><td>HQ admin</td><td>Ops console</td><td>Roles, store economics, pricing</td></tr>
+    <tr><td>Ops lead</td><td>Ops console</td><td>Routing, SLAs, replenishment, service recovery</td></tr>
+    <tr><td>Marketing</td><td>Ops console</td><td>Campaigns, coupons, reels, creator picks</td></tr>
+    <tr><td>Store manager</td><td>Store app</td><td>Target, team, stock, bookings, client relationships</td></tr>
+    <tr><td>Beauty advisor or stylist</td><td>Store app</td><td>Billing, services, pickups, client follow-ups</td></tr>
+   </tbody></table>
+   <h4>Store rituals</h4><ul><li><b>Opening:</b> window and table set, testers refreshed, today's bookings reviewed.</li><li><b>Noon:</b> walk-in count checked, online queue cleared, three client follow-ups sent.</li><li><b>Close:</b> cash drawer counted, stock adjustments logged, tomorrow's pickups set aside.</li></ul>
+   <p>Permissions are enforced on the server with row-level security: a store sees its own customers' purchases at its store, its own stock and its own earnings; HQ sees everything.</p>
+  </section>
+
+  <section class="s" id="howto"><h3><small>09</small>How to use the demo</h3>
+   <div class="cards">
+    <div class="card"><b>Customer app</b><p>Start from the welcome screen, or jump in from the side panel. Pick a shade, describe yourself, then shop. Book a makeover from Home. Your orders live in Account.</p></div>
+    <div class="card"><b>Store app</b><p>Pick Indiranagar and a staff member to start a shift. Use the centre Bill button to sell. Orders shows online orders to pack and pickups to hand over.</p></div>
+    <div class="card"><b>Ops console</b><p>Overview shows the network live. Route an order from Orders, approve a store's stock request from Inventory, and send a push from Marketing.</p></div>
+    <div class="card"><b>Keeping them in sync</b><p>All three apps share data in this browser and update each other instantly, side by side here or in separate tabs. "Reset demo data" restores the starting state everywhere.</p></div>
+   </div>
+  </section>
+
+  <section class="s" id="data"><h3><small>10</small>Shared data and sync</h3>
+   <table><thead><tr><th>Entity</th><th>Written by</th><th>Read by</th></tr></thead><tbody>
+    <tr><td>Customer (Style ID, memory, points, wishlist)</td><td>App, store</td><td>All three</td></tr>
+    <tr><td>Order (channel, fulfilment node, status)</td><td>App, store, ops</td><td>All three</td></tr>
+    <tr><td>Stock by store and shade</td><td>Store, ops</td><td>All three</td></tr>
+    <tr><td>Reservation, restock ask, booking</td><td>App, store</td><td>Store, ops, app</td></tr>
+    <tr><td>Store request to HQ</td><td>Store</td><td>Ops</td></tr>
+    <tr><td>Notification, campaign</td><td>Store, ops</td><td>App</td></tr>
+    <tr><td>Event (the live feed)</td><td>All three</td><td>All three</td></tr>
+   </tbody></table>
+   <p>In this prototype the shared layer is a small file of browser storage with an instant broadcast between tabs. In production the same entities become Postgres tables with realtime subscriptions, so a store packing an order updates the customer's phone in under a second.</p>
+  </section>
+
+  <section class="s" id="stack"><h3><small>11</small>Technology</h3>
+   <div class="arch">
+    <div>Customer app<small>Flutter · iOS and Android</small></div><div>Store app<small>Flutter · Android phones and tablets, iOS</small></div><div>Ops console<small>Flutter web</small></div>
+    <div class="mid">Realtime API and auth<small>Supabase: Postgres, row-level security, realtime channels, storage, edge functions</small></div>
+    <div>Payments<small>Razorpay: UPI, cards, COD reconciliation; card machine SDK in store</small></div><div>Messaging<small>WhatsApp Business Cloud API, FCM and APNs push, SMS fallback</small></div><div>Logistics<small>Hyperlocal rider APIs for 30-minute delivery; courier for standard</small></div>
+    <div class="wide">On-device intelligence<small>Face mesh and pose landmarks with Google ML Kit and MediaPipe via platform channels; shade and size computed on the phone; describe-yourself parsing on device with a server model as an option</small></div>
+   </div>
+   <table><thead><tr><th>Layer</th><th>Choice</th><th>Why</th></tr></thead><tbody>
+    <tr><td>Framework</td><td>Flutter 3, one codebase per app, shared design-system package</td><td>Same components and tokens across all three apps</td></tr>
+    <tr><td>State and routing</td><td>Riverpod, go_router</td><td>Testable state, deep links from push notifications</td></tr>
+    <tr><td>Offline</td><td>Drift (SQLite) in the store app, queued writes</td><td>Billing keeps working when the store Wi-Fi drops</td></tr>
+    <tr><td>Search</td><td>Typesense or Algolia</td><td>Typo-tolerant search with shade and tone filters</td></tr>
+    <tr><td>Catalogue and stock</td><td>ERP or OMS integration (for example Unicommerce or Increff), GST invoicing</td><td>Single source of truth for SKUs and transfers</td></tr>
+    <tr><td>Analytics</td><td>PostHog or Firebase Analytics, warehouse in BigQuery</td><td>Funnels per channel, store and cohort</td></tr>
+    <tr><td>Content</td><td>Banners, reels, creator picks from a headless CMS table</td><td>Marketing ships without app releases</td></tr>
+   </tbody></table>
+   <div class="note">Face and body scans count as sensitive personal data under India's Digital Personal Data Protection Act, 2023. The design processes them on the device, stores only derived values (shade, undertone, size), asks for explicit consent, and lets the customer delete her profile from Account.</div>
+  </section>
+
+  <section class="s" id="plan"><h3><small>12</small>Delivery plan</h3>
+   <table><thead><tr><th>Phase</th><th>Scope</th><th>Duration</th></tr></thead><tbody>
+    <tr><td>Sprint · foundations</td><td>Design system in Flutter, data model, auth, catalogue import, clickable flows signed off</td><td>3 weeks</td></tr>
+    <tr><td>Build · launch set</td><td>Customer app (shop, shade, checkout, tracking, rewards), store app (billing, orders, pickups, stock), ops console (orders, routing, stores, inventory)</td><td>10–12 weeks</td></tr>
+    <tr><td>Build · growth set</td><td>Try-on and scans, AI memory and chat, services, clienteling, campaigns, reels, gifting, store economics</td><td>6–8 weeks</td></tr>
+    <tr><td>Orbit · run and grow</td><td>Monthly releases, festive readiness, performance, new stores onboarding</td><td>Ongoing</td></tr>
+   </tbody></table>
+   <p>Each fixed phase is milestone-billed 40/40/20: on kickoff, on a working build in the client's hands, and on launch. HALO staffs a product lead, a designer, three Flutter engineers, a backend engineer and QA, and the client owns all code and accounts from day one.</p>
+  </section>
+
+  <section class="s" id="kpis"><h3><small>13</small>What we measure</h3>
+   <div class="cards c3"><div class="card"><b>Shade match rate</b><p>Share of beauty orders bought in a shade the profile recommends, and returns for "wrong shade".</p></div><div class="card"><b>Omnichannel share</b><p>Customers who buy in both the app and a store in 90 days, and their lifetime value.</p></div><div class="card"><b>Express promise</b><p>Ship-from-store orders delivered inside 30 minutes.</p></div><div class="card"><b>Store conversion</b><p>Bills over walk-ins, by store and by hour.</p></div><div class="card"><b>Saved sales</b><p>Endless-aisle orders and reservations that would have been "out of stock".</p></div><div class="card"><b>Service to sale</b><p>Product revenue within 7 days of a service.</p></div></div>
+  </section>
+
+  <section class="s" id="open"><h3><small>14</small>Open questions</h3>
+   <ul><li>Final brand name, logo and palette. AURÉ and Rani magenta are placeholders and swap from one token file.</li><li>Product range and pricing, and the split between beauty and fashion at launch.</li><li>Choice of ERP or OMS, and who owns stock truth between the warehouse and stores.</li><li>Franchise terms: transfer price, margin, territory and minimum stock.</li><li>Calibration of the face and body models on Indian skin tones and body types before launch.</li><li>Rider partner for 30-minute delivery per city.</li></ul>
+  </section>
+
+  <section class="s" id="real"><h3><small>15</small>What is real in this prototype</h3>
+   <table><thead><tr><th>Real</th><th>Simulated</th></tr></thead><tbody><tr><td>On-device face and body analysis using the camera or a photo</td><td>Payments, riders and WhatsApp messages</td></tr><tr><td>Voice input for describe-yourself, in supporting browsers</td><td>AI chat and memory parsing (keyword rules on the device)</td></tr><tr><td>Live sync between the three apps in one browser</td><td>Products, prices, people, reviews, stores and numbers</td></tr></tbody></table>
+  </section>
+
+  <div class="halo"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#6A6E79"></g></svg><span><b>HALO Studio</b><p>Every product deserves a halo. A product-engineering brand of FGI Media LLP · halostudio.in</p></span></div>
+ </article>
+</div>
+<script>
+/* HALO mark: ring of 12 dots, top dot larger */
+const dots=(big)=>{let s='';for(let i=0;i<12;i++){const a=i/12*Math.PI*2-Math.PI/2,x=24+17*Math.cos(a),y=24+17*Math.sin(a);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i===0?big:2.6}"/>`}return s};
+document.querySelectorAll('.by svg,.halo svg').forEach(s=>s.innerHTML=`<g fill="${s.closest('.halo')?'#6A6E79':'#141116'}">${dots(4.2)}</g>`);
+/* table of contents */
+const toc=document.getElementById('toc'),secs=[...document.querySelectorAll('section.s')];
+toc.innerHTML=secs.map(s=>`<a href="#${s.id}">${s.querySelector('h3').childNodes[1].textContent.trim()}</a>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});secs.forEach(s=>io.observe(s));
+/* fit the ops console into its frame */
+function fitOps(){const d=document.getElementById('desk'),f=document.getElementById('opsf');if(!d||!f)return;const w=d.clientWidth,h=d.clientHeight-34,W=1360,sc=Math.min(1,w/W);f.style.width=W+'px';f.style.height=(h/sc)+'px';f.style.transform=`scale(${sc})`}
+addEventListener('resize',fitOps);fitOps();
+/* live ticker from the shared feed */
+function tick(){const e=AURE.events()[0];if(e)document.getElementById('feedrow').innerHTML=`<span class="live"><i></i>Latest</span><b>${e.t}</b><span>· ${e.src==='app'?'customer app':e.src==='store'?'store app':'ops console'} · ${AURE.ago(e.ts)}</span>`}
+AURE.on(tick);tick();setInterval(tick,15000);
+document.getElementById('reset').onclick=()=>{if(confirm('Reset demo data in all three apps?')){AURE.resetDemo();document.querySelectorAll('iframe').forEach(f=>f.src=f.src)}};
+</script>
+</body>
+</html>

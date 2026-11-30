@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AURÉ — App Simulation</title>
 <meta name="description" content="Clickable mobile app simulation for a beauty and fashion D2C brand. Placeholder brand, synthetic data.">
-<script src="shared.js"></script>
+<script src="shared.js?v=10"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -586,18 +586,20 @@ details p{margin-top:8px;color:var(--ink2);line-height:1.5}
 <body>
 
 <aside class="notes" aria-label="Presenter notes">
-  <h1>auré</h1>
-  <p>Beauty and fashion as one look. Clickable app simulation. Brand name, products, prices and ratings are placeholders and synthetic.</p>
+  <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8F8890">AURÉ suite · 1 of 3</span>
+  <h1 style="font-family:var(--serif);font-weight:500">The customer <i style="color:#F00E83">app.</i></h1>
+  <p>Beauty and fashion as one look. Orders, pickups, bookings and points stay in sync with the store app and the ops console. Brand, products, prices and people are placeholders.</p>
   <div class="jump" id="jump">
     <button data-act="jump" data-to="onboard">Style ID onboarding <small>start</small></button>
     <button data-act="jump" data-to="home">Personalised home <small>feed</small></button>
     <button data-act="jump" data-to="try">Virtual try-on <small>signature</small></button>
     <button data-act="jump" data-to="bag">Complete-the-look bag <small>bundle</small></button>
-    <button data-act="jump" data-to="success">Checkout and rewards <small>UPI</small></button>
-    <a href="storemanager.html" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" style="width:100%;background:#fff;color:#14122B">Store manager app <small style="color:#4B4766">new tab</small></button></a>
-    <a href="admin.html" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" style="width:100%;background:#14122B;color:#fff">Admin ops console <small style="color:#ffffffb0">new tab</small></button></a>
+    <button data-act="jump" data-to="success">Checkout and tracking <small>live</small></button>
+    <a href="suite.html" style="text-decoration:none"><button type="button" style="width:100%;background:#F00E83;color:#fff">Open the suite <small style="color:#ffffffc0">3 apps + document</small></button></a>
+    <a href="storemanager.html" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" style="width:100%;background:#fff;color:#14122B">Store app <small style="color:#4B4766">new tab</small></button></a>
+    <a href="admin.html" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" style="width:100%;background:#14122B;color:#fff">Ops console <small style="color:#ffffffb0">new tab</small></button></a>
   </div>
-  <p class="flag">Simulation only: no camera, AI or payment is real.</p>
+  <p class="flag">Camera scans run on the device for real. Payments and AI chat are simulated.</p>
 </aside>
 
 <main class="phone" id="phone" aria-label="App simulation">
@@ -1920,5 +1922,6 @@ function banners(){
 </script>
 <script src="novara.js?v=9"></script>
 <script src="profile.js?v=9"></script>
+<script src="sync.js?v=10"></script>
 </body>
 </html>
