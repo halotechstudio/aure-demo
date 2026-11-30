@@ -488,7 +488,7 @@ function aiReply(q){
   if(cap)l=l.filter(p=>p.price<=cap);
   if(!l.length)l=['lip','serum','kurta'].map(byId);
   l=l.sort((a,b)=>b.r-a.r).slice(0,3);
-  return {t:`Here are my top picks${cap?` under ${rs(cap)}`:''}, matched to your ${TONES[S.profile.tone].n.toLowerCase()} skin:`,ids:l.map(p=>p.id)};
+  return {t:`Here are my top picks${cap?` under ${rs(cap)}`:''}, matched to your ${TONES[S.profile.tone].n} skin:`,ids:l.map(p=>p.id)};
 }
 function rAiX(){
   if(!S.chat)S.chat=[{b:1,t:`Hi ${S.name}! What are you looking for today?`},{t:'I need a gift for my sister under ₹1,500. She loves skincare.'},{b:1,...aiReply('gift skincare under 1500')}];
