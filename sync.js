@@ -129,13 +129,14 @@ document.addEventListener('click',e=>{
 /* ---- keep in step with the other apps ---- */
 const _rr=render;
 render=function(k){_rr(k);pushProfile();const st=document.getElementById('status');if(st)st.dataset.scr=S.screen+(S.screen==='main'?'-'+S.tab:'');const ph=document.getElementById('phone');if(ph)ph.scrollTop=0};
-setInterval(()=>{try{A.autopilot()}catch(e){}},3000);
+setInterval(()=>{try{const before=(A.events()[0]||{}).id;A.autopilot();if((A.events()[0]||{}).id!==before)onSync()}catch(e){}},3000);
 const _ar=A.addReservation,_aq=A.addRestock;A.addReservation=r=>_ar({...r,cust:ME});A.addRestock=r=>_aq({...r,cust:ME});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="wskip"]');if(!b)return;const n=document.getElementById('ln'),em=document.getElementById('le');if(n&&n.value.trim()){const full=n.value.trim();S.name=full.split(' ')[0];A.upsertCustomer({id:ME,name:full.includes(' ')?full:full+' Rao'})}if(em&&em.value.trim())S.email=em.value.trim()},true);
-A.on(()=>{
-  const c=A.customer(ME),before=S.points;pullProfile();checkNew();
+function onSync(){
+  const before=S.points;pullProfile();checkNew();
   const f=document.activeElement;if(f&&['INPUT','TEXTAREA'].includes(f.tagName))return;
   if(['success','notifs','book','orders','rewards'].includes(S.screen)||(S.screen==='main'&&['home','me'].includes(S.tab))||S.points!==before)render(true);
-});
+}
+A.on(onSync);
 pushProfile();
 })();

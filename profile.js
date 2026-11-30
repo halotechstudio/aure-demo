@@ -129,6 +129,7 @@ rHome=function(){
 const _aiReply5=aiReply;
 aiReply=function(q){
   const r=_aiReply5(q),b=memBudget();
+  const hit=P.filter(x=>searchScore(x,q)>0).sort((x,y)=>searchScore(y,q)-searchScore(x,q)).map(x=>x.id);if(hit.length&&!/gift|sister|mom|friend/i.test(q))r.ids=hit.slice(0,3);
   if(b&&!/\d/.test(q)){const keep=r.ids.filter(id=>byId(id).price<=b);r.ids=keep.length?keep:P.filter(p=>p.price<=b).slice(0,3).map(p=>p.id)}
   const lipS=byId('lip').shades,nude=S.mem.some(m=>/nude/i.test(m.v)),pickS=nude?lipS.find(s=>/nude/i.test(s.n)):lipS.find(s=>s.u===S.profile.under);
   const notes=S.mem.filter(m=>['Skin type','Avoid','Finish'].includes(m.c)).map(m=>m.v.toLowerCase()).slice(0,3);

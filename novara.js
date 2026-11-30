@@ -101,7 +101,7 @@ function rWelcome(){
   const f=(id,pos,r,d,lbl)=>`<div class="nflt" style="${pos};--r:${r}deg;animation-delay:${d}s"><div>${art(byId(id),shadeFor(byId(id)))}</div><span>${lbl}</span></div>`;
   return `<div class="nwel"><div class="bigw" aria-hidden="true">auré</div>
    <button class="skip glass" data-act="wnext">Skip</button>
-   ${f('serum','left:6%;top:78px',-7,0,'Haldi Glow Serum <em>₹899</em>')}${f('lip','right:6%;top:112px',6,.6,'Velvet Matte Lip <em>₹699</em>')}${f('jhumka','left:calc(50% - 59px);top:232px',-2,1.1,'Mini Jhumka <em>₹799</em>')}
+   ${f('serum','left:6%;top:78px',-7,0,'Haldi Glow Serum <em>₹899</em>')}${f('lip','right:6%;top:112px',6,.6,'Velvet Matte Lip <em>₹699</em>')}${f('jhumka','left:calc(50% - 56px);top:244px',-2,1.1,'Mini Jhumka <em>₹799</em>')}
    <div class="chipf glass" style="left:5%;top:412px;color:#fff">${IC.spark} Matched to your skin</div>
    <div class="chipf glass" style="right:5%;top:412px;color:#fff;animation-delay:1.4s">${IC.bolt} 30-min delivery</div>
    <div class="sheet3"><div class="lg"><i>${IC.bag}</i>auré</div>

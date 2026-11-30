@@ -204,3 +204,5 @@
 .nvchk i{background:var(--ink)}.nvrow .link,.nvguest,.nvterms b,.nvseg button[aria-selected=true]{color:var(--ink)}
 .obh i,.nhi i{color:var(--dye)}
 .nwel .chipf{white-space:nowrap}
+
+@media (max-width:400px){.nflt{width:104px}.nflt span{font-size:10px}}
