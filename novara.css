@@ -654,3 +654,4 @@ body{font-family:var(--body)}
 .rprod .m{flex:1;min-width:0}.rprod b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rprod .m span{display:flex;gap:6px;align-items:baseline;font-size:12px}.rprod em{font-style:normal;font-weight:800;color:var(--dye);font-size:16px}.rprod s{color:var(--mute)}.rprod i{font-style:normal;color:var(--dye);font-weight:700}
 .rprod .btn{height:44px;padding:0 16px;font-size:13.5px;gap:6px}.rprod .btn .ico{width:17px;height:17px}
+.rtop .nvib{background:#00000059!important;color:#fff!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
