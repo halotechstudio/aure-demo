@@ -300,7 +300,7 @@ function rBag(){
    <div class="nvsec"><h2>Picked for you</h2></div><div class="ngrid">${['lip','serum','kurta','jhumka'].map(id=>nvCard(byId(id),{cart:1})).join('')}</div></div></div></div>`;
   const c=cartCalc(),thr=999,left=Math.max(0,thr-c.net),sel=S.cart.filter(l=>!l.off).length;
   const fbt=P.filter(p=>!S.cart.some(l=>l.id===p.id)).slice(0,5);
-  return `<div class="screen"><div class="scroll" style="padding-bottom:130px"><div class="nvin">
+  return `<div class="screen"><div class="scroll" style="padding-bottom:210px"><div class="nvin">
    <div class="nvbar">${back('tab','data-t="home"')}<h1>My Bag (${cartCount()})</h1><div class="r"><button class="nvsee" data-act="nvselall">${sel===S.cart.length?'Deselect':'Select all'}</button></div></div>
    <div class="fdel"><div class="t">${IC.truck}${left?`<span>Add <b>${rs(left)}</b> more to get <b style="color:var(--ink)">FREE delivery</b></span>`:`<span><b>Free delivery unlocked</b> on today’s slot</span>`}</div>
     <div class="bar"><i style="width:${Math.min(100,c.net/thr*100)}%"></i></div><small class="num">${rs(c.net)} / ${rs(thr)}</small></div>
@@ -319,7 +319,7 @@ function rBag(){
    <div class="nsum nvcard num"><div><span>Subtotal (${sel} items)</span><b>${rs(c.sub)}</b></div>${c.bund?`<div class="g"><span>Look bundle</span><b>−${rs(c.bund)}</b></div>`:''}${c.cp?`<div class="g"><span>Voucher ${S.coupon}</span><b>−${rs(c.cp)}</b></div>`:''}${c.gift?`<div><span>Gift wrap</span><b>${rs(c.gift)}</b></div>`:''}
     <div><span>Delivery</span><span class="nvmute">Chosen at checkout</span></div><div class="tt"><span>Total</span><span>${rs(c.net)}</span></div><div class="pts">${IC.crown}You earn ${c.pts} points on this order</div></div>
   </div></div>
-  <div class="cbar glass-w"><div class="t"><small>Total</small><b class="num">${rs(c.net)}</b></div><button class="btn" data-act="checkout" ${sel?'':'disabled'}>Checkout (${sel})</button></div></div>`;
+  <div class="cbar glass-w" style="bottom:84px;padding:10px 18px;border-radius:22px 22px 0 0"><div class="t"><small>Total</small><b class="num">${rs(c.net)}</b></div><button class="btn" data-act="checkout" ${sel?'':'disabled'}>Checkout (${sel})</button></div></div>`;
 }
 
 /* ---------- checkout ---------- */
@@ -327,7 +327,7 @@ const miniMap=`<svg viewBox="0 0 96 78" aria-hidden="true"><rect width="96" heig
 function rCheckout(){
   const c=cartCalc(),fash=hasFashion();
   const rad=(act,k,on,ic,t,s,pr)=>`<button class="rad" data-act="${act}" data-k="${k}" role="radio" aria-checked="${on}"><span class="o"></span>${ic}<span class="tx"><b>${t}</b><small>${s}</small></span>${pr!==undefined?`<span class="pr num">${pr}</span>`:''}</button>`;
-  return `<div class="screen"><div class="scroll" style="padding-bottom:130px"><div class="nvin">
+  return `<div class="screen"><div class="scroll" style="padding-bottom:210px"><div class="nvin">
    <div class="nvbar"><button class="nvib" data-act="tab" data-t="bag" aria-label="Back">${IC.back}</button><h1>Checkout</h1><span></span></div>
    <div class="stp"><div class="done"><i>${IC.check}</i>Address</div><div class="cur"><i>2</i>Delivery</div><div><i>3</i>Payment</div></div>
    <section class="ck2 nvcard"><h3>Shipping address <button data-act="nvsoon" data-m="Address book opens here">Change</button></h3>
